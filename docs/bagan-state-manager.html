@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bagan State Manager</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; color: #1f2937;
+         background: #f8fafc; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #64748b; }
+  .diagram { background: #fff; border: 1px solid #e2e8f0;
+             border-radius: 12px; padding: 12px; overflow-x: auto; }
+  svg { min-width: 1100px; width: 100%; height: auto; display: block; }
+  .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; rx: 10; }
+  .box-accent { fill: #f0fdfa; stroke: #0f766e; }
+  .box-warn { fill: #fffbeb; stroke: #d97706; stroke-dasharray: 5 4; }
+  .container { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.6;
+               stroke-dasharray: 8 5; rx: 14; }
+  .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  .label { font-size: 12.5px; fill: #334155; }
+  .small { font-size: 11px; fill: #64748b; }
+  .arrow { stroke: #475569; stroke-width: 1.6; fill: none;
+           marker-end: url(#arrowhead); }
+  .arrow-dashed { stroke-dasharray: 5 4; }
+  .num { fill: #0f766e; }
+  .numtext { fill: #fff; font-size: 11px; font-weight: 700;
+             text-anchor: middle; dominant-baseline: central; }
+  ol.legend { line-height: 1.65; max-width: 1100px; }
+  ol.legend b { color: #0f766e; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>Bagan State Manager</h1>
+<p class="sub">Arsitektur conversation-state-manager dan sekitarnya, per 13 Desember 2026.
+Nomor pada panah mengikuti urutan alur satu pesan.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1440 920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="7"
+            refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- ===== kolom kiri: user + chat backend ===== -->
+  <rect class="box" x="30" y="150" width="190" height="100" rx="10"/>
+  <text class="title" x="125" y="185" text-anchor="middle">Browser / User</text>
+  <text class="label" x="125" y="208" text-anchor="middle">web chat</text>
+  <text class="small" x="125" y="228" text-anchor="middle">kirim pesan, terima balasan</text>
+
+  <rect class="box" x="290" y="140" width="210" height="120" rx="10"/>
+  <text class="title" x="395" y="170" text-anchor="middle">Chat Backend</text>
+  <text class="label" x="395" y="192" text-anchor="middle">FastAPI · port 8001</text>
+  <text class="small" x="395" y="212" text-anchor="middle">env mamba: fastapi</text>
+  <text class="small" x="395" y="230" text-anchor="middle">counter chat_id (SQLite)</text>
+  <text class="small" x="395" y="246" text-anchor="middle">polling balasan</text>
+
+  <!-- ===== container state manager ===== -->
+  <rect class="container" x="570" y="40" width="580" height="650" rx="14"/>
+  <text class="title" x="860" y="70" text-anchor="middle">
+    Conversation State Manager — FastAPI · port 8000</text>
+  <text class="small" x="860" y="88" text-anchor="middle">
+    env mamba: conversation-state-manager</text>
+
+  <rect class="box box-accent" x="600" y="105" width="520" height="78" rx="10"/>
+  <text class="title" x="860" y="132" text-anchor="middle">API Routers</text>
+  <text class="label" x="860" y="154" text-anchor="middle">
+    POST /messages · GET /replies/{token} · step · history</text>
+  <text class="small" x="860" y="172" text-anchor="middle">
+    debug + viewer API hanya saat DEBUG_ENDPOINTS=1</text>
+
+  <rect class="box" x="600" y="225" width="250" height="95" rx="10"/>
+  <text class="title" x="725" y="252" text-anchor="middle">Message Ingestion</text>
+  <text class="small" x="725" y="274" text-anchor="middle">idempotent:</text>
+  <text class="small" x="725" y="290" text-anchor="middle">conversation_id + chat_id</text>
+  <text class="small" x="725" y="306" text-anchor="middle">buat reply stream</text>
+
+  <rect class="box" x="880" y="225" width="250" height="95" rx="10"/>
+  <text class="title" x="1005" y="252" text-anchor="middle">Execution Coordinator</text>
+  <text class="small" x="1005" y="274" text-anchor="middle">async: notify + scan periodik</text>
+  <text class="small" x="1005" y="290" text-anchor="middle">watermark last_seen_seq</text>
+  <text class="small" x="1005" y="306" text-anchor="middle">advisory lock per conversation</text>
+
+  <rect class="box" x="600" y="365" width="250" height="95" rx="10"/>
+  <text class="title" x="725" y="392" text-anchor="middle">Execution Service</text>
+  <text class="small" x="725" y="414" text-anchor="middle">satu transaksi per step</text>
+  <text class="small" x="725" y="430" text-anchor="middle">simpan context + history</text>
+  <text class="small" x="725" y="446" text-anchor="middle">reload current_message</text>
+
+  <rect class="box box-accent" x="880" y="365" width="250" height="95" rx="10"/>
+  <text class="title" x="1005" y="392" text-anchor="middle">States (StateEngine)</text>
+  <text class="label" x="1005" y="414" text-anchor="middle">AcceptMessage (initial)</text>
+  <text class="label" x="1005" y="432" text-anchor="middle">↓ InterpretMessage</text>
+  <text class="small" x="1005" y="450" text-anchor="middle">downstream: belum di-wire</text>
+
+  <rect class="box box-warn" x="600" y="505" width="250" height="85" rx="10"/>
+  <text class="title" x="725" y="532" text-anchor="middle">ReplyStore</text>
+  <text class="small" x="725" y="554" text-anchor="middle">tulis balasan bot ke stream</text>
+  <text class="small" x="725" y="572" text-anchor="middle">belum ada state yang menulis</text>
+
+  <rect class="box" x="880" y="505" width="250" height="85" rx="10"/>
+  <text class="title" x="1005" y="532" text-anchor="middle">Static /viewer</text>
+  <text class="small" x="1005" y="554" text-anchor="middle">build Flutter Web (WASM)</text>
+  <text class="small" x="1005" y="572" text-anchor="middle">satu origin, tanpa CORS</text>
+
+  <!-- ===== database ===== -->
+  <rect class="box" x="570" y="735" width="580" height="140" rx="10"/>
+  <text class="title" x="860" y="765" text-anchor="middle">PostgreSQL</text>
+  <text class="label" x="860" y="790" text-anchor="middle">
+    messages (seq global) · conversation_states (context JSONB)</text>
+  <text class="label" x="860" y="812" text-anchor="middle">
+    conversation_waiting_states (cursor) · conversation_history</text>
+  <text class="label" x="860" y="834" text-anchor="middle">
+    reply_streams · reply_messages · coordinator_workers</text>
+
+  <!-- ===== kanan: micro-services + viewer ===== -->
+  <rect class="box box-warn" x="1220" y="225" width="200" height="235" rx="10"/>
+  <text class="title" x="1320" y="255" text-anchor="middle">Micro-services</text>
+  <text class="label" x="1320" y="285" text-anchor="middle">Rule Interpretation</text>
+  <text class="label" x="1320" y="312" text-anchor="middle">Qwen Intent</text>
+  <text class="label" x="1320" y="339" text-anchor="middle">LLM Clarification</text>
+  <text class="label" x="1320" y="366" text-anchor="middle">Dialogue Act</text>
+  <text class="small" x="1320" y="398" text-anchor="middle">HTTP terpisah;</text>
+  <text class="small" x="1320" y="416" text-anchor="middle">client asli belum</text>
+  <text class="small" x="1320" y="434" text-anchor="middle">di-wire</text>
+
+  <rect class="box" x="1220" y="505" width="200" height="110" rx="10"/>
+  <text class="title" x="1320" y="535" text-anchor="middle">Developer</text>
+  <text class="label" x="1320" y="557" text-anchor="middle">Flutter Viewer</text>
+  <text class="small" x="1320" y="579" text-anchor="middle">polling 2 detik</text>
+  <text class="small" x="1320" y="597" text-anchor="middle">step · scan · kirim tes</text>
+
+  <!-- ===== panah alur ===== -->
+  <!-- 1 browser -> chat backend -->
+  <path class="arrow" d="M220,190 L288,190"/>
+  <circle class="num" cx="254" cy="176" r="10"/>
+  <text class="numtext" x="254" y="177">1</text>
+
+  <!-- 2 chat backend -> API -->
+  <path class="arrow" d="M500,175 L598,150"/>
+  <circle class="num" cx="548" cy="150" r="10"/>
+  <text class="numtext" x="548" y="151">2</text>
+
+  <!-- 3 API -> ingestion -->
+  <path class="arrow" d="M725,183 L725,223"/>
+  <circle class="num" cx="742" cy="203" r="10"/>
+  <text class="numtext" x="742" y="204">3</text>
+
+  <!-- 4 ingestion -> coordinator (notify) -->
+  <path class="arrow" d="M850,260 C865,250 865,250 878,260"/>
+  <circle class="num" cx="864" cy="242" r="10"/>
+  <text class="numtext" x="864" y="243">4</text>
+
+  <!-- 5 coordinator -> execution -->
+  <path class="arrow" d="M950,320 C880,345 800,345 752,363"/>
+  <circle class="num" cx="855" cy="338" r="10"/>
+  <text class="numtext" x="855" y="339">5</text>
+
+  <!-- 6 execution -> states -->
+  <path class="arrow" d="M850,400 L878,400"/>
+  <circle class="num" cx="864" cy="386" r="10"/>
+  <text class="numtext" x="864" y="387">6</text>
+
+  <!-- 7 states -> micro-services -->
+  <path class="arrow arrow-dashed" d="M1130,400 L1218,360"/>
+  <circle class="num" cx="1176" cy="366" r="10"/>
+  <text class="numtext" x="1176" y="367">7</text>
+
+  <!-- 8 execution/ingestion -> DB -->
+  <path class="arrow" d="M680,460 L680,733"/>
+  <circle class="num" cx="662" cy="600" r="10"/>
+  <text class="numtext" x="662" y="601">8</text>
+
+  <!-- 9 states -> replystore (dashed, belum) -->
+  <path class="arrow arrow-dashed" d="M950,460 C880,500 800,505 752,520"/>
+  <circle class="num" cx="855" cy="492" r="10"/>
+  <text class="numtext" x="855" y="493">9</text>
+
+  <!-- 10 chat backend polling replies -->
+  <path class="arrow arrow-dashed" d="M500,235 C540,260 560,240 598,175"/>
+  <circle class="num" cx="532" cy="252" r="10"/>
+  <text class="numtext" x="532" y="253">10</text>
+
+  <!-- 11 viewer -> API/static -->
+  <path class="arrow" d="M1220,545 L1132,545"/>
+  <circle class="num" cx="1176" cy="531" r="10"/>
+  <text class="numtext" x="1176" y="532">11</text>
+</svg>
+</div>
+
+<ol class="legend">
+  <li><b>User kirim pesan</b> dari web chat ke chat backend.</li>
+  <li><b>Chat backend memberi <code>chat_id</code></b> (counter per conversation) lalu
+      <code>POST /messages {conversation_id, chat_id, content}</code> ke state manager.</li>
+  <li><b>Ingestion menyimpan pesan + reply stream</b> secara idempotent
+      (retry dengan <code>chat_id</code> sama diabaikan, isi beda ditolak 409),
+      lalu mengembalikan <code>reply_path</code>.</li>
+  <li><b><code>coordinator.notify()</code></b> membangunkan coordinator;
+      scan periodik jadi pengaman kalau notify terlewat atau worker lain yang menerima pesan.</li>
+  <li><b>Coordinator memindai pesan baru</b> berdasarkan <code>seq</code> global dan watermark
+      <code>last_seen_seq</code>, membuat baris conversation bila belum ada, mengklaim conversation
+      dengan advisory lock, lalu menjalankan <code>execute_step</code> berulang sampai
+      WAITING / COMPLETED / FAILED.</li>
+  <li><b>Execution service menjalankan satu step state</b> dalam satu transaksi:
+      AcceptMessage memuat <code>current_message</code>, InterpretMessage mengolahnya.</li>
+  <li><b>InterpretMessage memanggil micro-services</b> (rule, Qwen, LLM klarifikasi, dialogue act)
+      dan menyimpan hasil mentahnya ke context. Client HTTP aslinya belum di-wire.</li>
+  <li><b>Context dan history disimpan</b> ke PostgreSQL setiap step; kegagalan membuang
+      perubahan context sebagian tapi tetap mencatat status FAILED.</li>
+  <li><b>Balasan bot ditulis lewat ReplyStore</b> — tahap ini belum ada state yang melakukannya,
+      jadi balasan masih PENDING.</li>
+  <li><b>Chat backend polling <code>GET /replies/{token}</code></b> sampai balasan siap,
+      lalu meneruskannya ke browser.</li>
+  <li><b>Flutter viewer</b> (disajikan dari <code>/viewer</code>, hanya saat
+      <code>DEBUG_ENDPOINTS=1</code>) polling API viewer dan bisa step, trigger scan,
+      serta kirim pesan tes dengan <code>chat_id</code> manual.</li>
+</ol>
+</body>
+</html>

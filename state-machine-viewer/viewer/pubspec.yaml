@@ -1,0 +1,20 @@
+name: state_machine_viewer
+description: >-
+  Generic state machine viewer for conversation-state-manager.
+  Draws whatever states are registered and renders whatever shape
+  each conversation's context has.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  graphview: ^1.5.1
+  http: ^1.2.0
+  material_ui: ^1.13.0
+
+flutter:
+  uses-material-design: true

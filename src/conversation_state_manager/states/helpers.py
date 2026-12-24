@@ -1,0 +1,235 @@
+"""Helper akses data untuk state.
+
+Fungsi biasa, dipanggil langsung dari state. Semuanya memakai
+``execution_context.session`` — session transaksi step yang sedang
+jalan — supaya baca/tulis di sini commit atau rollback bersama
+hasil step-nya. Helper tidak pernah membuat session sendiri.
+"""
+
+from conversation_state_manager.repositories.conversation_waiting_state_repository import (
+    ConversationWaitingStateRepository,
+)
+from conversation_state_manager.repositories.message_repository import (
+    MessageRepository,
+)
+
+
+def take_cursor(execution_context):
+    """Ambil cursor pesan dari waiting record, lalu hapus record-nya.
+
+    Kembalikan ID pesan terakhir yang sudah diproses, atau None
+    kalau belum ada. Record dihapus supaya cursor basi tidak
+    bertahan; cursor yang berlaku setelah step ditulis lagi oleh
+    save_cursor.
+    """
+    waiting_repository = ConversationWaitingStateRepository(
+        execution_context.session
+    )
+    waiting_state = waiting_repository.get(
+        execution_context.conversation_id
+    )
+    if waiting_state is None:
+        return None
+    cursor = waiting_state.last_processed_message_id
+    waiting_repository.delete(execution_context.conversation_id)
+    return cursor
+
+
+def save_cursor(execution_context, message_id) -> None:
+    """Simpan cursor pesan ke waiting record (buat atau update)."""
+    waiting_repository = ConversationWaitingStateRepository(
+        execution_context.session
+    )
+    waiting_state = waiting_repository.get(
+        execution_context.conversation_id
+    )
+    if waiting_state is None:
+        waiting_repository.create(
+            conversation_id=execution_context.conversation_id,
+            last_processed_message_id=message_id,
+        )
+    else:
+        waiting_repository.update_cursor(
+            conversation_id=execution_context.conversation_id,
+            last_processed_message_id=message_id,
+        )
+
+
+def load_next_message(execution_context, cursor):
+    """Pesan user pertama setelah cursor, urut kedatangan (seq).
+
+    Kembalikan None kalau tidak ada pesan baru.
+    """
+    message_repository = MessageRepository(execution_context.session)
+    messages = message_repository.list_after(
+        conversation_id=execution_context.conversation_id,
+        last_processed_message_id=cursor,
+    )
+    return messages[0] if messages else None
+
+
+def load_previous_messages(execution_context, current_message_id):
+    """Pesan user sebelum pesan saat ini, sebagai list dict.
+
+    Bentuknya mengikuti payload micro-service:
+    ``{"message_id", "sender", "text"}``. Pesan assistant tidak ada
+    di tabel messages; kalau dibutuhkan, simpan di context.
+    """
+    message_repository = MessageRepository(execution_context.session)
+    try:
+        all_messages = message_repository.list_after(
+            conversation_id=execution_context.conversation_id,
+            last_processed_message_id=None,
+        )
+    except Exception:
+        return []
+    current_seq = None
+    if current_message_id:
+        for message in all_messages:
+            if str(message.message_id) == str(current_message_id):
+                current_seq = message.seq
+                break
+    return [
+        {
+            "message_id": str(message.message_id),
+            "sender": "user",
+            "text": message.content,
+        }
+        for message in all_messages
+        if current_seq is None or message.seq < current_seq
+    ]
+
+
+def _current_reply_stream(execution_context):
+    """Reply stream milik pesan saat ini, atau None."""
+    import uuid
+
+    from conversation_state_manager.repositories.reply_stream_repository import (
+        ReplyStreamRepository,
+    )
+
+    current_message = execution_context.current_message or {}
+    message_id = current_message.get("message_id")
+    if not message_id:
+        return None
+
+    message = MessageRepository(execution_context.session).get(
+        uuid.UUID(str(message_id))
+    )
+    if message is None:
+        return None
+
+    return ReplyStreamRepository(
+        execution_context.session
+    ).get_by_conversation_chat_id(
+        execution_context.conversation_id, message.chat_id
+    )
+
+
+def send_reply(execution_context, text: str, close: bool = True) -> bool:
+    """Kirim balasan bot untuk pesan yang sedang diproses.
+
+    Mencari reply stream milik pesan saat ini (conversation_id +
+    chat_id) dan menulis satu pesan balasan. Dengan close=True
+    (bawaan) stream langsung ditutup supaya polling chat backend
+    selesai — ini untuk balasan terakhir satu giliran. Dengan
+    close=False balasan ini hanya satu bagian: stream tetap OPEN,
+    chat backend mengambilnya lalu terus polling bagian berikutnya,
+    dan state terakhir giliran ini yang menutupnya. Reply debug
+    memakai close=False supaya tidak menelan balasan sesudahnya.
+
+    Memakai session step ini, jadi ikut commit bersama hasil
+    step — termasuk saat step-nya FAILED sesudahnya (execution
+    service tetap commit status FAILED dan history, dan menutup
+    stream lewat close_reply). Kembalikan False kalau stream tidak
+    ditemukan atau sudah tertutup, tanpa menggagalkan step.
+    """
+    from conversation_state_manager.repositories.reply_message_repository import (
+        ReplyMessageRepository,
+    )
+    from conversation_state_manager.repositories.reply_stream_repository import (
+        ReplyStreamRepository,
+    )
+
+    stream = _current_reply_stream(execution_context)
+    if stream is None or stream.status != "OPEN":
+        return False
+
+    ReplyMessageRepository(execution_context.session).create(
+        stream_id=stream.id,
+        type="TEXT",
+        text=text,
+    )
+    if close:
+        ReplyStreamRepository(execution_context.session).complete(
+            stream.id
+        )
+    return True
+
+
+def close_reply(execution_context) -> bool:
+    """Tutup reply stream pesan saat ini kalau sudah ada isinya.
+
+    Penjagaan jalur FAILED: kalau step gagal sesudah ada bagian
+    reply terkirim (mis. debug interpretasi), stream yang masih
+    OPEN ditutup supaya chat backend berhenti polling dan
+    menampilkan bagian yang sudah ada, bukan menunggu timeout.
+    Stream kosong tidak ditutup — endpoint replies menganggap
+    stream COMPLETED tanpa pesan sebagai error. Kembalikan True
+    kalau stream ditutup di sini.
+    """
+    from conversation_state_manager.repositories.reply_message_repository import (
+        ReplyMessageRepository,
+    )
+    from conversation_state_manager.repositories.reply_stream_repository import (
+        ReplyStreamRepository,
+    )
+
+    stream = _current_reply_stream(execution_context)
+    if stream is None or stream.status != "OPEN":
+        return False
+
+    messages = ReplyMessageRepository(
+        execution_context.session
+    ).get_after_sequence(stream_id=stream.id, limit=1)
+    if not messages:
+        return False
+
+    ReplyStreamRepository(execution_context.session).complete(stream.id)
+    return True
+
+
+def build_payload(execution_context):
+    """Payload dua field untuk micro-service interpretasi.
+
+    current_message + conversation_context (active_intent, status,
+    filled/missing slots, previous_messages, last_bot_question).
+    """
+    current_message = execution_context.current_message or {}
+    context = execution_context.context or {}
+    previous_messages = context.get("previous_messages")
+    if previous_messages is None:
+        previous_messages = load_previous_messages(
+            execution_context, current_message.get("message_id")
+        )
+    return {
+        "current_message": current_message,
+        "conversation_context": {
+            "active_intent": execution_context.get_context_value(
+                "active_intent"
+            ),
+            "status": execution_context.get_context_value(
+                "status", "NEW" if not context else "ONGOING"
+            ),
+            "filled_slots": execution_context.get_context_value(
+                "filled_slots", {}
+            ),
+            "missing_slots": execution_context.get_context_value(
+                "missing_slots", []
+            ),
+            "previous_messages": previous_messages,
+            "last_bot_question": execution_context.get_context_value(
+                "last_bot_question"
+            ),
+        },
+    }
