@@ -273,3 +273,103 @@ def take_pending_question_note(execution_context) -> str:
         "silakan sampaikan lagi sesudah ini selesai supaya "
         "tidak tercampur."
     )
+
+
+def detect_special_topic(text):
+    """Topik jalan buntu yang belum punya intent/state sendiri.
+
+    Tanya biaya, minta petugas manusia/komplain, dan lokasi
+    di luar Medan/kirim lokasi dulu berakhir penolakan mentah
+    atau salah baca intent. Deteksinya kata kunci di sisi
+    state manager; balasannya demo yang mengarahkan dengan
+    jujur, tanpa mengarang angka biaya atau nomor telepon.
+    Kembalikan "cost", "human_officer", "outside_medan",
+    "send_location", atau None.
+    """
+    import re
+
+    lowered = (text or "").lower()
+    if any(
+        word in lowered
+        for word in (
+            "petugas manusia",
+            "bicara dengan petugas",
+            "bicara sama petugas",
+            "sambungkan saya ke petugas",
+            "hubungkan saya ke petugas",
+            "komplain",
+            "keluhan",
+            "customer service",
+            "operator manusia",
+        )
+    ):
+        return "human_officer"
+    if any(
+        word in lowered
+        for word in (
+            "biaya",
+            "tarif",
+            "retribusi",
+            "berapa bayar",
+            "ongkos urus",
+        )
+    ):
+        return "cost"
+    outside_city = re.search(
+        r"\bdi\s+(jakarta|binjai|deli serdang|langkat|"
+        r"pekanbaru|surabaya|bandung|siantar|tebing tinggi|"
+        r"lubuk pakam|stabat|aceh|batam|palembang)\b"
+        r"|,\s*(binjai|deli serdang|langkat|jakarta)\s*[.!?]*$",
+        lowered,
+    )
+    if "luar medan" in lowered or outside_city:
+        return "outside_medan"
+    if any(
+        word in lowered
+        for word in (
+            "kirim lokasi",
+            "kirim titik lokasi",
+            "share location",
+            "shareloc",
+        )
+    ):
+        return "send_location"
+    return None
+
+
+SPECIAL_TOPIC_REPLY = {
+    "cost": (
+        "**[demo]** Biaya resmi pengajuan izin mengikuti "
+        "ketentuan retribusi yang berlaku dan dihitung dari "
+        "jenis dan luas bangunan serta lokasinya; saya belum "
+        "bisa menyebutkan angka pastinya di sini supaya tidak "
+        "salah. Untuk kepastian, cek ketentuan retribusi PBG "
+        "di dinas atau kanal resmi. Kalau mau, sebutkan "
+        "lokasi dan rencana bangunannya, saya bantu periksa "
+        "penggunaan lahan dan persyaratannya."
+    ),
+    "human_officer": (
+        "**[demo]** Saya asisten otomatis dan belum bisa "
+        "menyambungkan langsung ke petugas manusia dari chat "
+        "ini. Untuk bicara dengan petugas atau menyampaikan "
+        "keluhan resmi, silakan datang ke kantor dinas "
+        "terkait atau gunakan kanal pengaduan resmi "
+        "Pemerintah Kota Medan. Kalau keluhannya soal proses "
+        "permohonan, sebutkan nomor permohonannya di sini, "
+        "saya bantu cek statusnya."
+    ),
+    "outside_medan": (
+        "**[demo]** Layanan ini khusus wilayah Kota Medan, "
+        "jadi lokasi di luar Medan belum bisa saya periksa "
+        "di sini. Untuk wilayah tersebut silakan hubungi "
+        "dinas tata ruang atau perizinan setempat. Kalau "
+        "lokasinya di dalam Kota Medan, sebutkan jalan atau "
+        "kelurahannya, saya bantu periksa."
+    ),
+    "send_location": (
+        "**[demo]** Saya belum bisa menerima kiriman titik "
+        "lokasi dari chat ini. Sebutkan saja alamatnya dalam "
+        "teks — nama jalan, kelurahan, atau kecamatan di "
+        "Kota Medan — nanti saya bantu periksa."
+    ),
+}

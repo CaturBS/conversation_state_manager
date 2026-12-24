@@ -62,18 +62,25 @@ class RouterReplyState(BaseState):
         )
         helpers.send_reply(
             execution_context,
-            self._fallback_text(context)
+            self._fallback_text(
+                context, current_message.get("text")
+            )
             + helpers.take_pending_question_note(
                 execution_context
             ),
         )
 
-    def _fallback_text(self, context) -> str:
+    def _fallback_text(self, context, text=None) -> str:
         interpretation = context.get("interpretation") or {}
         intent = interpretation.get("intent")
         status = interpretation.get("status")
         action = (context.get("dialogue_act") or {}).get("action")
 
+        special_topic = context.get(
+            "special_topic"
+        ) or helpers.detect_special_topic(text)
+        if special_topic in helpers.SPECIAL_TOPIC_REPLY:
+            return helpers.SPECIAL_TOPIC_REPLY[special_topic]
         if status == "NEEDS_CLARIFICATION":
             return (
                 "Maaf, saya belum yakin maksud pesan Anda. "

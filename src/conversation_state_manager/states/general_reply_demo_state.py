@@ -65,7 +65,14 @@ class GeneralReplyDemoState(BaseState):
     def execute(self, execution_context: ExecutionContext) -> None:
         context = execution_context.context or {}
         action = (context.get("dialogue_act") or {}).get("action")
-        teks = TEMPLATE.get(action, TEMPLATE_UMUM)
+        special_topic = context.get(
+            "special_topic"
+        ) or helpers.detect_special_topic(
+            (execution_context.current_message or {}).get("text")
+        )
+        teks = helpers.SPECIAL_TOPIC_REPLY.get(
+            special_topic, TEMPLATE.get(action, TEMPLATE_UMUM)
+        )
         # Reply penutup: menutup stream, bagian debug sebelumnya
         # sudah terkirim dengan close=False.
         helpers.send_reply(

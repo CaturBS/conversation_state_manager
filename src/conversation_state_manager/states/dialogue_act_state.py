@@ -93,6 +93,29 @@ class DialogueActState(BaseState):
             result["action"] = "ADD_INFORMATION"
             result["reason"] = "fragment_guardrail"
 
+        # Topik jalan buntu (biaya, petugas manusia/komplain,
+        # luar Medan, kirim lokasi) belum punya intent/state
+        # sendiri dan sering salah baca classifier. Arahkan
+        # ke jalur pertanyaan supaya router_reply menjawabnya
+        # dengan arahan demo, bukan penolakan mentah atau
+        # rangkuman slot karangan. Tugas aktif tidak disentuh.
+        special_topic = helpers.detect_special_topic(
+            (execution_context.current_message or {}).get("text")
+        )
+        if special_topic and result.get("action") not in (
+            "CONFIRM",
+            "REJECT",
+            "CANCEL_REQUEST",
+            "CLOSING",
+        ):
+            result["action"] = "ASK_KNOWLEDGE"
+            result["reason"] = f"special_topic_{special_topic}"
+        # Selalu ditulis ulang supaya topik giliran lalu
+        # tidak terbawa ke balasan giliran berikutnya.
+        execution_context.set_context_value(
+            "special_topic", special_topic
+        )
+
         # Pesan multi-pertanyaan: classifier hanya memilih
         # satu intent. Pertanyaan kedua dicatat di context
         # supaya balasan berikutnya mengakuinya secara
