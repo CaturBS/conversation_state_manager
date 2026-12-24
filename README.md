@@ -1,45 +1,66 @@
-# State Machine Viewer (Flutter Web)
+# Conversation State Manager
 
-Generic viewer for the conversation state machine: conversation
-list, state diagram drawn from `GET /states` metadata, raw context
-as a JSON tree, message list, step history with context diff, and
-debug actions (step, coordinator scan, send test message with a
-manual `chat_id`).
+A conversation state machine engine for an Indonesian
+spatial-planning chatbot. FastAPI + PostgreSQL, with a
+Flutter state viewer.
 
-It knows nothing about specific states or context fields — add a
-state in Python and the diagram follows; change the context shape
-and the JSON tree follows.
+Developed with AI assistance (Muse).
 
-## Build and serve (normal use)
+## How it works
 
-From the project root:
+Each user message runs through a sequential chain of states:
 
-```bash
-./build_viewer.sh
+```
+accept_message
+  -> context_interpreter    (rules: language patterns + action)
+  -> intent_classification  (IndoBERT)
+  -> dialogue_act           (conversational action)
+  -> active_intent          (the running task intent)
+  -> router                 (one main router + 4 sub-routers)
+  -> slot_extractor         (fills task slots)
+  -> slot_question | task_confirm
+  -> task_execute | reject_handler
+  -> back to accept_message (SUSPEND, waiting for the next message)
 ```
 
-This builds the WASM web bundle (`flutter build web --wasm
---base-href /viewer/`) and copies it to
-`src/conversation_state_manager/static/viewer/`. FastAPI serves it
-at `http://localhost:8000/viewer` when `DEBUG_ENDPOINTS=1` — same
-origin as the API, so no CORS. Browsers without WasmGC support fall
-back to the JavaScript build automatically.
+Design principles:
 
-## Develop
+- One state, one REST API call to an external service.
+- Routers only read context; they never change it.
+- Slots are filled only by the slot extractor, a single
+  source of truth.
+- Parameter, enum, and context field names are English;
+  replies to the user are Indonesian.
+- The conversational action can be decided by rules
+  (context interpreter) without an LLM, switched by the
+  `DIALOGUE_ACT_MODE=llm|compare|rule` environment variable.
+
+## Running
+
+Requires PostgreSQL and `DATABASE_URL` in the environment
+(the `.env` file is not in this repo).
 
 ```bash
-cd viewer
-flutter run -d web-server --web-port 7357 \
-  --dart-define=API_BASE_URL=http://localhost:8000
+mamba activate conversation-state-manager
+# or: conda activate conversation-state-manager
+# If you use Python's default venv, you are on your own.
+export DATABASE_URL=postgresql+psycopg://user:pass@localhost:5432/state_manager
+alembic upgrade head
+PYTHONPATH=src uvicorn conversation_state_manager.main:app --port 8000 --workers 1
 ```
 
-Note: during development the page origin differs from the API
-origin, so the browser will block API calls unless the state
-manager allows CORS. The built-and-served mode above avoids that
-entirely; use it if calls fail in dev mode.
+Supporting services on separate ports: context interpreter
+(18100), intent classification (18101), conversation act
+dialogue (18102), slot extraction (18103), and the web
+chat backend (8001).
 
-## Requirements
+## Viewer
 
-- Flutter v3.50.0 (web enabled)
-- State manager running with `DEBUG_ENDPOINTS=1` (the viewer API
-  and static mount exist only then; never enable in production)
+The Flutter viewer lives in `state-machine-viewer/viewer`.
+Build output is not stored in this repo; see
+`README-viewer-build.md` for building and copying it
+manually.
+
+## License
+
+MIT, see `LICENSE`.

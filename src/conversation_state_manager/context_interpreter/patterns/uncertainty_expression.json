@@ -1,0 +1,30 @@
+{
+  "category": "UNCERTAINTY_EXPRESSION",
+  "name": "Ungkapan Ketidakpastian",
+  "patterns": [
+    {
+      "expression": "tidak tahu",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "belum tahu",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "tidak yakin",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "kurang yakin",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "belum pasti",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ragu-ragu",
+      "match_type": "WORD"
+    }
+  ]
+}

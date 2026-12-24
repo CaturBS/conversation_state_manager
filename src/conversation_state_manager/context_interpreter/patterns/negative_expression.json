@@ -1,0 +1,42 @@
+{
+  "category": "NEGATIVE_EXPRESSION",
+  "name": "Ungkapan Negasi",
+  "patterns": [
+    {
+      "expression": "tidak",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "bukan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "belum",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "jangan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "enggak",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "nggak",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "gak",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "ga",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "ndak",
+      "match_type": "WORD"
+    }
+  ]
+}

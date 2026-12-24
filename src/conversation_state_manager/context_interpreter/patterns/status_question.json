@@ -1,0 +1,22 @@
+{
+  "category": "STATUS_QUESTION",
+  "name": "Pertanyaan Status",
+  "patterns": [
+    {
+      "expression": "status permohonan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "sudah sampai mana",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "bagaimana statusnya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "cek status",
+      "match_type": "PHRASE"
+    }
+  ]
+}

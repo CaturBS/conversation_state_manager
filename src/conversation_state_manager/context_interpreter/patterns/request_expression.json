@@ -1,0 +1,38 @@
+{
+  "category": "REQUEST_EXPRESSION",
+  "name": "Ungkapan Permintaan",
+  "patterns": [
+    {
+      "expression": "saya mau",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "saya ingin",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "mau membuat",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "mau membangun",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ingin membangun",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "rencana saya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "mohon info",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "mohon infonya",
+      "match_type": "PHRASE"
+    }
+  ]
+}

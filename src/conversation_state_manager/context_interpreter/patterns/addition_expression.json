@@ -1,0 +1,38 @@
+{
+  "category": "ADDITION_EXPRESSION",
+  "name": "Ungkapan Penambahan",
+  "patterns": [
+    {
+      "expression": "selain itu",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "di samping itu",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "sebagai tambahan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "tambahan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "ada lagi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "oh iya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "oh ya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "juga",
+      "match_type": "WORD"
+    }
+  ]
+}

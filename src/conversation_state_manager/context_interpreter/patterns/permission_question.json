@@ -1,0 +1,46 @@
+{
+  "category": "PERMISSION_QUESTION",
+  "name": "Pertanyaan Izin",
+  "patterns": [
+    {
+      "expression": "apakah boleh",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "boleh tidak",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "boleh nggak",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "bisa tidak",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "bisa nggak",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "apakah diizinkan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "diizinkan tidak",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "mau bertanya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ingin bertanya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "mau menanyakan",
+      "match_type": "PHRASE"
+    }
+  ]
+}

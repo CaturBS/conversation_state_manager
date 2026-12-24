@@ -1,0 +1,38 @@
+{
+  "category": "CONTRAST_EXPRESSION",
+  "name": "Ungkapan Kontras",
+  "patterns": [
+    {
+      "expression": "tetapi",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "tapi",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "namun",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "akan tetapi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "sedangkan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "sebaliknya",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "melainkan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "padahal",
+      "match_type": "WORD"
+    }
+  ]
+}

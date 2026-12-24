@@ -1,0 +1,34 @@
+{
+  "category": "CORRECTION_EXPRESSION",
+  "name": "Ungkapan Koreksi",
+  "patterns": [
+    {
+      "expression": "maksud saya",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ralat",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "koreksi",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "yang benar",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "seharusnya",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "bukan ..., melainkan ...",
+      "match_type": "CONSTRUCTION"
+    },
+    {
+      "expression": "melainkan",
+      "match_type": "WORD"
+    }
+  ]
+}

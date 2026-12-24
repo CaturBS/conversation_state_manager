@@ -1,0 +1,26 @@
+{
+  "category": "CANCEL_EXPRESSION",
+  "name": "Ungkapan Pembatalan",
+  "patterns": [
+    {
+      "expression": "batalkan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "dibatalkan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "tidak jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ga jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "batal saja",
+      "match_type": "PHRASE"
+    }
+  ]
+}

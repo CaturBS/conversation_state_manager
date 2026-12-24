@@ -1,0 +1,38 @@
+{
+  "category": "LOCATION_FRAGMENT",
+  "name": "Fragment Lokasi",
+  "patterns": [
+    {
+      "expression": "jalan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "kelurahan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "kecamatan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "nomer",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "nomor",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "di jalan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "gang",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "lingkungan",
+      "match_type": "WORD"
+    }
+  ]
+}

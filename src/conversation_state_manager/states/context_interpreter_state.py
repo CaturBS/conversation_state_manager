@@ -1,4 +1,4 @@
-"""State context_interpreter: satu state, satu panggilan REST API."""
+"""State context_interpreter: package lokal, tanpa panggilan REST."""
 
 from typing import Any, ClassVar
 
@@ -10,7 +10,7 @@ from conversation_state_manager.enums.execution_result import (
 )
 from conversation_state_manager.states import helpers
 from conversation_state_manager.states.base import BaseState, StateOutcome
-from conversation_state_manager.states.clients import context_interpreter
+from conversation_state_manager import context_interpreter
 
 
 class ContextInterpreterState(BaseState):

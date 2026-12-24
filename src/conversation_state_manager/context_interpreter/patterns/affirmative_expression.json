@@ -1,0 +1,62 @@
+{
+  "category": "AFFIRMATIVE_EXPRESSION",
+  "name": "Ungkapan Afirmasi",
+  "patterns": [
+    {
+      "expression": "iya",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "ya",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "betul",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "benar",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "bener",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "tepat",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "betul sekali",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "benar sekali",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "yup",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "yoi",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "oke",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "ok",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "sip",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "siap",
+      "match_type": "WORD"
+    }
+  ]
+}

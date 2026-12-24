@@ -1,0 +1,34 @@
+{
+  "category": "GREETING_EXPRESSION",
+  "name": "Ungkapan Sapaan",
+  "patterns": [
+    {
+      "expression": "halo",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "hallo",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "selamat pagi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat siang",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat sore",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat malam",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "assalamualaikum",
+      "match_type": "WORD"
+    }
+  ]
+}
