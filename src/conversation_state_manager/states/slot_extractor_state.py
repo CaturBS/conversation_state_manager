@@ -48,6 +48,7 @@ class SlotExtractorState(BaseState):
             helpers.build_payload(execution_context)
         )
         found = result.get("slots") or {}
+        activity_before = filled.get("activity_type")
         for slot, value in found.items():
             if slot not in filled or action == "CORRECT_INFORMATION":
                 filled[slot] = value
@@ -72,6 +73,23 @@ class SlotExtractorState(BaseState):
             )
             if road_name:
                 filled["road_name"] = road_name
+
+        if "activity_type" in filled:
+            # Prompt extractor mengambil kata kegiatannya saja,
+            # jadi detail yang disebut user ("ruko dua lantai",
+            # "gudang pupuk", luas tanah, jenis usaha) hilang
+            # dari rangkuman. Detail itu dipertahankan di sini
+            # dari kalimat user sendiri, bukan dikarang.
+            filled["activity_type"] = self._keep_activity_detail(
+                filled["activity_type"],
+                found.get("activity_type"),
+                activity_before,
+                action,
+                (execution_context.current_message or {}).get(
+                    "text"
+                )
+                or "",
+            )
 
         missing = [
             slot
@@ -140,6 +158,82 @@ class SlotExtractorState(BaseState):
         ):
             return answer
         return None
+
+    def _keep_activity_detail(
+        self, value, found_value, activity_before, action, text
+    ):
+        # Kata penjelas tepat sesudah kata kegiatan, hanya
+        # bila nilai kegiatan baru terisi/dikoreksi giliran
+        # ini: "ruko dua lantai", "gudang pupuk",
+        # "bengkel motor", "hotel bintang tiga".
+        just_set = found_value and (
+            activity_before is None
+            or action == "CORRECT_INFORMATION"
+        )
+        if just_set:
+            match = re.search(
+                r"\b" + re.escape(found_value) + r"\b",
+                text,
+                re.IGNORECASE,
+            )
+            if match:
+                stop_words = {
+                    "di", "ke", "dari", "untuk", "dengan",
+                    "yang", "dan", "atau", "sebesar", "luas",
+                    "bang", "kak", "pak", "bu", "itu", "ini",
+                    "apa", "bisa", "boleh", "gimana",
+                    "bagaimana", "ya", "dong", "sih", "juga",
+                    "ada", "mau", "ingin", "rencana",
+                    "rencananya", "nanti", "kalau", "jika",
+                    "apakah", "mohon", "tolong", "saya",
+                    "kami", "kita", "anda", "tersebut",
+                    "dekat", "sebelah", "depan", "belakang",
+                    "samping", "pinggir", "sekitar", "arah",
+                    "menuju", "jalan", "jl", "kelurahan",
+                    "kecamatan", "gang", "gg", "medan",
+                    "saja", "aja", "dulu", "lagi", "kok",
+                    "lah", "kan", "tuh", "nih", "deh",
+                }
+                qualifier = []
+                rest = text[match.end() :]
+                for word in rest.split():
+                    word = word.strip(".,;:!?()\"'")
+                    if (
+                        not word
+                        or len(qualifier) >= 3
+                        or word.lower() in stop_words
+                        or not re.fullmatch(
+                            r"[A-Za-z][A-Za-z.'-]*|\d+", word
+                        )
+                    ):
+                        break
+                    qualifier.append(word)
+                detail = " ".join(qualifier)
+                if detail and detail.lower() not in value.lower():
+                    value = f"{value} {detail}"
+
+        # Detail lain yang disebut user di pesan ini, juga
+        # bila menyusul di giliran berikutnya: luas tanah
+        # dan jenis usaha. Ditambahkan dengan koma, tidak
+        # pernah diduplikasi.
+        patterns = [
+            r"luas(?:nya)?\s+"
+            r"(?:(?:tanah|lahan|bangunan)(?:nya)?\s+)?"
+            r"[\d][\d.,]*\s*"
+            r"(?:meter persegi|m2|m²|hektar|ha)\b",
+            r"usaha\s+[A-Za-z][A-Za-z ]*?"
+            r"(?=[.,;!?]|$|\s+(?:di|yang|dengan|untuk|bang|kak)\b)",
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, text, re.IGNORECASE)
+            if not match:
+                continue
+            detail = " ".join(match.group(0).split())
+            if len(detail.split()) > 6:
+                continue
+            if detail.lower() not in value.lower():
+                value = f"{value}, {detail}"
+        return value
 
     def next(
         self,
