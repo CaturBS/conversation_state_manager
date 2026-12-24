@@ -144,22 +144,6 @@ class DialogueActState(BaseState):
         result["context_updates"] = {}
         execution_context.set_context_value("dialogue_act", result)
 
-        # SEMENTARA (debug): tampilkan action-nya di balasan chat.
-        # close=False: bagian reply, bukan penutup stream.
-        debug_text = (
-            "[debug dialogue act]\n"
-            f"action: {result.get('action')}\n"
-            f"intent: {result.get('intent')}\n"
-            f"reason: {result.get('reason')}"
-        )
-        if "rule_action" in result:
-            debug_text += f"\nrule_action: {result.get('rule_action')}"
-        helpers.send_reply(
-            execution_context,
-            debug_text,
-            close=False,
-        )
-
     def _rule_action(self, execution_context):
         context = execution_context.context or {}
         rule = context.get("rule_interpretation") or {}

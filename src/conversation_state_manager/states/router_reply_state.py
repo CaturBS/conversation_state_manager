@@ -3,24 +3,15 @@
 Sub-router melempar ke sini jalur yang jawaban sungguhannya belum
 dibuat: intent perlu klarifikasi, REQUIREMENTS_INFO, pertanyaan
 pengetahuan/status, dan intent yang tidak butuh slot. State ini
-menutup giliran dengan dua bagian reply: dump current_message dan
-conversation_context sebagai bagian debug (close=False), lalu
-balasan fallback berbahasa Indonesia untuk user yang menutup
-stream. Dump saja tidak cukup: di chat user gilirannya terlihat
-tanpa balasan sama sekali.
-
-Kenapa Markdown: reply di sistem ini bertipe TEXT. HTML butuh
-renderer di sisi chat dan rawan masalah escaping; RTF tidak
-dirender di web chat maupun WhatsApp. Markdown terbaca rapi
-sebagai teks mentah, dan kalau frontend chat nanti merendernya,
-blok JSON-nya tampil sebagai code block.
+menutup giliran dengan satu balasan fallback berbahasa Indonesia
+untuk user. Context terakhir tidak dikirim ke chat; viewer yang
+menampilkannya lewat event reply_sent saat reply terkirim.
 
 Nanti state jawaban sungguhan (knowledge_answer, status_answer,
 clarify_intent, dan seterusnya) menggantikan jalur-jalur ini satu
 per satu, dan state ini menyusut sampai hilang.
 """
 
-import json
 from typing import Any, ClassVar
 
 from conversation_state_manager.engine.execution_context import (
@@ -47,19 +38,6 @@ class RouterReplyState(BaseState):
         current_message = execution_context.current_message or {}
         context = execution_context.context or {}
 
-        debug_text = (
-            "[debug context]\n## Current message\n\n"
-            f"{current_message.get('text', '')}\n\n"
-            "## Conversation context\n\n"
-            "```json\n"
-            f"{json.dumps(context, indent=2, ensure_ascii=False, default=str)}\n"
-            "```"
-        )
-        # Bagian debug dulu, stream belum ditutup; balasan untuk
-        # user sesudahnya yang menutup giliran ini.
-        helpers.send_reply(
-            execution_context, debug_text, close=False
-        )
         helpers.send_reply(
             execution_context,
             self._fallback_text(

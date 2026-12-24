@@ -158,12 +158,6 @@ class SlotExtractorState(BaseState):
                 "missing_slots": missing,
             },
         )
-        helpers.send_reply(
-            execution_context,
-            "[debug slot] "
-            f"ditemukan={found} missing={missing}",
-            close=False,
-        )
         self._missing = missing
 
     def _street_names(self, value):

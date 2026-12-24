@@ -190,21 +190,6 @@ class InterpretMessageState(BaseState):
             message_id=current_message.get("message_id"),
         )
 
-        # SEMENTARA (debug): gabungkan hasil interpretasi langsung
-        # ke balasan chat supaya kelihatan di web chat. Ini memang
-        # bukan tempatnya — balasan bot seharusnya ditulis state
-        # downstream. Hapus blok ini begitu state itu ada.
-        helpers.send_reply(
-            execution_context,
-            "[debug interpretasi]\n"
-            f"intent: {intent} (confidence {confidence:.2f})\n"
-            f"interpretation_status: "
-            f"{rule_response.get('interpretation_status')}\n"
-            f"candidates: {rule_response.get('candidates') or []}\n"
-            f"detected_patterns: "
-            f"{rule_response.get('detected_patterns') or []}",
-        )
-
         status = "CLEAR"
         clarification_method = None
         if confidence < self.CONFIDENCE_THRESHOLD:

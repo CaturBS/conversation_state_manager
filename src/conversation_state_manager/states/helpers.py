@@ -126,27 +126,6 @@ def _current_reply_stream(execution_context):
     )
 
 
-def debug_replies_enabled() -> bool:
-    """Balasan debug tampil atau tidak, dari env DEBUG_REPLIES.
-
-    Bawaan tampil (1) karena berguna saat pengembangan: bagian
-    "[debug ...]" dan dump context router_reply ikut terkirim ke
-    chat. Untuk demo ke user / production set DEBUG_REPLIES=0
-    (atau false/no/off) supaya yang terkirim hanya balasan user.
-    Nilai dibaca tiap panggilan, toleran spasi dan huruf besar.
-    """
-    import os
-
-    value = os.environ.get("DEBUG_REPLIES", "1").strip().lower()
-    return value not in ("0", "false", "no", "off", "")
-
-
-def _is_debug_text(text: str) -> bool:
-    return text.startswith("[debug") or text.startswith(
-        "## Current message"
-    )
-
-
 def send_reply(execution_context, text: str, close: bool = True) -> bool:
     """Kirim balasan bot untuk pesan yang sedang diproses.
 
@@ -175,16 +154,6 @@ def send_reply(execution_context, text: str, close: bool = True) -> bool:
     stream = _current_reply_stream(execution_context)
     if stream is None or stream.status != "OPEN":
         return False
-
-    if _is_debug_text(text) and not debug_replies_enabled():
-        # Debug dimatikan: bagian ini tidak ditulis sama sekali.
-        # Penutupan stream tetap dihormati sesuai permintaan
-        # pemanggil supaya giliran tidak menggantung.
-        if close:
-            ReplyStreamRepository(
-                execution_context.session
-            ).complete(stream.id)
-        return True
 
     ReplyMessageRepository(execution_context.session).create(
         stream_id=stream.id,
