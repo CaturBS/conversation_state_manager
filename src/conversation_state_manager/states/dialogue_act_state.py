@@ -35,21 +35,41 @@ class DialogueActState(BaseState):
             "current_message": execution_context.current_message,
             "conversation_context": execution_context.context,
         }
-        # Mode penentu action: llm (default), rule (context
-        # interpreter saja, tanpa panggilan LLM), compare (LLM
-        # yang dipakai, action aturan dicatat untuk dibandingkan).
+        # Mode penentu action: rule (bawaan; context interpreter
+        # saja, tanpa panggilan LLM), llm, compare (LLM yang
+        # dipakai, action aturan dicatat untuk dibandingkan).
         mode = os.environ.get("DIALOGUE_ACT_MODE", "rule").strip().lower()
         rule_action = self._rule_action(execution_context)
-        if mode == "rule" and rule_action:
+        if mode == "rule":
+            # Mode rule tidak pernah memanggil LLM. Kalau
+            # recognizer tidak menemukan action (kalimat kasual,
+            # fragmen, pertanyaan langsung), action diturunkan
+            # dari intent — bukan dilempar ke LLM, karena service
+            # LLM yang mati membuat giliran FAILED terminal dan
+            # user hanya menerima balasan fallback generik.
             result = {
-                "action": rule_action,
+                "action": rule_action
+                or self._fallback_action(execution_context),
                 "intent": None,
                 "confidence": 1.0,
-                "reason": "rule",
+                "reason": "rule" if rule_action else "rule_fallback",
                 "context_updates": {},
             }
         else:
-            result = conversation_act_dialogue.decide(payload)
+            try:
+                result = conversation_act_dialogue.decide(payload)
+            except Exception:
+                # LLM tidak terjangkau/timeout bukan kegagalan
+                # giliran: pakai action aturan atau turunan intent
+                # supaya percakapan tetap jalan.
+                result = {
+                    "action": rule_action
+                    or self._fallback_action(execution_context),
+                    "intent": None,
+                    "confidence": 1.0,
+                    "reason": "llm_unavailable_fallback",
+                    "context_updates": {},
+                }
             if mode == "compare":
                 result["rule_action"] = rule_action
 
@@ -118,6 +138,54 @@ class DialogueActState(BaseState):
             if action in found:
                 return action
         return None
+
+    def _fallback_action(self, execution_context):
+        """Action turunan intent bila recognizer tidak menemukan.
+
+        Dipakai mode rule dan saat LLM tidak terjangkau. Intent
+        tugas yang CLEAR adalah permintaan yang harus masuk
+        jalur slot (pertanyaan langsung seperti "jalan sutomo
+        itu kelas jalannya apa ya?" juga), atau tambahan
+        informasi bila tugasnya sudah berjalan. Confidence
+        rendah berarti belum jelas, bukan permintaan baru.
+        """
+        context = execution_context.context or {}
+        interpretation = context.get("interpretation") or {}
+        intent = interpretation.get("intent")
+
+        # Jawaban konfirmasi yang tidak berdiri sendiri
+        # ("ya bang") tidak tertangkap recognizer; pola
+        # afirmatif/negatifnya tetap terbaca context interpreter.
+        question = context.get("last_bot_question") or {}
+        if question.get("type") == "confirmation":
+            rule = context.get("rule_interpretation") or {}
+            categories = {
+                pattern.get("category")
+                for pattern in rule.get("detected_patterns") or []
+            }
+            if "AFFIRMATIVE_EXPRESSION" in categories:
+                return "CONFIRM"
+            if "NEGATIVE_EXPRESSION" in categories:
+                return "REJECT"
+
+        if interpretation.get("status") == "NEEDS_CLARIFICATION":
+            return "UNCLEAR"
+        if intent in (
+            "LAND_USE_CHECK",
+            "ZONE_INFO",
+            "ROAD_CLASS_CHECK",
+            "CASE_STATUS",
+        ):
+            if context.get("active_intent"):
+                return "ADD_INFORMATION"
+            return "NEW_REQUEST"
+        if intent == "REQUIREMENTS_INFO":
+            return "ASK_KNOWLEDGE"
+        if intent == "SMALL_TALK":
+            return "GREETING"
+        if intent == "OUT_OF_SCOPE":
+            return "OUT_OF_SCOPE"
+        return "UNCLEAR"
 
     def next(
         self,
