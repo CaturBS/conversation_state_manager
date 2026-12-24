@@ -36,6 +36,11 @@ TEMPLATE = {
         "dijelaskan lagi, atau sebutkan layanan yang Anda "
         "butuhkan?"
     ),
+    "CLOSING": (
+        "**[demo]** Sama-sama, terima kasih kembali. "
+        "Silakan hubungi kami lagi kalau ada kebutuhan "
+        "perizinan bangunan di Kota Medan."
+    ),
     "CANCEL_REQUEST": (
         "**[demo]** Baik, permintaan Anda saya batalkan. "
         "Silakan mulai lagi kapan pun."

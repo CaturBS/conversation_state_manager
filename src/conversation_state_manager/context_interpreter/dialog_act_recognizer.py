@@ -12,6 +12,13 @@ class DialogActRecognizer:
 
     PUNCTUATION = string.punctuation + "…–—"
 
+    # Emoji persetujuan/penolakan/penutup: pola kata tidak
+    # menangkapnya, padahal user wajar menjawab rangkuman
+    # konfirmasi dengan 👍 dan menutup dengan 🙏.
+    CONFIRM_EMOJI = ("👍", "👌", "✅", "✔", "☑")
+    REJECT_EMOJI = ("👎", "❌", "✖")
+    CLOSING_EMOJI = ("🙏",)
+
     def recognize(self, payload):
         self._validate_input(payload)
         recognizers = [
@@ -24,6 +31,7 @@ class DialogActRecognizer:
             self._recognize_ask_status,
             self._recognize_add_information,
             self._recognize_answer_question,
+            self._recognize_closing,
         ]
         dialog_acts = []
         for recognizer in recognizers:
@@ -72,6 +80,8 @@ class DialogActRecognizer:
         if self._last_bot_question(payload).get("type") != "confirmation":
             return []
         text = payload["current_message"]["text"]
+        if any(emoji in text for emoji in self.CONFIRM_EMOJI):
+            return [self._build_dialog_act("CONFIRM", [])]
         for pattern in self._patterns(payload, "AFFIRMATIVE_EXPRESSION"):
             if self._is_standalone(text, pattern):
                 return [self._build_dialog_act("CONFIRM", [pattern])]
@@ -81,6 +91,8 @@ class DialogActRecognizer:
         if self._last_bot_question(payload).get("type") != "confirmation":
             return []
         text = payload["current_message"]["text"]
+        if any(emoji in text for emoji in self.REJECT_EMOJI):
+            return [self._build_dialog_act("REJECT", [])]
         for pattern in self._patterns(payload, "NEGATIVE_EXPRESSION"):
             if self._is_standalone(text, pattern):
                 return [self._build_dialog_act("REJECT", [pattern])]
@@ -133,6 +145,22 @@ class DialogActRecognizer:
                 "ANSWER_QUESTION", [], target=question.get("slot")
             )
         ]
+
+    def _recognize_closing(self, payload):
+        # Terima kasih/penutup bukan sapaan pembuka: jangan
+        # dibalas selamat datang. Emoji penutup saja (😊🙏)
+        # juga penutup, selama tidak ada kata lain yang
+        # membawa permintaan.
+        patterns = self._patterns(payload, "CLOSING_EXPRESSION")
+        if patterns:
+            return [self._build_dialog_act("CLOSING", patterns)]
+        text = payload["current_message"]["text"]
+        has_words = any(char.isalnum() for char in text)
+        if not has_words and any(
+            emoji in text for emoji in self.CLOSING_EMOJI
+        ):
+            return [self._build_dialog_act("CLOSING", [])]
+        return []
 
     def _validate_input(self, payload):
         if not isinstance(payload, dict):

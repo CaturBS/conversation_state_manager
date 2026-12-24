@@ -132,6 +132,10 @@ class DialogueActState(BaseState):
             "ASK_STATUS",
             "ADD_INFORMATION",
             "ANSWER_QUESTION",
+            # Penutup paling akhir: "makasih, sekalian mau
+            # bangun gudang" adalah permintaan baru yang
+            # diawali terima kasih, bukan penutup.
+            "CLOSING",
         ]
         found = {act.get("act") for act in acts}
         for action in priority:
@@ -167,6 +171,18 @@ class DialogueActState(BaseState):
                 return "CONFIRM"
             if "NEGATIVE_EXPRESSION" in categories:
                 return "REJECT"
+            text = (
+                execution_context.current_message or {}
+            ).get("text") or ""
+            if any(
+                emoji in text
+                for emoji in ("👍", "👌", "✅", "✔", "☑")
+            ):
+                return "CONFIRM"
+            if any(
+                emoji in text for emoji in ("👎", "❌", "✖")
+            ):
+                return "REJECT"
 
         if interpretation.get("status") == "NEEDS_CLARIFICATION":
             return "UNCLEAR"
@@ -182,6 +198,23 @@ class DialogueActState(BaseState):
         if intent == "REQUIREMENTS_INFO":
             return "ASK_KNOWLEDGE"
         if intent == "SMALL_TALK":
+            # Terima kasih/penutup dan emoji penutup bukan
+            # sapaan pembuka.
+            text = (
+                (execution_context.current_message or {}).get(
+                    "text"
+                )
+                or ""
+            ).lower()
+            closing_words = (
+                "terima kasih", "makasih", "thanks",
+                "thank you", "sampai jumpa", "dadah",
+            )
+            if any(word in text for word in closing_words) or (
+                "🙏" in text
+                and not any(char.isalnum() for char in text)
+            ):
+                return "CLOSING"
             return "GREETING"
         if intent == "OUT_OF_SCOPE":
             return "OUT_OF_SCOPE"
