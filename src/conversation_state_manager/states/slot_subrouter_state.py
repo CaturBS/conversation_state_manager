@@ -40,7 +40,8 @@ class SlotSubrouterState(BaseState):
     def execute(self, execution_context: ExecutionContext) -> None:
         context = execution_context.context or {}
         intent = context.get("active_intent")
-        status = (context.get("interpretation") or {}).get("status")
+        interpretation = context.get("interpretation") or {}
+        status = interpretation.get("status")
         filled = context.get("filled_slots") or {}
         action = (context.get("dialogue_act") or {}).get("action")
         wajib = SLOT_WAJIB.get(intent, [])
@@ -61,14 +62,24 @@ class SlotSubrouterState(BaseState):
             # dan action-nya menambah/mengoreksi/menjawab,
             # lanjutkan tugas itu, jangan minta klarifikasi.
             destination = "router_reply"  # intent perlu klarifikasi
+        elif action == "NEW_REQUEST" and interpretation.get(
+            "intent"
+        ) in ("REQUIREMENTS_INFO", "SMALL_TALK", "OUT_OF_SCOPE"):
+            # Permintaan baru yang bukan tugas slot (mis. tanya
+            # syarat PBG) saat rangkuman konfirmasi pending:
+            # jawab pertanyaan barunya, jangan mengulang
+            # rangkuman lama. Tugas lama tetap tersimpan.
+            destination = "router_reply"
         elif not wajib:
             destination = "router_reply"  # intent tidak butuh slot
         elif missing or action in (
             "CORRECT_INFORMATION",
             "ADD_INFORMATION",
+            "NEW_REQUEST",
         ):
-            # Koreksi dan tambahan informasi selalu lewat extractor
-            # supaya nilai barunya terbaca, walaupun slot lengkap.
+            # Koreksi, tambahan informasi, dan permintaan baru
+            # selalu lewat extractor supaya nilai barunya
+            # terbaca, walaupun slot lama sudah lengkap.
             destination = "slot_extractor"
         else:
             destination = "task_confirm"  # slot lengkap

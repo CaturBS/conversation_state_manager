@@ -60,6 +60,20 @@ class ActiveIntentState(BaseState):
 
         if action == "NEW_REQUEST" or not current:
             execution_context.set_context_value("active_intent", intent)
+            if current and intent != current:
+                # Permintaan baru dengan intent tugas lain
+                # membatalkan tugas lama, termasuk rangkuman
+                # konfirmasi yang masih pending: slot lama
+                # tidak boleh terbawa ke tugas baru.
+                execution_context.set_context_value(
+                    "filled_slots", {}
+                )
+                execution_context.set_context_value(
+                    "missing_slots", []
+                )
+                execution_context.set_context_value(
+                    "last_bot_question", None
+                )
         # Action melanjutkan tugas dan action lain (GREETING,
         # CONFIRM, dan seterusnya): active_intent tidak disentuh.
 

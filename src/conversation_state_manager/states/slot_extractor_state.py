@@ -3,8 +3,8 @@
 Satu state satu panggilan REST ke slot-extraction (Qwen).
 Nilai yang ditemukan digabung ke filled_slots; slot yang tidak
 disebut user tetap kosong dan tercatat di missing_slots, bukan
-kegagalan. Nilai lama hanya ditimpa bila action giliran ini
-CORRECT_INFORMATION.
+kegagalan. Nilai lama ditimpa bila action giliran ini
+CORRECT_INFORMATION atau NEW_REQUEST.
 """
 
 import re
@@ -74,7 +74,22 @@ class SlotExtractorState(BaseState):
 
         activity_before = filled.get("activity_type")
         for slot, value in found.items():
-            if slot not in filled or action == "CORRECT_INFORMATION":
+            if slot not in filled or action in (
+                "CORRECT_INFORMATION",
+                "NEW_REQUEST",
+            ):
+                # Permintaan baru membawa nilai baru: timpa
+                # nilai lama, kecuali lokasi yang sama disebut
+                # lebih singkat dari yang sudah tersimpan.
+                if (
+                    slot == "location"
+                    and slot in filled
+                    and not self._is_location_replacement(
+                        filled[slot], value
+                    )
+                    and value.lower() in filled[slot].lower()
+                ):
+                    continue
                 filled[slot] = value
             elif slot == "location" and action in (
                 "ADD_INFORMATION",
@@ -311,7 +326,7 @@ class SlotExtractorState(BaseState):
         # "bengkel motor", "hotel bintang tiga".
         just_set = found_value and (
             activity_before is None
-            or action == "CORRECT_INFORMATION"
+            or action in ("CORRECT_INFORMATION", "NEW_REQUEST")
         )
         if just_set:
             match = re.search(
