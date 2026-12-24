@@ -310,6 +310,7 @@ class SlotExtractorState(BaseState):
                 stop_words = {
                     "di", "ke", "dari", "untuk", "dengan",
                     "yang", "dan", "atau", "sebesar", "luas",
+                    "seluas", "luasnya",
                     "bang", "kak", "pak", "bu", "itu", "ini",
                     "apa", "bisa", "boleh", "gimana",
                     "bagaimana", "ya", "dong", "sih", "juga",
@@ -346,10 +347,26 @@ class SlotExtractorState(BaseState):
         # bila menyusul di giliran berikutnya: luas tanah
         # dan jenis usaha. Ditambahkan dengan koma, tidak
         # pernah diduplikasi.
+        number_words = (
+            r"(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|"
+            r"sembilan|sepuluh|sebelas|belas|puluh|ratus|ribu|"
+            r"seratus|seribu|sejuta|"
+            r"juta|setengah|seperempat|koma)"
+        )
         patterns = [
-            r"luas(?:nya)?\s+"
+            r"(?:luas(?:nya)?|seluas)\s+"
             r"(?:(?:tanah|lahan|bangunan)(?:nya)?\s+)?"
             r"[\d][\d.,]*\s*"
+            r"(?:meter persegi|m2|m²|hektar|ha)\b",
+            # Luas dengan angka ejaan: "luas tanah seribu dua
+            # ratus meter persegi" dulu hilang dari rangkuman
+            # karena polanya hanya menerima angka digit.
+            r"(?:luas(?:nya)?|seluas)\s+"
+            r"(?:(?:tanah|lahan|bangunan)(?:nya)?\s+)?"
+            + number_words
+            + r"(?:\s+"
+            + number_words
+            + r"){0,7}\s+"
             r"(?:meter persegi|m2|m²|hektar|ha)\b",
             r"usaha\s+[A-Za-z][A-Za-z ]*?"
             r"(?=[.,;!?]|$|\s+(?:di|yang|dengan|untuk|bang|kak)\b)",
@@ -359,7 +376,7 @@ class SlotExtractorState(BaseState):
             if not match:
                 continue
             detail = " ".join(match.group(0).split())
-            if len(detail.split()) > 6:
+            if len(detail.split()) > 12:
                 continue
             if detail.lower() not in value.lower():
                 value = f"{value}, {detail}"
