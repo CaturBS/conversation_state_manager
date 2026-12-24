@@ -7,6 +7,7 @@ kegagalan. Nilai lama hanya ditimpa bila action giliran ini
 CORRECT_INFORMATION.
 """
 
+import re
 from typing import ClassVar
 
 from conversation_state_manager.engine.execution_context import (
@@ -60,6 +61,18 @@ class SlotExtractorState(BaseState):
                 if value.lower() not in existing.lower():
                     filled[slot] = f"{existing}, {value}"
 
+        if intent == "ROAD_CLASS_CHECK" and "road_name" not in filled:
+            # Cadangan nama jalan: ekstraksi Qwen kadang
+            # melewatkan road_name tergantung frasa ("kelas dan
+            # fungsi Jalan X", fragmen jawaban), sehingga
+            # slot_question berulang tanpa ujung. Hanya jalan
+            # bila extractor kosong, tidak pernah menimpa nilai.
+            road_name = self._road_name_fallback(
+                execution_context, context
+            )
+            if road_name:
+                filled["road_name"] = road_name
+
         missing = [
             slot
             for slot in SLOT_WAJIB.get(intent, [])
@@ -83,6 +96,50 @@ class SlotExtractorState(BaseState):
             close=False,
         )
         self._missing = missing
+
+    def _road_name_fallback(self, execution_context, context):
+        text = (execution_context.current_message or {}).get(
+            "text"
+        ) or ""
+        match = re.search(
+            r"\b(?:jalan|jl)\.?\s+"
+            r"([A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*)*)",
+            text,
+            re.IGNORECASE,
+        )
+        if match:
+            # Potong kata sesudah nama jalan, misalnya
+            # "jalan sutomo medan itu kelas jalannya apa".
+            words = []
+            for word in match.group(1).split():
+                if word.lower().strip(".") in (
+                    "medan",
+                    "di",
+                    "itu",
+                    "apa",
+                    "kelas",
+                    "fungsi",
+                    "jalannya",
+                    "bang",
+                    "kak",
+                ):
+                    break
+                words.append(word.strip("."))
+            if words:
+                return "Jalan " + " ".join(words)
+
+        # Fragmen jawaban pertanyaan road_name tanpa kata
+        # "jalan", misalnya user menjawab "Ngumban Surbakti".
+        question = context.get("last_bot_question") or {}
+        answer = text.strip(" .?!")
+        if (
+            question.get("slot") == "road_name"
+            and answer
+            and len(answer.split()) <= 5
+            and "?" not in text
+        ):
+            return answer
+        return None
 
     def next(
         self,

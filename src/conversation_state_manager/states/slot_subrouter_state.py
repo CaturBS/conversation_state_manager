@@ -47,11 +47,18 @@ class SlotSubrouterState(BaseState):
         missing = [s for s in wajib if s not in filled]
 
         if status == "NEEDS_CLARIFICATION" and not (
-            intent and action in ("ADD_INFORMATION", "CORRECT_INFORMATION")
+            intent
+            and action
+            in (
+                "ADD_INFORMATION",
+                "CORRECT_INFORMATION",
+                "ANSWER_QUESTION",
+            )
         ):
-            # Fragment jawaban slot ("nomer jalannya 37") wajar
-            # terbaca intent lain dengan confidence rendah; selama
-            # ada tugas aktif dan action-nya menambah/mengoreksi,
+            # Fragment jawaban slot ("nomer jalannya 37",
+            # "Jalan Ngumban Surbakti") wajar terbaca intent lain
+            # dengan confidence rendah; selama ada tugas aktif
+            # dan action-nya menambah/mengoreksi/menjawab,
             # lanjutkan tugas itu, jangan minta klarifikasi.
             destination = "router_reply"  # intent perlu klarifikasi
         elif not wajib:
