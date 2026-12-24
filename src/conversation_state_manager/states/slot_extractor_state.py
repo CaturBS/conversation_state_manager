@@ -48,6 +48,17 @@ class SlotExtractorState(BaseState):
             helpers.build_payload(execution_context)
         )
         found = result.get("slots") or {}
+        # Nilai lokasi/nama jalan dari extractor kadang rakus:
+        # kata percakapan di ekor ikut masuk ("jalan mariendal
+        # cemana", "Jalan Pasar II dan sekalian tanya",
+        # "Jalan Gatot Subroto in"). Potong ekornya dan rapikan
+        # kapitalisasi ("Jalan sutomo" -> "Jalan Sutomo"),
+        # termasuk nilai lama yang sudah terlanjur kotor.
+        for slot in ("location", "road_name"):
+            if found.get(slot):
+                found[slot] = self._clean_place_value(found[slot])
+            if filled.get(slot):
+                filled[slot] = self._clean_place_value(filled[slot])
         activity_before = filled.get("activity_type")
         for slot, value in found.items():
             if slot not in filled or action == "CORRECT_INFORMATION":
@@ -115,6 +126,64 @@ class SlotExtractorState(BaseState):
         )
         self._missing = missing
 
+    def _clean_place_value(self, value):
+        tokens = value.split()
+        lowered = [
+            token.strip(".,;:!?()\"'").lower() for token in tokens
+        ]
+        # Kata percakapan yang tidak pernah jadi bagian nama
+        # jalan/wilayah: nilai dipotong sebelum kata ini.
+        strong_stop = {
+            "cemana", "gimana", "bagaimana", "sekalian",
+            "urusannya", "urusan", "tanya", "nanya", "in",
+            "at", "bang", "kak", "dong", "sih", "apa",
+            "bisa", "boleh", "gak", "nggak", "tidak",
+            "juga", "ya", "please", "tolong",
+        }
+        # Minimal satu kata nama sesudah awalan wilayah
+        # ("Jalan", "Kelurahan", ...) harus tersisa.
+        minimum = (
+            2
+            if lowered
+            and lowered[0]
+            in ("jalan", "jl", "kelurahan", "kecamatan", "gang")
+            else 1
+        )
+        for index in range(minimum, len(tokens)):
+            if lowered[index] in strong_stop:
+                tokens = tokens[:index]
+                lowered = lowered[:index]
+                break
+        # Kata penghubung yang menggantung di ekor sesudah
+        # pemotongan ("Jalan Pasar II dan") ikut dibuang.
+        weak_tail = {
+            "dan", "atau", "di", "ke", "untuk", "yang",
+            "kelas", "jalannya",
+        }
+        while len(tokens) > minimum and lowered[-1] in weak_tail:
+            tokens.pop()
+            lowered.pop()
+
+        cleaned = []
+        for token in tokens:
+            suffix = ""
+            while token and token[-1] in ",;":
+                suffix = token[-1] + suffix
+                token = token[:-1]
+            if (
+                not token
+                or token.lower() in ("atau", "dan", "di", "ke")
+                or any(char.isdigit() for char in token)
+                or re.fullmatch(r"[IVX]+", token)
+                or (token.isupper() and len(token) <= 4)
+            ):
+                cleaned.append(token + suffix)
+            else:
+                cleaned.append(
+                    token[:1].upper() + token[1:] + suffix
+                )
+        return " ".join(cleaned)
+
     def _road_name_fallback(self, execution_context, context):
         text = (execution_context.current_message or {}).get(
             "text"
@@ -140,11 +209,21 @@ class SlotExtractorState(BaseState):
                     "jalannya",
                     "bang",
                     "kak",
+                    "cemana",
+                    "gimana",
+                    "sekalian",
+                    "dan",
+                    "tanya",
+                    "urusannya",
+                    "in",
+                    "at",
                 ):
                     break
                 words.append(word.strip("."))
             if words:
-                return "Jalan " + " ".join(words)
+                return self._clean_place_value(
+                    "Jalan " + " ".join(words)
+                )
 
         # Fragmen jawaban pertanyaan road_name tanpa kata
         # "jalan", misalnya user menjawab "Ngumban Surbakti".
@@ -156,7 +235,7 @@ class SlotExtractorState(BaseState):
             and len(answer.split()) <= 5
             and "?" not in text
         ):
-            return answer
+            return self._clean_place_value(answer)
         return None
 
     def _keep_activity_detail(
