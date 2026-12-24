@@ -48,7 +48,7 @@ class RouterReplyState(BaseState):
         context = execution_context.context or {}
 
         debug_text = (
-            "## Current message\n\n"
+            "[debug context]\n## Current message\n\n"
             f"{current_message.get('text', '')}\n\n"
             "## Conversation context\n\n"
             "```json\n"
