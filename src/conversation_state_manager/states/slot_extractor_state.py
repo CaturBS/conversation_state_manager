@@ -59,6 +59,19 @@ class SlotExtractorState(BaseState):
                 found[slot] = self._clean_place_value(found[slot])
             if filled.get(slot):
                 filled[slot] = self._clean_place_value(filled[slot])
+        # Nomor permohonan yang tidak mengandung angka bukan
+        # nomor: extractor kadang mengarangnya dari kata user
+        # ("izin awak", "ke petugas manusia? ..."). Nilai
+        # seperti itu dibuang supaya bot bertanya nomornya,
+        # bukan merangkum karangan. Nomor pendek dan nomor
+        # ber-spasi tetap diterima selama ada angkanya.
+        for source in (found, filled):
+            number = source.get("application_number")
+            if number and not any(
+                char.isdigit() for char in str(number)
+            ):
+                del source["application_number"]
+
         activity_before = filled.get("activity_type")
         for slot, value in found.items():
             if slot not in filled or action == "CORRECT_INFORMATION":
