@@ -67,10 +67,22 @@ class SlotExtractorState(BaseState):
                 "ADD_INFORMATION",
                 "ANSWER_QUESTION",
             ):
-                # Detail lokasi yang menyusul (jalan, nomor)
-                # digabungkan dengan koma, bukan dibuang/ditimpa.
                 existing = filled[slot]
-                if value.lower() not in existing.lower():
+                if self._is_location_replacement(existing, value):
+                    # Nama jalannya berbeda (atau pilihan satu
+                    # dari dua lokasi yang disebut sebelumnya):
+                    # ini penggantian lokasi, bukan detail
+                    # tambahan. Nilai lama dibuang, bukan
+                    # ditempel, supaya rangkuman tidak basi.
+                    filled[slot] = value
+                elif existing.lower() in value.lower():
+                    # Nilai baru lebih lengkap dari yang lama
+                    # (mis. jalan yang sama plus nomornya).
+                    filled[slot] = value
+                elif value.lower() not in existing.lower():
+                    # Detail lokasi yang menyusul (kelurahan,
+                    # kecamatan, jalan, nomor) digabungkan
+                    # dengan koma, bukan dibuang/ditimpa.
                     filled[slot] = f"{existing}, {value}"
 
         if intent == "ROAD_CLASS_CHECK" and "road_name" not in filled:
@@ -125,6 +137,45 @@ class SlotExtractorState(BaseState):
             close=False,
         )
         self._missing = missing
+
+    def _street_names(self, value):
+        """Nama jalan yang disebut dalam nilai lokasi."""
+        tokens = [
+            token.strip(".,;:!?()\"'").lower()
+            for token in value.split()
+        ]
+        stop = {
+            "atau", "dan", "medan", "kelurahan", "kecamatan",
+            "gang", "nomor", "nomer", "di", "jalan", "jl",
+        }
+        names = set()
+        index = 0
+        while index < len(tokens):
+            if tokens[index] in ("jalan", "jl"):
+                name = []
+                index += 1
+                while index < len(tokens) and tokens[index] not in stop:
+                    name.append(tokens[index])
+                    index += 1
+                if name:
+                    names.add(" ".join(name))
+            else:
+                index += 1
+        return names
+
+    def _is_location_replacement(self, existing, value):
+        existing_streets = self._street_names(existing)
+        new_streets = self._street_names(value)
+        # Penggantian hanya bila dua-duanya menyebut jalan
+        # dan jalannya tidak sama persis: koreksi ke jalan
+        # lain, atau memilih satu dari dua jalan yang tadi
+        # disebut sekaligus. Detail tanpa nama jalan
+        # (kelurahan/kecamatan/nomor) adalah tambahan.
+        return bool(
+            existing_streets
+            and new_streets
+            and existing_streets != new_streets
+        )
 
     def _clean_place_value(self, value):
         tokens = value.split()

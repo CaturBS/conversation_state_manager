@@ -29,6 +29,42 @@
     {
       "expression": "melainkan",
       "match_type": "WORD"
+    },
+    {
+      "expression": "ganti ke",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ganti jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "lokasinya ganti",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "diganti",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "bukan di situ",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "bukan itu",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "pindah ke",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "yang ... aja ...",
+      "match_type": "CONSTRUCTION"
+    },
+    {
+      "expression": "lokasinya ... aja ...",
+      "match_type": "CONSTRUCTION"
     }
   ]
 }
