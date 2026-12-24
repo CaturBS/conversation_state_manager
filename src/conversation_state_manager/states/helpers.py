@@ -168,15 +168,17 @@ def send_reply(execution_context, text: str, close: bool = True) -> bool:
 
 
 def close_reply(execution_context) -> bool:
-    """Tutup reply stream pesan saat ini kalau sudah ada isinya.
+    """Tutup reply stream pesan saat ini, jamin ada balasan user.
 
-    Penjagaan jalur FAILED: kalau step gagal sesudah ada bagian
-    reply terkirim (mis. debug interpretasi), stream yang masih
-    OPEN ditutup supaya chat backend berhenti polling dan
-    menampilkan bagian yang sudah ada, bukan menunggu timeout.
-    Stream kosong tidak ditutup — endpoint replies menganggap
-    stream COMPLETED tanpa pesan sebagai error. Kembalikan True
-    kalau stream ditutup di sini.
+    Penjagaan jalur FAILED: kalau step gagal di tengah giliran,
+    stream yang masih OPEN ditutup supaya chat backend berhenti
+    polling dan menampilkan bagian yang sudah ada, bukan
+    menunggu timeout. Kalau isinya belum ada balasan untuk user
+    — stream kosong, atau hanya bagian debug ("[debug ...]" dan
+    dump context router_reply) — tambahkan balasan fallback
+    dulu, supaya giliran tidak berakhir tanpa balasan dan stream
+    COMPLETED tidak pernah kosong (endpoint replies menganggap
+    itu error). Kembalikan True kalau stream ditutup di sini.
     """
     from conversation_state_manager.repositories.reply_message_repository import (
         ReplyMessageRepository,
@@ -189,11 +191,26 @@ def close_reply(execution_context) -> bool:
     if stream is None or stream.status != "OPEN":
         return False
 
-    messages = ReplyMessageRepository(
+    message_repository = ReplyMessageRepository(
         execution_context.session
-    ).get_after_sequence(stream_id=stream.id, limit=1)
-    if not messages:
-        return False
+    )
+    messages = message_repository.get_all(stream_id=stream.id)
+    has_user_reply = any(
+        message.text
+        and not message.text.startswith("[debug")
+        and not message.text.startswith("## Current message")
+        for message in messages
+    )
+    if not has_user_reply:
+        message_repository.create(
+            stream_id=stream.id,
+            type="TEXT",
+            text=(
+                "Maaf, pesan Anda belum bisa saya proses "
+                "saat ini. Silakan coba lagi, atau jelaskan "
+                "kebutuhan Anda dengan kalimat lain."
+            ),
+        )
 
     ReplyStreamRepository(execution_context.session).complete(stream.id)
     return True
