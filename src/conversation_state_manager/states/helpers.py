@@ -250,3 +250,26 @@ def build_payload(execution_context):
             ),
         },
     }
+
+
+def take_pending_question_note(execution_context) -> str:
+    """Catatan pengakuan pertanyaan kedua dalam satu pesan.
+
+    Pesan multi-pertanyaan ("... dan sekalian tanya ...")
+    hanya bisa diproses satu intent per giliran. Pertanyaan
+    keduanya dicatat dialogue_act di context pending_question;
+    balasan pertama sesudahnya mengakuinya secara eksplisit
+    dan meminta user menyampaikannya lagi, bukan membuangnya
+    diam-diam. Catatan hanya muncul sekali: context-nya
+    dibersihkan di sini.
+    """
+    context = execution_context.context or {}
+    if not context.get("pending_question"):
+        return ""
+    execution_context.set_context_value("pending_question", None)
+    return (
+        "\n\nSaya lihat ada dua hal yang ditanyakan dalam "
+        "pesan Anda. Satu saya proses sekarang; yang satunya "
+        "silakan sampaikan lagi sesudah ini selesai supaya "
+        "tidak tercampur."
+    )

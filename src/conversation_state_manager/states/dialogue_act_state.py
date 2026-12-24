@@ -93,6 +93,29 @@ class DialogueActState(BaseState):
             result["action"] = "ADD_INFORMATION"
             result["reason"] = "fragment_guardrail"
 
+        # Pesan multi-pertanyaan: classifier hanya memilih
+        # satu intent. Pertanyaan kedua dicatat di context
+        # supaya balasan berikutnya mengakuinya secara
+        # eksplisit, bukan membuangnya diam-diam.
+        text = (
+            (execution_context.current_message or {}).get("text")
+            or ""
+        )
+        lowered = text.lower()
+        pending_question = None
+        for marker in ("sekalian", "dan juga"):
+            if marker in lowered:
+                pending_question = text[
+                    lowered.index(marker) + len(marker) :
+                ].strip(" ,.!?")
+                break
+        if pending_question is None and text.count("?") >= 2:
+            pending_question = text.split("?", 1)[1].strip()
+        if pending_question:
+            execution_context.set_context_value(
+                "pending_question", pending_question
+            )
+
         # context_updates tidak diterapkan: slot hanya diisi
         # slot_extractor, supaya satu sumber kebenaran.
         result["context_updates"] = {}

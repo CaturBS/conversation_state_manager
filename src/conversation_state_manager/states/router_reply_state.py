@@ -61,7 +61,11 @@ class RouterReplyState(BaseState):
             execution_context, debug_text, close=False
         )
         helpers.send_reply(
-            execution_context, self._fallback_text(context)
+            execution_context,
+            self._fallback_text(context)
+            + helpers.take_pending_question_note(
+                execution_context
+            ),
         )
 
     def _fallback_text(self, context) -> str:

@@ -68,7 +68,13 @@ class GeneralReplyDemoState(BaseState):
         teks = TEMPLATE.get(action, TEMPLATE_UMUM)
         # Reply penutup: menutup stream, bagian debug sebelumnya
         # sudah terkirim dengan close=False.
-        helpers.send_reply(execution_context, teks)
+        helpers.send_reply(
+            execution_context,
+            teks
+            + helpers.take_pending_question_note(
+                execution_context
+            ),
+        )
 
     def next(
         self,

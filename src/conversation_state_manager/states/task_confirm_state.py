@@ -60,6 +60,9 @@ class TaskConfirmState(BaseState):
             + "\n".join(baris)
             + "\n\nSudah benar? Jawab ya untuk melanjutkan, "
             "atau sebutkan yang perlu diubah."
+            + helpers.take_pending_question_note(
+                execution_context
+            )
         )
         execution_context.set_context_value(
             "last_bot_question",

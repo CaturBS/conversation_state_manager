@@ -69,6 +69,9 @@ class TaskExecuteState(BaseState):
             + "\n".join(detail_lines)
             + "\n\nPermintaan akan kami proses. "
             "Ada lagi yang bisa kami bantu?"
+            + helpers.take_pending_question_note(
+                execution_context
+            )
         )
         helpers.send_reply(execution_context, reply_text)
 

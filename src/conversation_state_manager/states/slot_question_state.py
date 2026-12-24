@@ -42,7 +42,13 @@ class SlotQuestionState(BaseState):
             "last_bot_question",
             {"type": "slot_question", "slot": slot, "text": pertanyaan},
         )
-        helpers.send_reply(execution_context, pertanyaan)
+        helpers.send_reply(
+            execution_context,
+            pertanyaan
+            + helpers.take_pending_question_note(
+                execution_context
+            ),
+        )
 
     def next(
         self,
