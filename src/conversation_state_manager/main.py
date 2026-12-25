@@ -129,7 +129,8 @@ if _viewer_dir.is_dir():
             # Viewer dev: jangan cache build lama. Tanpa ini
             # browser/service worker Flutter menyajikan build
             # sebelumnya sesudah rebuild, seolah perubahan
-            # tidak masuk.
+            # tidak masuk. Hapus header ini nanti setelah
+            # viewer stabil dan tidak diubah-ubah lagi.
             response.headers["Cache-Control"] = "no-cache"
         return response
 
