@@ -261,6 +261,15 @@ Widget _messageText(BuildContext context, String raw, bool isUser) {
     text = text.substring('**[demo]**'.length).trim();
     note = 'Demo — jawaban sementara.';
   }
+  final demoAt = text.indexOf('_Demo —');
+  if (demoAt >= 0) {
+    final demoNote = text
+        .substring(demoAt)
+        .replaceAll('_', '')
+        .trim();
+    text = text.substring(0, demoAt).trim();
+    note = note == null ? demoNote : '$note $demoNote';
+  }
   final engineAt = text.indexOf('Jawaban persyaratan yang resmi');
   final rincianAt = text.indexOf('Rincian persyaratan resminya');
   final splitAt = engineAt >= 0 ? engineAt : rincianAt;

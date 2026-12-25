@@ -244,6 +244,13 @@ class SlotExtractorState(BaseState):
                 or "",
             )
 
+        if "location" not in filled and context.get(
+            "pending_location"
+        ):
+            filled["location"] = context["pending_location"]
+            execution_context.set_context_value(
+                "pending_location", None
+            )
         if intent == "ROAD_CLASS_CHECK" and filled.get(
             "location"
         ):
@@ -252,13 +259,6 @@ class SlotExtractorState(BaseState):
             # Jalan Thamrin Di Kota Medan"). Buang supaya
             # context bersih, road_name yang dipakai.
             del filled["location"]
-        if "location" not in filled and context.get(
-            "pending_location"
-        ):
-            filled["location"] = context["pending_location"]
-            execution_context.set_context_value(
-                "pending_location", None
-            )
         if intent == "ROAD_CLASS_CHECK" and filled.get(
             "road_name"
         ):
