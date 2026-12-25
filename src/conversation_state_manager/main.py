@@ -126,6 +126,11 @@ if _viewer_dir.is_dir():
             response.headers[
                 "Cross-Origin-Embedder-Policy"
             ] = "require-corp"
+            # Viewer dev: jangan cache build lama. Tanpa ini
+            # browser/service worker Flutter menyajikan build
+            # sebelumnya sesudah rebuild, seolah perubahan
+            # tidak masuk.
+            response.headers["Cache-Control"] = "no-cache"
         return response
 
     app.add_middleware(
