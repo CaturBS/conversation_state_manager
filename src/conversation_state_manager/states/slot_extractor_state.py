@@ -363,7 +363,8 @@ class SlotExtractorState(BaseState):
             "urusannya", "urusan", "tanya", "nanya", "in",
             "at", "bang", "kak", "dong", "sih", "apa",
             "bisa", "boleh", "gak", "nggak", "tidak",
-            "juga", "ya", "please", "tolong",
+            "juga", "ya", "please", "tolong", "kelasnya",
+            "kelas", "itu",
         }
         # Minimal satu kata nama sesudah awalan wilayah
         # ("Jalan", "Kelurahan", ...) harus tersisa.

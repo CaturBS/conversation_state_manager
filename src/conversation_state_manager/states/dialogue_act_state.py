@@ -295,6 +295,16 @@ class DialogueActState(BaseState):
         # "hilangkan rumah saya di lokasi cuma jalan gagak 23"
         # adalah koreksi, bukan tambahan informasi.
         if question.get("type") == "confirmation" and any(
+            phrase in lowered
+            for phrase in (
+                "ya benar", "iya benar", "sudah benar",
+                "betul sekali", "ya lanjut", "lanjut saja",
+            )
+        ):
+            # "Ya benar, lanjut saja" adalah konfirmasi,
+            # bukan koreksi, walau ada kata "saja".
+            return "CONFIRM"
+        if question.get("type") == "confirmation" and any(
             word in lowered
             for word in (
                 "hilangkan", "hapus", "buang", "cuma", "saja",
