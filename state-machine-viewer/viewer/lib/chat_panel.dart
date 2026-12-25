@@ -15,6 +15,7 @@ class ChatPanel extends StatefulWidget {
     required this.suggestedChatId,
     required this.onBack,
     required this.onSend,
+    this.loading = false,
   });
 
   final String title;
@@ -30,6 +31,10 @@ class ChatPanel extends StatefulWidget {
 
   /// Kirim pesan; kembalikan pesan error, atau null kalau berhasil.
   final Future<String?> Function(int chatId, String text) onSend;
+
+  /// Transcript sedang dimuat: tampilkan shimmer, bukan
+  /// tulisan "belum ada pesan".
+  final bool loading;
 
   @override
   State<ChatPanel> createState() => _ChatPanelState();
@@ -121,10 +126,13 @@ class _ChatPanelState extends State<ChatPanel> {
         ),
         const Divider(),
         Expanded(
-          child: widget.items.isEmpty
-              ? const Center(
-                  child: Text('Belum ada pesan. Kirim pesan pertama.'),
-                )
+          child: widget.loading && widget.items.isEmpty
+              ? const _ChatShimmer()
+              : widget.items.isEmpty
+                  ? const Center(
+                      child:
+                          Text('Belum ada pesan. Kirim pesan pertama.'),
+                    )
               : ListView.builder(
                   controller: _scrollController,
                   padding: const EdgeInsets.all(12),
@@ -235,6 +243,67 @@ class _ChatPanelState extends State<ChatPanel> {
           ),
         ),
       ],
+    );
+  }
+}
+
+
+/// Skeleton shimmer saat transcript dimuat: bubble-bubble
+/// abu-abu berdenyut, tanpa paket tambahan.
+class _ChatShimmer extends StatefulWidget {
+  const _ChatShimmer();
+
+  @override
+  State<_ChatShimmer> createState() => _ChatShimmerState();
+}
+
+class _ChatShimmerState extends State<_ChatShimmer>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Widget _bubble(bool right, double width) {
+    final scheme = Theme.of(context).colorScheme;
+    return Align(
+      alignment:
+          right ? Alignment.centerRight : Alignment.centerLeft,
+      child: FadeTransition(
+        opacity: Tween<double>(begin: 0.35, end: 0.9)
+            .animate(_controller),
+        child: Container(
+          width: width,
+          height: 44,
+          margin: const EdgeInsets.symmetric(vertical: 6),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          _bubble(false, 220),
+          _bubble(true, 160),
+          _bubble(false, 260),
+          _bubble(true, 120),
+        ],
+      ),
     );
   }
 }

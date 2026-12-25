@@ -84,6 +84,7 @@ class _ViewerPageState extends State<ViewerPage> {
   bool _showChat = false;
   bool _contextCollapsed = false;
   bool _showDiagram = false;
+  bool _chatLoading = false;
   double _contextWidth = 380;
   String _searchQuery = '';
 
@@ -175,6 +176,7 @@ class _ViewerPageState extends State<ViewerPage> {
       });
       return;
     };
+    setState(() => _chatLoading = true);
     ApiResult conversationResult = await _api.getConversation(_selectedConversationId!);
     ApiResult messageResult = await _api.getMessages(_selectedConversationId!);
     ApiResult historyResult = await _api.getHistory(_selectedConversationId!);
@@ -184,6 +186,7 @@ class _ViewerPageState extends State<ViewerPage> {
     ApiResult chatResult = await _api.getChat(_selectedConversationId!);
     print(listApi.asMap);
     setState(() {
+      _chatLoading = false;
       if (conversationResult.ok) {
         _conversationInfo = conversationResult.asMap;
       }
@@ -508,6 +511,7 @@ class _ViewerPageState extends State<ViewerPage> {
                                 });
                               },
                               onSend: _sendChatMessage,
+                              loading: _chatLoading,
                             )
                           else
                             const SizedBox.shrink(),
