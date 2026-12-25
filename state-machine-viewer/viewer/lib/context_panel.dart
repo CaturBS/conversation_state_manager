@@ -18,6 +18,7 @@ class ContextPanel extends StatelessWidget {
     required this.contextData,
     this.lastReplyText,
     this.currentStateId,
+    this.onCollapse,
   });
 
   /// Context terakhir conversation (Map dari event stream).
@@ -28,6 +29,9 @@ class ContextPanel extends StatelessWidget {
 
   /// State terakhir conversation, untuk judul panel.
   final String? currentStateId;
+
+  /// Lipat panel; tombolnya di header panel sendiri.
+  final VoidCallback? onCollapse;
 
   String _slotText(dynamic value) {
     if (value is Map) {
@@ -94,6 +98,13 @@ class ContextPanel extends StatelessWidget {
                   'Context terakhir',
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
+                const Spacer(),
+                if (onCollapse != null)
+                  IconButton(
+                    icon: const Icon(Icons.chevron_right),
+                    tooltip: 'Sembunyikan context',
+                    onPressed: onCollapse,
+                  ),
                 if (currentStateId != null) ...[
                   const SizedBox(width: 8),
                   Chip(

@@ -91,7 +91,7 @@ class _StateDiagramState extends State<StateDiagram> {
               ),
               Positioned(
                 right: 8,
-                bottom: 8,
+                top: 8,
                 child: Card(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

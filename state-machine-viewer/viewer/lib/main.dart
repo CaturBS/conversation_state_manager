@@ -563,33 +563,15 @@ class _ViewerPageState extends State<ViewerPage> {
                             width: 380,
                             child: Padding(
                               padding: EdgeInsets.all(2),
-                              child: Column(
-                                children: [
-                                  Align(
-                                    alignment:
-                                        Alignment.centerRight,
-                                    child: IconButton(
-                                      icon: const Icon(
-                                          Icons.chevron_right),
-                                      tooltip:
-                                          'Sembunyikan context',
-                                      onPressed: () => setState(
-                                          () =>
-                                              _contextCollapsed =
-                                                  true),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: ContextPanel(
+                              child: ContextPanel(
                                 contextData: _latestContext,
                                 lastReplyText: _lastReplyText,
-                                      currentStateId:
-                                          _conversationInfo?[
-                                                  'current_state_id']
-                                              as String?,
-                                    ),
-                                  ),
-                                ],
+                                currentStateId:
+                                    _conversationInfo?[
+                                            'current_state_id']
+                                        as String?,
+                                onCollapse: () => setState(
+                                    () => _contextCollapsed = true),
                               ),
                             ),
                           ),
