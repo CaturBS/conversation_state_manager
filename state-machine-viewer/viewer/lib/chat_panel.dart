@@ -134,7 +134,6 @@ class _ChatPanelState extends State<ChatPanel> {
                           Text('Belum ada pesan. Kirim pesan pertama.'),
                     )
               : ListView.builder(
-                  padding: const EdgeInsets.only(top: 12, bottom: 8),
                   controller: _scrollController,
                   padding: const EdgeInsets.all(12),
                   itemCount: widget.items.length,
