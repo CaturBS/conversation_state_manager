@@ -69,6 +69,7 @@ class _ViewerPageState extends State<ViewerPage> {
   List<Map<String, dynamic>> _apiCalls = [];
 
   bool _showChat = false;
+  bool _contextCollapsed = false;
   List<Map<String, dynamic>> _chatItems = [];
   Map<String, dynamic> _latestContext = {};
   String? _lastReplyText;
@@ -544,17 +545,51 @@ class _ViewerPageState extends State<ViewerPage> {
                             ],
                           ),
                         ),
-                        if (_selectedConversationId != null)
+                        if (_selectedConversationId != null &&
+                            _contextCollapsed)
+                          SizedBox(
+                            width: 48,
+                            child: IconButton(
+                              icon: const Icon(
+                                  Icons.chevron_left),
+                              tooltip: 'Tampilkan context',
+                              onPressed: () => setState(
+                                  () => _contextCollapsed = false),
+                            ),
+                          ),
+                        if (_selectedConversationId != null &&
+                            !_contextCollapsed)
                           SizedBox(
                             width: 380,
                             child: Padding(
                               padding: EdgeInsets.all(2),
-                              child: ContextPanel(
+                              child: Column(
+                                children: [
+                                  Align(
+                                    alignment:
+                                        Alignment.centerRight,
+                                    child: IconButton(
+                                      icon: const Icon(
+                                          Icons.chevron_right),
+                                      tooltip:
+                                          'Sembunyikan context',
+                                      onPressed: () => setState(
+                                          () =>
+                                              _contextCollapsed =
+                                                  true),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: ContextPanel(
                                 contextData: _latestContext,
                                 lastReplyText: _lastReplyText,
-                                currentStateId:
-                                    _conversationInfo?['current_state_id']
-                                        as String?,
+                                      currentStateId:
+                                          _conversationInfo?[
+                                                  'current_state_id']
+                                              as String?,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

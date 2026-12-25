@@ -176,7 +176,7 @@ class _StateDiagramState extends State<StateDiagram> {
         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: active
-              ? scheme.primaryContainer
+              ? scheme.primary
               : scheme.surfaceContainerHighest,
           border: Border.all(
             color: active ? scheme.primary : scheme.outline,
@@ -187,10 +187,19 @@ class _StateDiagramState extends State<StateDiagram> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(sub,
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            Text('$count state',
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              sub,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: active ? scheme.onPrimary : null,
+              ),
+            ),
+            Text(
+              '$count state',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: active ? scheme.onPrimary : null,
+                  ),
+            ),
           ],
         ),
       ),
@@ -234,7 +243,7 @@ class _StateDiagramState extends State<StateDiagram> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: active
-              ? scheme.primaryContainer
+              ? scheme.primary
               : visited
               ? scheme.secondaryContainer
               : scheme.surfaceContainerHighest,
@@ -244,7 +253,13 @@ class _StateDiagramState extends State<StateDiagram> {
           ),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(s.id),
+        child: Text(
+          s.id,
+          style: TextStyle(
+            color: active ? scheme.onPrimary : null,
+            fontWeight: active ? FontWeight.bold : null,
+          ),
+        ),
       ),
     );
   }

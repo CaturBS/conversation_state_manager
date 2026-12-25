@@ -175,9 +175,20 @@ class _ChatPanelState extends State<ChatPanel> {
         if (_error != null)
           Padding(
             padding: const EdgeInsets.all(8),
-            child: Text(
-              _error!,
-              style: TextStyle(color: colors.error),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Gagal mengirim: $_error',
+                    style: TextStyle(color: colors.error),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: _sending ? null : _send,
+                  icon: const Icon(Icons.refresh, size: 16),
+                  label: const Text('Kirim ulang'),
+                ),
+              ],
             ),
           ),
         Padding(
