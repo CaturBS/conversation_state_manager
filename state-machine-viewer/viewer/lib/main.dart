@@ -13,6 +13,11 @@ import 'chat_panel.dart';
 import 'context_panel.dart';
 
 void main() {
+  // Paksa semantics tree menyala: Flutter web menggambar ke
+  // canvas, jadi tanpa ini elemen viewer tidak terbaca
+  // struktur aksesibilitas/otomasi browser sama sekali.
+  WidgetsFlutterBinding.ensureInitialized();
+  SemanticsBinding.instance.ensureSemantics();
   runApp(const ViewerApp());
 }
 
