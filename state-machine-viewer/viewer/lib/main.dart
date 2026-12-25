@@ -310,7 +310,7 @@ class _ViewerPageState extends State<ViewerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('State Machine Viewer'),
+        title: const Text('State Machine Viewer · ui-zoom'),
         actions: [
           IconButton(
             tooltip: 'Refresh sekarang',
