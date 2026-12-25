@@ -9,6 +9,8 @@ import 'package:state_machine_viewer/state_meta.dart';
 import 'package:state_machine_viewer/subsystem_graph.dart';
 
 import 'api.dart';
+import 'chat_panel.dart';
+import 'context_panel.dart';
 
 void main() {
   runApp(const ViewerApp());
@@ -60,7 +62,10 @@ class _ViewerPageState extends State<ViewerPage> {
   List<Map<String, dynamic>> _history = [];
   List<Map<String, dynamic>> _apiCalls = [];
 
-  TextEditingController? _chatController;
+  bool _showChat = false;
+  List<Map<String, dynamic>> _chatItems = [];
+  Map<String, dynamic> _latestContext = {};
+  String? _lastReplyText;
   @override
   void initState() {
     super.initState();
@@ -141,6 +146,7 @@ class _ViewerPageState extends State<ViewerPage> {
     ApiResult listApi = await _api.listApiCalls(
       conversationId: _selectedConversationId,
     );
+    ApiResult chatResult = await _api.getChat(_selectedConversationId!);
     print(listApi.asMap);
     setState(() {
       if (conversationResult.ok) {
@@ -159,6 +165,16 @@ class _ViewerPageState extends State<ViewerPage> {
 
         ];
       }
+      if (chatResult.ok) {
+        _chatItems = [
+          for (final item in (chatResult.asMap['items'] as List? ?? []))
+            item as Map<String, dynamic>,
+        ];
+      }
+      if (_conversationInfo?['context'] is Map<String, dynamic>) {
+        _latestContext =
+            _conversationInfo!['context'] as Map<String, dynamic>;
+      }
       if (listApi.ok) {
         _apiCalls = [
           for (final ap in (listApi.asMap['api_calls'] as List? ?? []))
@@ -167,6 +183,56 @@ class _ViewerPageState extends State<ViewerPage> {
       }
     });
     _isBusyChangeConversation =false;
+  }
+
+  void _addConversation() async {
+    final result = await _api.createConversation();
+    if (!mounted || !result.ok) return;
+    final conversationId =
+        result.asMap['conversation_id'] as String?;
+    if (conversationId == null) return;
+    setState(() {
+      _selectedConversationId = conversationId;
+      _showChat = true;
+      _chatItems = [];
+      _latestContext = {};
+      _lastReplyText = null;
+    });
+    _setConversationId(conversationId);
+    _refreshAll();
+  }
+
+  Future<String?> _sendChatMessage(int chatId, String text) async {
+    if (_selectedConversationId == null) {
+      return 'Belum ada conversation dipilih.';
+    }
+    final result = await _api.sendMessage(
+      _selectedConversationId!,
+      chatId,
+      text,
+    );
+    if (!result.ok) return result.errorText;
+    _refreshConversation();
+    return null;
+  }
+
+  int get _suggestedChatId {
+    var last = 0;
+    for (final item in _chatItems) {
+      final chatId = item['chat_id'];
+      if (chatId is int && chatId > last) last = chatId;
+    }
+    return last + 1;
+  }
+
+  String get _selectedTitle {
+    for (final conversation in _conversations) {
+      if (conversation['conversation_id'] ==
+          _selectedConversationId) {
+        return '${conversation['title'] ?? 'Conversation'}';
+      }
+    }
+    return 'Conversation baru';
   }
 
   void _openViewerStream() {
@@ -183,6 +249,30 @@ class _ViewerPageState extends State<ViewerPage> {
               _refreshAll();
             case 'state_execution':
               if (event['conversation_id'] == _selectedConversationId){
+                _refreshConversation();
+              }
+            case 'active_snapshot':
+              if (event['conversation_id'] == _selectedConversationId) {
+                setState(() {
+                  if (event['context'] is Map<String, dynamic>) {
+                    _latestContext =
+                        event['context'] as Map<String, dynamic>;
+                  }
+                  final lastReply = event['last_reply'];
+                  if (lastReply is Map) {
+                    _lastReplyText = lastReply['text'] as String?;
+                  }
+                });
+              }
+            case 'reply_sent':
+              if (event['conversation_id'] == _selectedConversationId) {
+                setState(() {
+                  if (event['context'] is Map<String, dynamic>) {
+                    _latestContext =
+                        event['context'] as Map<String, dynamic>;
+                  }
+                  _lastReplyText = event['text'] as String?;
+                });
                 _refreshConversation();
               }
             case 'active_conversation_changed':
@@ -244,16 +334,42 @@ class _ViewerPageState extends State<ViewerPage> {
                     width: 500,
                     child: Padding(
                       padding: EdgeInsets.all(2),
-                      child: Column(
+                      child: _showChat &&
+                              _selectedConversationId != null
+                          ? ChatPanel(
+                              title: _selectedTitle,
+                              items: _chatItems,
+                              suggestedChatId: _suggestedChatId,
+                              onBack: () {
+                                setState(() {
+                                  _showChat = false;
+                                });
+                              },
+                              onSend: _sendChatMessage,
+                            )
+                          : Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                              "Conversations",
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  "Conversations",
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              FilledButton.icon(
+                                onPressed: _addConversation,
+                                icon: const Icon(Icons.add),
+                                label: const Text(
+                                  'Tambah conversation',
+                                ),
+                              ),
+                            ],
                           ),
                           Divider(),
                           if (_conversationListIsLoaded == false) CircularProgressIndicator(),
@@ -308,11 +424,8 @@ class _ViewerPageState extends State<ViewerPage> {
                                             onTap: () async {
                                               setState(() {
                                                 _isBusyChangeConversation = true;
-                                                if (_selectedConversationId == conversationDetail['conversation_id']) {
-                                                  _selectedConversationId = null;
-                                                } else {
-                                                  _selectedConversationId = conversationDetail['conversation_id'];
-                                                }
+                                                _selectedConversationId = conversationDetail['conversation_id'];
+                                                _showChat = true;
                                               });
                                               _setConversationId(conversationDetail['conversation_id']);
                                             },
@@ -331,12 +444,16 @@ class _ViewerPageState extends State<ViewerPage> {
                   ),
 
                   Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: _states!=null?(_states.length>0?_makeStateDiagram(_states,_history):Text('load state')):CircularProgressIndicator(),
-                        ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _states!=null?(_states.length>0?_makeStateDiagram(_states,_history):Text('load state')):CircularProgressIndicator(),
+                              ),
                         // SizedBox(
                         //   height: 400,
                         //   child: Padding(
@@ -380,36 +497,23 @@ class _ViewerPageState extends State<ViewerPage> {
                         //     },
                         //   ),
                         // ),
-                        Padding(
-                          padding: EdgeInsets.all(10),
-                          child: Card(
-                            child: InkWell(
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Card(
-                                      child: TextField(
-                                        controller: _chatController,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Isi pesan',
-                                          border: OutlineInputBorder(),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  FilledButton.icon(
-                                    onPressed: () async {
-
-                                    },
-                                    icon: const Icon(Icons.send),
-                                    label: const Text('Kirim'),
-                                  ),
-                                ],
+                            ],
+                          ),
+                        ),
+                        if (_selectedConversationId != null)
+                          SizedBox(
+                            width: 380,
+                            child: Padding(
+                              padding: EdgeInsets.all(2),
+                              child: ContextPanel(
+                                contextData: _latestContext,
+                                lastReplyText: _lastReplyText,
+                                currentStateId:
+                                    _conversationInfo?['current_state_id']
+                                        as String?,
                               ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   )

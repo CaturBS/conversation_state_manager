@@ -11,6 +11,7 @@ return raw metadata and raw context instead of a fixed schema.
 - POST /conversations                   create a new conversation
 - GET  /conversations/{id}              detail incl. context
 - GET  /conversations/{id}/messages     incoming messages
+- GET  /conversations/{id}/chat         transcript user + bot
 
 Sending a test message reuses POST /messages (the viewer suggests a
 chat_id, the user may edit it), stepping reuses
@@ -217,6 +218,71 @@ def list_messages(
             for message in messages
         ]
     }
+
+
+@router.get("/conversations/{conversation_id}/chat")
+def get_chat(
+    conversation_id: UUID,
+    session: Session = Depends(get_db),
+):
+    """Transcript satu conversation: pesan user + reply bot.
+
+    Digabung per chat_id (satu giliran = satu chat_id): pesan
+    user dulu, lalu reply bot urut sequence_no. Untuk panel
+    chat viewer; reply baru juga datang lewat event reply_sent.
+    """
+    from sqlalchemy import select
+
+    from conversation_state_manager.models.reply_message import (
+        ReplyMessage,
+    )
+    from conversation_state_manager.models.reply_stream import (
+        ReplyStream,
+    )
+
+    message_repository = MessageRepository(session)
+    items = []
+    for message in message_repository.list_by_conversation(
+        conversation_id
+    ):
+        items.append(
+            {
+                "chat_id": message.chat_id,
+                "sender": "user",
+                "sequence_no": 0,
+                "text": message.content,
+                "created_at": _iso(message.created_at),
+            }
+        )
+    rows = session.execute(
+        select(ReplyMessage, ReplyStream.chat_id)
+        .join(
+            ReplyStream,
+            ReplyMessage.stream_id == ReplyStream.id,
+        )
+        .where(ReplyStream.conversation_id == conversation_id)
+        .order_by(
+            ReplyStream.chat_id, ReplyMessage.sequence_no
+        )
+    ).all()
+    for reply, chat_id in rows:
+        items.append(
+            {
+                "chat_id": chat_id,
+                "sender": "bot",
+                "sequence_no": reply.sequence_no,
+                "text": reply.text,
+                "created_at": _iso(reply.created_at),
+            }
+        )
+    items.sort(
+        key=lambda item: (
+            item["chat_id"],
+            0 if item["sender"] == "user" else 1,
+            item["sequence_no"],
+        )
+    )
+    return {"conversation_id": str(conversation_id), "items": items}
 
 
 @router.get("/coordinator")

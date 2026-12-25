@@ -1,0 +1,204 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Panel chat satu conversation, menggantikan daftar conversation
+/// di panel kiri. Tombol back kembali ke daftar.
+///
+/// Isi transcript dari GET /conversations/{id}/chat (pesan user +
+/// reply bot per chat_id). Reply baru masuk lewat event
+/// reply_sent di stream viewer; halaman induk yang memuat ulang
+/// transcript-nya lalu meneruskannya ke sini.
+class ChatPanel extends StatefulWidget {
+  const ChatPanel({
+    super.key,
+    required this.title,
+    required this.items,
+    required this.suggestedChatId,
+    required this.onBack,
+    required this.onSend,
+  });
+
+  final String title;
+
+  /// Item transcript: {chat_id, sender: user|bot, text}.
+  final List<Map<String, dynamic>> items;
+
+  /// chat_id usulan berikutnya (terakhir + 1). Tetap bisa diubah
+  /// manual untuk simulasi kirim ulang / tidak urut.
+  final int suggestedChatId;
+
+  final VoidCallback onBack;
+
+  /// Kirim pesan; kembalikan pesan error, atau null kalau berhasil.
+  final Future<String?> Function(int chatId, String text) onSend;
+
+  @override
+  State<ChatPanel> createState() => _ChatPanelState();
+}
+
+class _ChatPanelState extends State<ChatPanel> {
+  final TextEditingController _textController =
+      TextEditingController();
+  final TextEditingController _chatIdController =
+      TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  bool _sending = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _chatIdController.text = '${widget.suggestedChatId}';
+  }
+
+  @override
+  void didUpdateWidget(ChatPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.suggestedChatId != oldWidget.suggestedChatId) {
+      _chatIdController.text = '${widget.suggestedChatId}';
+    }
+    if (widget.items.length != oldWidget.items.length) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scrollController.hasClients) {
+          _scrollController.jumpTo(
+            _scrollController.position.maxScrollExtent,
+          );
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _textController.dispose();
+    _chatIdController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final text = _textController.text.trim();
+    final chatId = int.tryParse(_chatIdController.text.trim());
+    if (text.isEmpty || chatId == null || _sending) return;
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
+    final error = await widget.onSend(chatId, text);
+    if (!mounted) return;
+    setState(() {
+      _sending = false;
+      _error = error;
+      if (error == null) _textController.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            IconButton(
+              tooltip: 'Kembali ke daftar conversation',
+              onPressed: widget.onBack,
+              icon: const Icon(Icons.arrow_back),
+            ),
+            Expanded(
+              child: Text(
+                widget.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const Divider(),
+        Expanded(
+          child: widget.items.isEmpty
+              ? const Center(
+                  child: Text('Belum ada pesan. Kirim pesan pertama.'),
+                )
+              : ListView.builder(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.all(8),
+                  itemCount: widget.items.length,
+                  itemBuilder: (context, index) {
+                    final item = widget.items[index];
+                    final isUser = item['sender'] == 'user';
+                    return Align(
+                      alignment: isUser
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(
+                          vertical: 4,
+                        ),
+                        padding: const EdgeInsets.all(10),
+                        constraints: const BoxConstraints(
+                          maxWidth: 360,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isUser
+                              ? colors.primaryContainer
+                              : colors.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: SelectableText('${item['text'] ?? ''}'),
+                      ),
+                    );
+                  },
+                ),
+        ),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              _error!,
+              style: TextStyle(color: colors.error),
+            ),
+          ),
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 72,
+                child: TextField(
+                  controller: _chatIdController,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'chat_id',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: _textController,
+                  decoration: const InputDecoration(
+                    labelText: 'Isi pesan',
+                    border: OutlineInputBorder(),
+                  ),
+                  onSubmitted: (_) => _send(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              FilledButton.icon(
+                onPressed: _sending ? null : _send,
+                icon: const Icon(Icons.send),
+                label: const Text('Kirim'),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -88,6 +88,11 @@ class ApiClient {
   Future<ApiResult> getMessages(String id) =>
       _get('/conversations/$id/messages');
 
+  /// Transcript chat satu conversation: pesan user + reply bot
+  /// tergabung per chat_id, untuk panel chat viewer.
+  Future<ApiResult> getChat(String id) =>
+      _get('/conversations/$id/chat');
+
   Future<ApiResult> getHistory(String id) =>
       _get('/conversations/$id/history?limit=100');
 
