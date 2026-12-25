@@ -72,6 +72,21 @@ class SlotExtractorState(BaseState):
             ):
                 del source["application_number"]
 
+        # Kata sapaan bukan kegiatan: extractor kadang
+        # mengembalikan "bang" sebagai activity_type pada
+        # giliran pengayaan ("luasnya 20x30 meter bang"),
+        # lalu koreksi-dalam-praktik menimpa kegiatan lama
+        # yang benar. Nilai yang isinya hanya sapaan dibuang.
+        found_activity = found.get("activity_type")
+        if found_activity and all(
+            word in {
+                "bang", "kak", "pak", "bu", "mas", "mbak",
+                "om", "tante", "bapak", "ibu", "saudara",
+            }
+            for word in str(found_activity).lower().split()
+        ):
+            del found["activity_type"]
+
         activity_before = filled.get("activity_type")
         pending_confirmation = (
             (context.get("last_bot_question") or {}).get("type")

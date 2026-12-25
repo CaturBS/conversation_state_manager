@@ -219,7 +219,10 @@ class _StateDiagramState extends State<StateDiagram> {
       ..levelSeparation = 48;
     // GraphView sudah membawa InteractiveViewer-nya sendiri;
     // membungkusnya lagi membuat graph tergambar di luar layar.
-    return GraphView.builder(
+    // ClipRect menahan lukisan graph supaya tidak meluber ke
+    // panel context di kanan.
+    return ClipRect(
+      child: GraphView.builder(
       graph: graph,
       algorithm: SugiyamaAlgorithm(configuration),
       paint: Paint()
@@ -227,6 +230,7 @@ class _StateDiagramState extends State<StateDiagram> {
         ..strokeWidth = 1
         ..style = PaintingStyle.stroke,
       builder: (node) => builder(node.key!.value as String),
+      ),
     );
   }
 
