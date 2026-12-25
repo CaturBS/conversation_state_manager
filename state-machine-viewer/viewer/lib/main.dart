@@ -22,18 +22,31 @@ void main() {
   runApp(const ViewerApp());
 }
 
+final themeModeNotifier = ValueNotifier<ThemeMode>(ThemeMode.light);
+
 class ViewerApp extends StatelessWidget {
   const ViewerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'State Machine Viewer',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeModeNotifier,
+      builder: (context, mode, _) => MaterialApp(
+        title: 'State Machine Viewer',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+          useMaterial3: true,
+        ),
+        darkTheme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.teal,
+            brightness: Brightness.dark,
+          ),
+          useMaterial3: true,
+        ),
+        themeMode: mode,
+        home: const ViewerPage(),
       ),
-      home: const ViewerPage(),
     );
   }
 }
@@ -70,6 +83,20 @@ class _ViewerPageState extends State<ViewerPage> {
 
   bool _showChat = false;
   bool _contextCollapsed = false;
+  double _contextWidth = 380;
+  String _searchQuery = '';
+
+  List<Map<String, dynamic>> get _visibleConversations {
+    final q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return _conversations;
+    return _conversations.where((c) {
+      return '${c['title'] ?? ''}'.toLowerCase().contains(q) ||
+          '${c['current_state_id'] ?? ''}'
+              .toLowerCase()
+              .contains(q) ||
+          '${c['status'] ?? ''}'.toLowerCase().contains(q);
+    }).toList();
+  }
   List<Map<String, dynamic>> _chatItems = [];
   Map<String, dynamic> _latestContext = {};
   String? _lastReplyText;
@@ -313,6 +340,16 @@ class _ViewerPageState extends State<ViewerPage> {
         title: const Text('State Machine Viewer'),
         actions: [
           IconButton(
+            tooltip: 'Mode gelap/terang',
+            onPressed: () {
+              themeModeNotifier.value =
+                  themeModeNotifier.value == ThemeMode.dark
+                      ? ThemeMode.light
+                      : ThemeMode.dark;
+            },
+            icon: const Icon(Icons.dark_mode_outlined),
+          ),
+          IconButton(
             tooltip: 'Refresh sekarang',
             onPressed: (){},
             icon: const Icon(Icons.refresh),
@@ -372,17 +409,32 @@ class _ViewerPageState extends State<ViewerPage> {
                             ],
                           ),
                           Divider(),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8),
+                            child: TextField(
+                              decoration: const InputDecoration(
+                                prefixIcon: Icon(Icons.search),
+                                hintText:
+                                    'Cari judul, state, status…',
+                                border: OutlineInputBorder(),
+                                isDense: true,
+                              ),
+                              onChanged: (v) =>
+                                  setState(() => _searchQuery = v),
+                            ),
+                          ),
                           if (_conversationListIsLoaded == false) CircularProgressIndicator(),
-                          if (_conversations.length==0) Text("No conversations data"),
-                          if (_conversations.length>0)
+                          if (_visibleConversations.length==0) Text("No conversations data"),
+                          if (_visibleConversations.length>0)
                             Expanded(
                               child: _makeScroll(
                                 ListView.builder(
                                     physics: NeverScrollableScrollPhysics(),
                                     shrinkWrap: true,
-                                    itemCount: _conversations.length,
+                                    itemCount: _visibleConversations.length,
                                     itemBuilder: (ctx,idx){
-                                      var conversationDetail = _conversations[idx];
+                                      var conversationDetail = _visibleConversations[idx];
                                       bool isSelected = false;
                                       if (_selectedConversationId != null) {
                                         isSelected = _selectedConversationId == conversationDetail['conversation_id'];
@@ -559,8 +611,26 @@ class _ViewerPageState extends State<ViewerPage> {
                           ),
                         if (_selectedConversationId != null &&
                             !_contextCollapsed)
+                          GestureDetector(
+                            behavior: HitTestBehavior.translucent,
+                            onHorizontalDragUpdate: (details) {
+                              setState(() {
+                                _contextWidth =
+                                    (_contextWidth - details.delta.dx)
+                                        .clamp(280, 560);
+                              });
+                            },
+                            child: Container(
+                              width: 8,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant,
+                            ),
+                          ),
+                        if (_selectedConversationId != null &&
+                            !_contextCollapsed)
                           SizedBox(
-                            width: 380,
+                            width: _contextWidth,
                             child: Padding(
                               padding: EdgeInsets.all(2),
                               child: ContextPanel(
