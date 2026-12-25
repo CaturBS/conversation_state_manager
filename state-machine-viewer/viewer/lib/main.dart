@@ -404,7 +404,7 @@ class _ViewerPageState extends State<ViewerPage> {
                                 onPressed: _addConversation,
                                 icon: const Icon(Icons.add),
                                 label: const Text(
-                                  'Tambah conversation',
+                                  'Tambah',
                                 ),
                               ),
                             ],
@@ -464,7 +464,7 @@ class _ViewerPageState extends State<ViewerPage> {
                                                 ),
                                               ),
                                             ),
-                                            trailing: Chip(label: Text(conversationDetail['status'])),
+                                            trailing: Chip(label: Text('${conversationDetail['status'] ?? '-'}')),
                                             selected: isSelected,
                                             selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
                                             onTap: () async {

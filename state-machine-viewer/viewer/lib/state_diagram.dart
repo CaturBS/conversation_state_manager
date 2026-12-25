@@ -307,7 +307,8 @@ class _StateDiagramState extends State<StateDiagram> {
     if (widget.executions.isEmpty) return const SizedBox.shrink();
     return Container(
       padding: const EdgeInsets.all(8),
-      child: SingleChildScrollView(
+      child: ClipRect(
+        child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
@@ -320,6 +321,7 @@ class _StateDiagramState extends State<StateDiagram> {
               ),
             ],
           ],
+        ),
         ),
       ),
     );

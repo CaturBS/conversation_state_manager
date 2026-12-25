@@ -98,6 +98,18 @@ class ContextPanel extends StatelessWidget {
                   'Context terakhir',
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
+                if (currentStateId != null) ...[
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Chip(
+                      label: Text(
+                        currentStateId!,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                ],
                 const Spacer(),
                 if (onCollapse != null)
                   IconButton(
@@ -105,13 +117,6 @@ class ContextPanel extends StatelessWidget {
                     tooltip: 'Sembunyikan context',
                     onPressed: onCollapse,
                   ),
-                if (currentStateId != null) ...[
-                  const SizedBox(width: 8),
-                  Chip(
-                    label: Text(currentStateId!),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ],
               ],
             ),
             if (lastReplyText != null &&
