@@ -525,6 +525,8 @@ class _ViewerPageState extends State<ViewerPage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (_showDiagram ||
+                            _selectedConversationId == null)
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -680,7 +682,26 @@ class _ViewerPageState extends State<ViewerPage> {
                             ),
                           ),
                         if (_selectedConversationId != null &&
-                            !_contextCollapsed)
+                            !_contextCollapsed &&
+                            !_showDiagram)
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.all(8),
+                              child: ContextPanel(
+                                contextData: _latestContext,
+                                lastReplyText: _lastReplyText,
+                                currentStateId:
+                                    _conversationInfo?[
+                                            'current_state_id']
+                                        as String?,
+                                onCollapse: () => setState(
+                                    () => _contextCollapsed = true),
+                              ),
+                            ),
+                          ),
+                        if (_selectedConversationId != null &&
+                            !_contextCollapsed &&
+                            _showDiagram)
                           SizedBox(
                             width: _contextWidth,
                             child: Padding(
