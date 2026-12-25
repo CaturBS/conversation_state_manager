@@ -162,7 +162,11 @@ class ContextPanel extends StatelessWidget {
             const Divider(height: 24),
             Expanded(
               child: SingleChildScrollView(
-                child: JsonTreeView(value: contextData),
+                scrollDirection: Axis.horizontal,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.vertical,
+                  child: JsonTreeView(value: contextData),
+                ),
               ),
             ),
           ],

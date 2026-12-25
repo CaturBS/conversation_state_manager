@@ -85,7 +85,7 @@ class _ViewerPageState extends State<ViewerPage> {
   bool _showContext = false;
   bool _showDiagram = false;
   bool _chatLoading = false;
-  double _contextWidth = 380;
+  double _contextWidth = 350;
   String _searchQuery = '';
 
   final ScrollController _listScroll = ScrollController();
@@ -146,6 +146,7 @@ class _ViewerPageState extends State<ViewerPage> {
       ),
     );
   }
+
   void _refreshAll() async{
     final statesResult = await _api.getStates();
     final conversationsResult = await _api.listConversations(
@@ -362,10 +363,13 @@ class _ViewerPageState extends State<ViewerPage> {
 
   @override
   Widget build(BuildContext context) {
+    // final size = MediaQuery.sizeOf(context);
+    // final double screenWidth = size.width;
     return Scaffold(
       appBar: AppBar(
         title: const Text('State Machine Viewer'),
         actions: [
+          if (_selectedConversationId != null)
           TextButton.icon(
             onPressed: () =>
                 setState(() => _showDiagram = !_showDiagram),
@@ -375,6 +379,7 @@ class _ViewerPageState extends State<ViewerPage> {
             label: Text(
                 _showDiagram ? 'Sembunyikan diagram' : 'Diagram'),
           ),
+          if (_selectedConversationId != null)
           TextButton.icon(
             onPressed: () =>
                 setState(() => _showContext = !_showContext),
@@ -421,11 +426,11 @@ class _ViewerPageState extends State<ViewerPage> {
                 builder: (context, constraints) {
                   final total = constraints.maxWidth;
                   final chatWidth = _showDiagram && _showContext
-                      ? 360.0
+                      ? total /3
                       : _showDiagram
-                          ? total - 576
+                          ? total *2/ 5
                           : _showContext
-                              ? total - 396
+                              ? total *4/5
                               : total;
                   return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -573,6 +578,7 @@ class _ViewerPageState extends State<ViewerPage> {
                         if (_showDiagram &&
                             _selectedConversationId != null)
                         Expanded(
+                          flex:2,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
@@ -728,11 +734,11 @@ class _ViewerPageState extends State<ViewerPage> {
                                 contextData: _latestContext,
                                 lastReplyText: _lastReplyText,
                                 currentStateId:
-                                    _conversationInfo?[
-                                            'current_state_id']
-                                        as String?,
+                                _conversationInfo?[
+                                'current_state_id']
+                                as String?,
                                 onCollapse: () => setState(
-                                    () => _showContext = false),
+                                        () => _showContext = false),
                               ),
                             ),
                           ),
