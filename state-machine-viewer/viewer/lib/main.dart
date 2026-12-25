@@ -82,7 +82,7 @@ class _ViewerPageState extends State<ViewerPage> {
   List<Map<String, dynamic>> _apiCalls = [];
 
   bool _showChat = false;
-  bool _contextCollapsed = false;
+  bool _showContext = false;
   bool _showDiagram = false;
   bool _chatLoading = false;
   double _contextWidth = 380;
@@ -352,6 +352,15 @@ class _ViewerPageState extends State<ViewerPage> {
             label: Text(
                 _showDiagram ? 'Sembunyikan diagram' : 'Diagram'),
           ),
+          TextButton.icon(
+            onPressed: () =>
+                setState(() => _showContext = !_showContext),
+            icon: Icon(_showContext
+                ? Icons.data_object
+                : Icons.data_object_outlined),
+            label: Text(
+                _showContext ? 'Sembunyikan context' : 'Context'),
+          ),
           IconButton(
             tooltip: 'Mode gelap/terang',
             onPressed: () {
@@ -385,12 +394,22 @@ class _ViewerPageState extends State<ViewerPage> {
                 ],
               ),
             Expanded(
-              child: Row(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final total = constraints.maxWidth;
+                  final chatWidth = _showDiagram && _showContext
+                      ? 360.0
+                      : _showDiagram
+                          ? total - 576
+                          : _showContext
+                              ? total - 396
+                              : total;
+                  return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 250),
-                    width: _showDiagram ? 360 : 560,
+                    width: chatWidth,
                     child: Padding(
                       padding: EdgeInsets.all(8),
                       child: IndexedStack(
@@ -524,8 +543,8 @@ class _ViewerPageState extends State<ViewerPage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (_showDiagram ||
-                            _selectedConversationId == null)
+                        if (_showDiagram &&
+                            _selectedConversationId != null)
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -651,19 +670,7 @@ class _ViewerPageState extends State<ViewerPage> {
                           ),
                         ),
                         if (_selectedConversationId != null &&
-                            _contextCollapsed)
-                          SizedBox(
-                            width: 48,
-                            child: IconButton(
-                              icon: const Icon(
-                                  Icons.chevron_left),
-                              tooltip: 'Tampilkan context',
-                              onPressed: () => setState(
-                                  () => _contextCollapsed = false),
-                            ),
-                          ),
-                        if (_selectedConversationId != null &&
-                            !_contextCollapsed)
+                            _showContext)
                           GestureDetector(
                             behavior: HitTestBehavior.translucent,
                             onHorizontalDragUpdate: (details) {
@@ -681,26 +688,7 @@ class _ViewerPageState extends State<ViewerPage> {
                             ),
                           ),
                         if (_selectedConversationId != null &&
-                            !_contextCollapsed &&
-                            !_showDiagram)
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(8),
-                              child: ContextPanel(
-                                contextData: _latestContext,
-                                lastReplyText: _lastReplyText,
-                                currentStateId:
-                                    _conversationInfo?[
-                                            'current_state_id']
-                                        as String?,
-                                onCollapse: () => setState(
-                                    () => _contextCollapsed = true),
-                              ),
-                            ),
-                          ),
-                        if (_selectedConversationId != null &&
-                            !_contextCollapsed &&
-                            _showDiagram)
+                            _showContext)
                           SizedBox(
                             width: _contextWidth,
                             child: Padding(
@@ -713,7 +701,7 @@ class _ViewerPageState extends State<ViewerPage> {
                                             'current_state_id']
                                         as String?,
                                 onCollapse: () => setState(
-                                    () => _contextCollapsed = true),
+                                    () => _showContext = false),
                               ),
                             ),
                           ),
@@ -721,6 +709,8 @@ class _ViewerPageState extends State<ViewerPage> {
                     ),
                   )
                 ],
+                  );
+                },
               ),
             ),
           ],
