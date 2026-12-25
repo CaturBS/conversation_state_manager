@@ -110,7 +110,6 @@ class _ChatPanelState extends State<ChatPanel> {
                 widget.title,
                 maxLines: 2,
                 softWrap: true,
-                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 18,
