@@ -103,6 +103,17 @@ class SlotExtractorState(BaseState):
                     # "Rumah Saya" saja bukan lokasi.
                     del source["location"]
 
+        if filled.get("location") and re.fullmatch(
+            r"(?:nomor|nomer|no\.?)\s*\d+[A-Za-z]?",
+            str(found.get("location") or "").strip(),
+            re.IGNORECASE,
+        ):
+            # "Lokasinya nomor 88" sesudah jalan disebut:
+            # nomor rumah menempel ke jalan lama, bukan
+            # menimpanya.
+            found["location"] = (
+                f"{filled['location']} {found['location']}"
+            )
         activity_before = filled.get("activity_type")
         pending_confirmation = (
             (context.get("last_bot_question") or {}).get("type")
@@ -233,6 +244,14 @@ class SlotExtractorState(BaseState):
                 or "",
             )
 
+        if intent == "ROAD_CLASS_CHECK" and filled.get(
+            "location"
+        ):
+            # Kelas jalan tidak butuh slot lokasi; extractor
+            # mengisinya dengan potongan kalimat ("Jalan Untuk
+            # Jalan Thamrin Di Kota Medan"). Buang supaya
+            # context bersih, road_name yang dipakai.
+            del filled["location"]
         if "location" not in filled and context.get(
             "pending_location"
         ):
