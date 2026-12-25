@@ -119,7 +119,7 @@ class _StateDiagramState extends State<StateDiagram> {
       onTap: () => setState(() => _selectedSubsystem = sub),
       child: Container(
         padding:
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: active
               ? scheme.primaryContainer
@@ -215,8 +215,8 @@ class _StateDiagramState extends State<StateDiagram> {
   Widget _graphView(Graph graph, Widget Function(String id) builder) {
     final configuration = SugiyamaConfiguration()
       ..orientation = SugiyamaConfiguration.ORIENTATION_LEFT_RIGHT
-      ..nodeSeparation = 24
-      ..levelSeparation = 48;
+      ..nodeSeparation = 12
+      ..levelSeparation = 28;
     // GraphView sudah membawa InteractiveViewer-nya sendiri;
     // membungkusnya lagi membuat graph tergambar di luar layar.
     // ClipRect menahan lukisan graph supaya tidak meluber ke
