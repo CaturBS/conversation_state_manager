@@ -306,18 +306,18 @@ class _StateDiagramState extends State<StateDiagram> {
   Widget _tracePanel() {
     if (widget.executions.isEmpty) return const SizedBox.shrink();
     return Container(
-      constraints: const BoxConstraints(maxHeight: 96),
       padding: const EdgeInsets.all(8),
       child: SingleChildScrollView(
-        child: Wrap(
-          spacing: 4,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
+        scrollDirection: Axis.horizontal,
+        child: Row(
           children: [
             for (var i = 0; i < widget.executions.length; i++) ...[
               if (i > 0) const Icon(Icons.arrow_forward, size: 14),
-              _traceChip(widget.executions[i],
-                  last: i == widget.executions.length - 1),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: _traceChip(widget.executions[i],
+                    last: i == widget.executions.length - 1),
+              ),
             ],
           ],
         ),
