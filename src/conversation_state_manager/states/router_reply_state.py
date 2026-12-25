@@ -91,7 +91,10 @@ class RouterReplyState(BaseState):
                 "peraturan yang berlaku dan lokasi bangunan. "
                 "Kalau Anda sebutkan lokasi dan rencana "
                 "bangunannya, saya bantu periksa penggunaan "
-                "lahannya dulu."
+                "lahannya dulu. Jawaban persyaratan yang "
+                "resmi dan rinci nantinya berasal dari engine "
+                "berdasarkan dokumen resmi; jawaban ini masih "
+                "keterangan umum sementara."
             )
         if action in ("ASK_KNOWLEDGE", "ASK_STATUS"):
             return (

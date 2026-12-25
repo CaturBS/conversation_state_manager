@@ -456,7 +456,9 @@ SPECIAL_TOPIC_REPLY = {
         "salah. Sebaiknya dikonfirmasi ke dinas dengan membawa "
         "dokumen tanah dan izin lamanya kalau ada. Kalau mau, "
         "sebutkan lokasi dan bangunannya, saya bantu periksa "
-        "penggunaan lahannya dulu."
+        "penggunaan lahannya dulu. Rincian persyaratan "
+        "resminya nantinya berasal dari engine berdasarkan "
+        "dokumen resmi."
     ),
     "environment": (
         "**[demo]** Kebutuhan AMDAL, UKL-UPL, atau andalalin "
@@ -482,7 +484,9 @@ SPECIAL_TOPIC_REPLY = {
         "menyesuaikan status pemohon. Rincian dokumennya "
         "mengikuti ketentuan yang berlaku. Kalau mau, sebutkan "
         "lokasi dan rencana bangunannya, saya bantu periksa "
-        "penggunaan lahannya dulu."
+        "penggunaan lahannya dulu. Rincian persyaratan "
+        "resminya nantinya berasal dari engine berdasarkan "
+        "dokumen resmi."
     ),
     "land_documents": (
         "**[demo]** Status dokumen tanah (sertifikat, warisan "
@@ -518,7 +522,9 @@ SPECIAL_TOPIC_REPLY = {
         "terkait bahan bakar yang harus dipenuhi, dan saya "
         "belum bisa merincinya secara resmi di sini. "
         "Sebutkan lokasi rencananya, saya bantu periksa "
-        "penggunaan lahannya dulu."
+        "penggunaan lahannya dulu. Rincian persyaratan "
+        "resminya nantinya berasal dari engine berdasarkan "
+        "dokumen resmi."
     ),
     "compare_locations": (
         "**[demo]** Saya belum bisa membandingkan dua lokasi "
