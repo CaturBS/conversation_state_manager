@@ -343,15 +343,14 @@ class _ViewerPageState extends State<ViewerPage> {
       appBar: AppBar(
         title: const Text('State Machine Viewer'),
         actions: [
-          IconButton(
-            tooltip: _showDiagram
-                ? 'Sembunyikan diagram'
-                : 'Tampilkan diagram',
+          TextButton.icon(
             onPressed: () =>
                 setState(() => _showDiagram = !_showDiagram),
             icon: Icon(_showDiagram
                 ? Icons.account_tree
                 : Icons.account_tree_outlined),
+            label: Text(
+                _showDiagram ? 'Sembunyikan diagram' : 'Diagram'),
           ),
           IconButton(
             tooltip: 'Mode gelap/terang',
