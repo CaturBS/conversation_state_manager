@@ -158,7 +158,7 @@ class _ChatPanelState extends State<ChatPanel> {
                               : colors.surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: SelectableText('${item['text'] ?? ''}'),
+                        child: _messageText(context, '${item['text'] ?? ''}', isUser),
                       ),
                     );
                   },
@@ -247,6 +247,47 @@ class _ChatPanelState extends State<ChatPanel> {
   }
 }
 
+
+/// Teks pesan bot: keterangan demo/engine dipisah jadi
+/// paragraf sendiri bergaya subtitle warna sekunder,
+/// bukan menempel di awal/akhir kalimat utama. Format
+/// markdown sederhana dari backend (**[demo]**, **tebal**)
+/// dibersihkan di sini karena bubble tidak merender markdown.
+Widget _messageText(BuildContext context, String raw, bool isUser) {
+  if (isUser) return SelectableText(raw);
+  var text = raw.trim();
+  String? note;
+  if (text.startsWith('**[demo]**')) {
+    text = text.substring('**[demo]**'.length).trim();
+    note = 'Demo — jawaban sementara.';
+  }
+  final engineAt = text.indexOf('Jawaban persyaratan yang resmi');
+  final rincianAt = text.indexOf('Rincian persyaratan resminya');
+  final splitAt = engineAt >= 0 ? engineAt : rincianAt;
+  if (splitAt > 0) {
+    final engineNote = text.substring(splitAt).trim();
+    text = text.substring(0, splitAt).trim();
+    note = note == null ? engineNote : '$note $engineNote';
+  }
+  text = text.replaceAll('**', '');
+  final theme = Theme.of(context);
+  if (note == null) return SelectableText(text);
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SelectableText(text),
+      const SizedBox(height: 8),
+      SelectableText(
+        note,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+          fontStyle: FontStyle.italic,
+        ),
+      ),
+    ],
+  );
+}
 
 /// Skeleton shimmer saat transcript dimuat: bubble-bubble
 /// abu-abu berdenyut, tanpa paket tambahan.
