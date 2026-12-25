@@ -323,6 +323,16 @@ class SlotExtractorState(BaseState):
         )
 
     def _clean_place_value(self, value):
+        # "Jalan Untuk Jalan Thamrin Di Kota Medan": awalan
+        # percakapan dan ekor kota bukan nama jalan.
+        value = re.sub(
+            r"^jalan\s+untuk\s+jalan\s+", "Jalan ",
+            str(value), flags=re.IGNORECASE,
+        )
+        value = re.sub(
+            r"\s+di\s+kota\s+medan\s*$", "",
+            value, flags=re.IGNORECASE,
+        )
         tokens = value.split()
         lowered = [
             token.strip(".,;:!?()\"'").lower() for token in tokens

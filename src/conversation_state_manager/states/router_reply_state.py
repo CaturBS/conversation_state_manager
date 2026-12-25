@@ -82,6 +82,21 @@ class RouterReplyState(BaseState):
                 "jalan, atau status permohonan."
             )
         if intent == "REQUIREMENTS_INFO":
+            import re as _re
+            place = _re.search(
+                r"\b((?:jalan|jl\.?|gang)\s+"
+                r"[A-Za-z][A-Za-z ]*?)(?:,|\?|\s+untuk\b|$)",
+                text or "",
+                _re.IGNORECASE,
+            )
+            context_note = ""
+            if place:
+                context_note = (
+                    f" Lokasi yang Anda sebutkan, "
+                    f"{place.group(1).strip().title()}, "
+                    "saya catat untuk pemeriksaan penggunaan "
+                    "lahannya."
+                )
             return (
                 "**[demo]** Untuk persyaratan umum pengajuan "
                 "izin mendirikan bangunan di Kota Medan, "
@@ -95,6 +110,7 @@ class RouterReplyState(BaseState):
                 "resmi dan rinci nantinya berasal dari engine "
                 "berdasarkan dokumen resmi; jawaban ini masih "
                 "keterangan umum sementara."
+                + context_note
             )
         if action in ("ASK_KNOWLEDGE", "ASK_STATUS"):
             return (

@@ -217,6 +217,16 @@ class DialogueActState(BaseState):
                     lowered.index(marker) + len(marker) :
                 ].strip(" ,.!?")
                 break
+        if pending_question is None and any(
+            phrase in lowered
+            for phrase in (
+                "perlu izin apa", "izin apa saja",
+                "syaratnya apa", "persyaratannya apa",
+            )
+        ) and interpretation.get("intent") in task_intents:
+            # "mau buka warung di Jalan Asia, perlu izin apa
+            # saja?": bagian izinnya diakui, bukan dibuang.
+            pending_question = "pertanyaan izin/persyaratan"
         if pending_question is None and text.count("?") >= 2:
             pending_question = text.split("?", 1)[1].strip()
         if pending_question:
