@@ -78,6 +78,11 @@ class DialogueActState(BaseState):
         # Fragment seperti "Jalan perjuangan" sesudah rangkuman
         # adalah tambahan informasi, bukan percakapan umum.
         context = execution_context.context or {}
+        text = (
+            (execution_context.current_message or {}).get("text")
+            or ""
+        )
+        lowered = text.lower()
         interpretation = context.get("interpretation") or {}
         task_intents = {
             "LAND_USE_CHECK",
@@ -251,6 +256,17 @@ class DialogueActState(BaseState):
         # ("ya bang") tidak tertangkap recognizer; pola
         # afirmatif/negatifnya tetap terbaca context interpreter.
         question = context.get("last_bot_question") or {}
+        # Koreksi penghapusan saat rangkuman menunggu:
+        # "hilangkan rumah saya di lokasi cuma jalan gagak 23"
+        # adalah koreksi, bukan tambahan informasi.
+        if question.get("type") == "confirmation" and any(
+            word in lowered
+            for word in (
+                "hilangkan", "hapus", "buang", "cuma", "saja",
+                "jangan pakai", "tidak usah pakai",
+            )
+        ):
+            return "CORRECT_INFORMATION"
         if question.get("type") == "confirmation":
             rule = context.get("rule_interpretation") or {}
             categories = {

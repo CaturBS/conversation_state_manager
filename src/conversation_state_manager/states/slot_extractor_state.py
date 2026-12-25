@@ -87,6 +87,19 @@ class SlotExtractorState(BaseState):
         ):
             del found["activity_type"]
 
+        for source in (found, filled):
+            location = source.get("location")
+            if location:
+                cleaned = re.sub(
+                    r"^(rumah|tanah|lahan|tempat)\s+"
+                    r"(saya|kami|ku|awak)\s*,?\s*",
+                    "",
+                    str(location),
+                    flags=re.IGNORECASE,
+                ).strip(" ,")
+                if cleaned:
+                    source["location"] = cleaned
+
         activity_before = filled.get("activity_type")
         pending_confirmation = (
             (context.get("last_bot_question") or {}).get("type")
@@ -102,7 +115,10 @@ class SlotExtractorState(BaseState):
             # tetap nilai lama.
             correction_in_effect = (
                 pending_confirmation
-                and slot in ("activity_type", "application_number")
+                and slot in (
+                    "activity_type", "application_number",
+                    "location",
+                )
                 and slot in filled
                 and str(value).lower() != str(filled[slot]).lower()
             )
@@ -120,6 +136,8 @@ class SlotExtractorState(BaseState):
                 if (
                     slot == "location"
                     and slot in filled
+                    and action != "CORRECT_INFORMATION"
+                    and not correction_in_effect
                     and not self._is_location_replacement(
                         filled[slot], value
                     )
@@ -160,6 +178,40 @@ class SlotExtractorState(BaseState):
             )
             if road_name:
                 filled["road_name"] = road_name
+
+        activity_value = filled.get("activity_type")
+        if activity_value and "," in str(activity_value):
+            parts = [
+                part.strip()
+                for part in str(activity_value).split(",")
+                if part.strip()
+            ]
+            kept = []
+            for part in parts:
+                words = set(part.lower().split())
+                if any(
+                    words <= set(other.lower().split())
+                    or set(other.lower().split()) <= words
+                    for other in kept
+                ):
+                    # Pengulangan kegiatan yang sama
+                    # ("pengelasan dirumah, usaha pengelasan
+                    # dirumah saya"): simpan yang terpanjang.
+                    kept = [
+                        other
+                        for other in kept
+                        if not (
+                            set(other.lower().split()) <= words
+                        )
+                    ]
+                    if not any(
+                        words <= set(other.lower().split())
+                        for other in kept
+                    ):
+                        kept.append(part)
+                else:
+                    kept.append(part)
+            filled["activity_type"] = ", ".join(kept)
 
         if "activity_type" in filled:
             # Prompt extractor mengambil kata kegiatannya saja,

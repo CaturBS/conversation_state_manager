@@ -320,6 +320,7 @@ class _StateDiagramState extends State<StateDiagram> {
                     last: i == widget.executions.length - 1),
               ),
             ],
+            const SizedBox(width: 24),
           ],
         ),
         ),

@@ -39,7 +39,7 @@ from conversation_state_manager.repositories import (
 router = APIRouter(tags=["Viewer"])
 
 
-def _title(text: str | None, limit: int = 40) -> str | None:
+def _title(text: str | None, limit: int = 90) -> str | None:
     """Judul conversation dari pesan pertama, dipotong + "..."."""
     if not text:
         return None

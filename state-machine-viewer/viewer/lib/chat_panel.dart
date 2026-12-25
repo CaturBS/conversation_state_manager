@@ -135,7 +135,7 @@ class _ChatPanelState extends State<ChatPanel> {
                     )
               : ListView.builder(
                   controller: _scrollController,
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.fromLTRB(12, 28, 12, 12),
                   itemCount: widget.items.length,
                   itemBuilder: (context, index) {
                     final item = widget.items[index];

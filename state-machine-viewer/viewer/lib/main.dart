@@ -642,13 +642,17 @@ class _ViewerPageState extends State<ViewerPage> {
                                               ],
                                             ),
                                           )
-                                        : _states != null
-                                            ? (_states.length > 0
-                                                ? _makeStateDiagram(
-                                                    _states, _history)
-                                                : const Text(
-                                                    'load state'))
-                                            : const CircularProgressIndicator(),
+                                        : _states != null &&
+                                                _states.length > 0
+                                            ? _makeStateDiagram(
+                                                _states, _history)
+                                            : const Column(
+                                                children: [
+                                                  _ListShimmerRow(),
+                                                  _ListShimmerRow(),
+                                                  _ListShimmerRow(),
+                                                ],
+                                              ),
                               ),
                         // SizedBox(
                         //   height: 400,

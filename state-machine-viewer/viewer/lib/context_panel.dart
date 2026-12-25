@@ -101,12 +101,15 @@ class ContextPanel extends StatelessWidget {
                 if (currentStateId != null) ...[
                   const SizedBox(width: 8),
                   Flexible(
-                    child: Chip(
-                      label: Text(
-                        currentStateId!,
-                        overflow: TextOverflow.ellipsis,
+                    child: Text(
+                      currentStateId!,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurfaceVariant,
                       ),
-                      visualDensity: VisualDensity.compact,
                     ),
                   ),
                 ],
@@ -119,6 +122,10 @@ class ContextPanel extends StatelessWidget {
                   ),
               ],
             ),
+            if (contextData.isEmpty) ...[
+              const SizedBox(height: 16),
+              const _ContextShimmer(),
+            ],
             if (lastReplyText != null &&
                 lastReplyText!.isNotEmpty) ...[
               const SizedBox(height: 8),
@@ -160,6 +167,57 @@ class ContextPanel extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+/// Shimmer panel context selagi context belum siap ditampilkan.
+class _ContextShimmer extends StatefulWidget {
+  const _ContextShimmer();
+
+  @override
+  State<_ContextShimmer> createState() => _ContextShimmerState();
+}
+
+class _ContextShimmerState extends State<_ContextShimmer>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context)
+        .colorScheme
+        .surfaceContainerHighest;
+    Widget bar(double width) => Container(
+          height: 13,
+          width: width,
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: BoxDecoration(
+            color: base,
+            borderRadius: BorderRadius.circular(6),
+          ),
+        );
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) => Opacity(
+        opacity: 0.35 + 0.4 * _controller.value,
+        child: child,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [bar(180), bar(260), bar(220), bar(300)],
       ),
     );
   }
