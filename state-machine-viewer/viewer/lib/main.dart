@@ -337,7 +337,7 @@ class _ViewerPageState extends State<ViewerPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: 500,
+                    width: 360,
                     child: Padding(
                       padding: EdgeInsets.all(2),
                       child: IndexedStack(
@@ -390,26 +390,25 @@ class _ViewerPageState extends State<ViewerPage> {
                                         children: [
                                           ListTile(
                                             title: Text(
-                                              conversationDetail['title'],
+                                              conversationDetail['title'] ??
+                                                  '(tanpa judul)',
+                                              maxLines: 2,
+                                              softWrap: true,
                                             ),
-                                            subtitle: Column(
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    SizedBox(
-                                                      width: 200,
-                                                      height: 50,
-                                                      child: Card(
-                                                        child: Padding(
-                                                          padding: EdgeInsets.all(10),
-                                                          child: Text('state: ${conversationDetail['current_state_id']}'),
-                                                        ),
-                                                      ),
-                                                    )
-                                                  ],
+                                            subtitle: Padding(
+                                              padding:
+                                                  const EdgeInsets.only(
+                                                      top: 4),
+                                              child: Text(
+                                                '${conversationDetail['current_state_id']}'
+                                                ' · ${_relativeTime(conversationDetail['updated_at'])}',
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
                                                 ),
-
-                                              ],
+                                              ),
                                             ),
                                             trailing: Chip(label: Text(conversationDetail['status'])),
                                             selected: isSelected,
@@ -461,7 +460,43 @@ class _ViewerPageState extends State<ViewerPage> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: _states!=null?(_states.length>0?_makeStateDiagram(_states,_history):Text('load state')):CircularProgressIndicator(),
+                                child: _selectedConversationId == null
+                                    ? Center(
+                                        child: Column(
+                                          mainAxisSize:
+                                              MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              Icons.forum_outlined,
+                                              size: 48,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
+                                            const SizedBox(height: 12),
+                                            const Text(
+                                              'Pilih conversation di kiri, '
+                                              'atau tambah baru untuk mulai.',
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              'Diagram state dan context '
+                                              'terakhir muncul di sini.',
+                                              style: TextStyle(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      )
+                                    : _states != null
+                                        ? (_states.length > 0
+                                            ? _makeStateDiagram(
+                                                _states, _history)
+                                            : const Text('load state'))
+                                        : const CircularProgressIndicator(),
                               ),
                         // SizedBox(
                         //   height: 400,
@@ -533,6 +568,16 @@ class _ViewerPageState extends State<ViewerPage> {
         ),
       ),
     );
+  }
+
+  String _relativeTime(dynamic iso) {
+    final parsed = DateTime.tryParse('${iso ?? ''}');
+    if (parsed == null) return '';
+    final diff = DateTime.now().difference(parsed.toLocal());
+    if (diff.inMinutes < 1) return 'baru saja';
+    if (diff.inMinutes < 60) return '${diff.inMinutes} mnt lalu';
+    if (diff.inHours < 24) return '${diff.inHours} jam lalu';
+    return '${diff.inDays} hari lalu';
   }
 
   Widget _makeStateDiagram(List<StateMeta> states, List<Map<String, dynamic>> history) {

@@ -29,6 +29,54 @@ class ContextPanel extends StatelessWidget {
   /// State terakhir conversation, untuk judul panel.
   final String? currentStateId;
 
+  String _slotText(dynamic value) {
+    if (value is Map) {
+      if (value.isEmpty) return '-';
+      return value.entries
+          .map((e) => '${e.key}: ${e.value}')
+          .join(', ');
+    }
+    if (value is List) {
+      return value.isEmpty ? '-' : value.join(', ');
+    }
+    return '${value ?? '-'}';
+  }
+
+  Widget _summaryRow(
+    BuildContext context,
+    String label,
+    String value,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 92,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                color:
+                    Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Expanded(
+            child: SelectableText(
+              value,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -64,6 +112,29 @@ class ContextPanel extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               SelectableText(lastReplyText!),
+            ],
+            if (contextData.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _summaryRow(
+                context,
+                'Intent',
+                '${contextData['active_intent'] ?? '-'}',
+              ),
+              _summaryRow(
+                context,
+                'Action',
+                '${(contextData['dialogue_act'] as Map?)?['action'] ?? '-'}',
+              ),
+              _summaryRow(
+                context,
+                'Slot terisi',
+                _slotText(contextData['filled_slots']),
+              ),
+              _summaryRow(
+                context,
+                'Slot kurang',
+                _slotText(contextData['missing_slots']),
+              ),
             ],
             const Divider(height: 24),
             Expanded(
