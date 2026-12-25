@@ -44,6 +44,7 @@ class StateDiagram extends StatefulWidget {
 class _StateDiagramState extends State<StateDiagram> {
   String? _selectedSubsystem;
   String? _highlightedStateId;
+  double _zoom = 1.0;
 
   Map<String, StateMeta> get _byId =>
       {for (final s in widget.states) s.id: s};
@@ -77,9 +78,62 @@ class _StateDiagramState extends State<StateDiagram> {
             ],
           ),
         Expanded(
-          child: _selectedSubsystem == null
-              ? _parentGraph()
-              : _childGraph(_selectedSubsystem!),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Transform.scale(
+                  scale: _zoom,
+                  alignment: Alignment.topLeft,
+                  child: _selectedSubsystem == null
+                      ? _parentGraph()
+                      : _childGraph(_selectedSubsystem!),
+                ),
+              ),
+              Positioned(
+                right: 8,
+                bottom: 8,
+                child: Card(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.remove),
+                        tooltip: 'Zoom out',
+                        onPressed: () => setState(
+                          () => _zoom =
+                              (_zoom - 0.1).clamp(0.4, 2.0),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 120,
+                        child: Slider(
+                          value: _zoom,
+                          min: 0.4,
+                          max: 2.0,
+                          onChanged: (v) =>
+                              setState(() => _zoom = v),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.add),
+                        tooltip: 'Zoom in',
+                        onPressed: () => setState(
+                          () => _zoom =
+                              (_zoom + 0.1).clamp(0.4, 2.0),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.fit_screen),
+                        tooltip: 'Reset zoom',
+                        onPressed: () =>
+                            setState(() => _zoom = 1.0),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         _tracePanel(),
       ],
