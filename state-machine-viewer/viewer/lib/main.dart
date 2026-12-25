@@ -389,8 +389,9 @@ class _ViewerPageState extends State<ViewerPage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: 360,
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: _showDiagram ? 360 : 560,
                     child: Padding(
                       padding: EdgeInsets.all(8),
                       child: IndexedStack(
