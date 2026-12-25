@@ -356,7 +356,8 @@ class _ViewerPageState extends State<ViewerPage> {
           ),
         ],
       ),
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(12),
         child: Column(
           children: [
             if (_error != null)
@@ -377,7 +378,7 @@ class _ViewerPageState extends State<ViewerPage> {
                   SizedBox(
                     width: 360,
                     child: Padding(
-                      padding: EdgeInsets.all(2),
+                      padding: EdgeInsets.all(8),
                       child: IndexedStack(
                         index: _showChat &&
                                 _selectedConversationId != null
@@ -632,7 +633,7 @@ class _ViewerPageState extends State<ViewerPage> {
                           SizedBox(
                             width: _contextWidth,
                             child: Padding(
-                              padding: EdgeInsets.all(2),
+                              padding: EdgeInsets.all(8),
                               child: ContextPanel(
                                 contextData: _latestContext,
                                 lastReplyText: _lastReplyText,

@@ -127,7 +127,7 @@ class _ChatPanelState extends State<ChatPanel> {
                 )
               : ListView.builder(
                   controller: _scrollController,
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(12),
                   itemCount: widget.items.length,
                   itemBuilder: (context, index) {
                     final item = widget.items[index];
@@ -174,7 +174,7 @@ class _ChatPanelState extends State<ChatPanel> {
           ),
         if (_error != null)
           Padding(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(12),
             child: Row(
               children: [
                 Expanded(
@@ -192,7 +192,7 @@ class _ChatPanelState extends State<ChatPanel> {
             ),
           ),
         Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(12),
           child: Row(
             children: [
               SizedBox(
