@@ -83,6 +83,7 @@ class _ViewerPageState extends State<ViewerPage> {
 
   bool _showChat = false;
   bool _contextCollapsed = false;
+  bool _showDiagram = false;
   double _contextWidth = 380;
   String _searchQuery = '';
 
@@ -340,6 +341,16 @@ class _ViewerPageState extends State<ViewerPage> {
         title: const Text('State Machine Viewer'),
         actions: [
           IconButton(
+            tooltip: _showDiagram
+                ? 'Sembunyikan diagram'
+                : 'Tampilkan diagram',
+            onPressed: () =>
+                setState(() => _showDiagram = !_showDiagram),
+            icon: Icon(_showDiagram
+                ? Icons.account_tree
+                : Icons.account_tree_outlined),
+          ),
+          IconButton(
             tooltip: 'Mode gelap/terang',
             onPressed: () {
               themeModeNotifier.value =
@@ -545,12 +556,47 @@ class _ViewerPageState extends State<ViewerPage> {
                                           ],
                                         ),
                                       )
-                                    : _states != null
-                                        ? (_states.length > 0
-                                            ? _makeStateDiagram(
-                                                _states, _history)
-                                            : const Text('load state'))
-                                        : const CircularProgressIndicator(),
+                                    : !_showDiagram
+                                        ? Center(
+                                            child: Column(
+                                              mainAxisSize:
+                                                  MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .account_tree_outlined,
+                                                  size: 48,
+                                                  color: Theme.of(
+                                                          context)
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
+                                                const SizedBox(
+                                                    height: 12),
+                                                const Text(
+                                                    'Diagram disembunyikan.'),
+                                                const SizedBox(
+                                                    height: 8),
+                                                FilledButton.tonalIcon(
+                                                  onPressed: () =>
+                                                      setState(() =>
+                                                          _showDiagram =
+                                                              true),
+                                                  icon: const Icon(Icons
+                                                      .visibility),
+                                                  label: const Text(
+                                                      'Tampilkan diagram'),
+                                                ),
+                                              ],
+                                            ),
+                                          )
+                                        : _states != null
+                                            ? (_states.length > 0
+                                                ? _makeStateDiagram(
+                                                    _states, _history)
+                                                : const Text(
+                                                    'load state'))
+                                            : const CircularProgressIndicator(),
                               ),
                         // SizedBox(
                         //   height: 400,
