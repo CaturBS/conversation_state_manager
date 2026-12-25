@@ -33,6 +33,22 @@
     {
       "expression": "lingkungan",
       "match_type": "WORD"
+    },
+    {
+      "expression": "lokasinya di",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "alamatnya di",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "lokasi di",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "berlokasi di",
+      "match_type": "PHRASE"
     }
   ]
 }

@@ -65,6 +65,50 @@
     {
       "expression": "lokasinya ... aja ...",
       "match_type": "CONSTRUCTION"
+    },
+    {
+      "expression": "hilangkan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "hapus",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "buang",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "cuma",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "jangan pakai",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "tidak usah pakai",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "salah",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "bukan yang itu",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ubah jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "diubah jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "jadinya",
+      "match_type": "WORD"
     }
   ]
 }
