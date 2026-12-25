@@ -93,6 +93,66 @@ class DialogueActState(BaseState):
             result["action"] = "ADD_INFORMATION"
             result["reason"] = "fragment_guardrail"
 
+        # Guardrail rangkuman pending: selama konfirmasi
+        # menunggu jawaban, pesan pengayaan tidak boleh jatuh
+        # ke penolakan umum. Tambah detail ("luasnya 20x30
+        # meter") sering terbaca OUT_OF_SCOPE oleh classifier;
+        # minta rangkuman diulang ("ulangi rangkumannya")
+        # terbaca SMALL_TALK. Keduanya adalah tambahan
+        # informasi untuk tugas yang sedang berjalan.
+        pending_confirmation = (
+            (context.get("last_bot_question") or {}).get("type")
+            == "confirmation"
+            and context.get("active_intent")
+        )
+        message_text = (
+            (execution_context.current_message or {}).get("text")
+            or ""
+        )
+        lowered_text = message_text.lower()
+        if pending_confirmation and result.get("action") in (
+            "UNCLEAR",
+            "OUT_OF_SCOPE",
+            "GREETING",
+        ):
+            detail_words = (
+                "luas", "ukuran", "meter", "lantai", "kamar",
+                "unit", "parkir", "lebar", "tinggi", "hektar",
+                "are", "kdb", "klb", "basement", "rooftop",
+                "rangkuman", "ringkasan", "ulangi", "ulang",
+            )
+            if any(word in lowered_text for word in detail_words) or any(
+                char.isdigit() for char in message_text
+            ):
+                result["action"] = "ADD_INFORMATION"
+                result["reason"] = "pending_detail_guardrail"
+
+        # Pertanyaan sampingan saat tugas berjalan: intent
+        # tugas lain + bentuk pertanyaan ("eh bentar, kelas
+        # Jalan Merdeka apa?") adalah pertanyaan pengetahuan,
+        # bukan tambahan slot tugas aktif. Tugas aktif tetap
+        # tersimpan; jawabannya mengingatkan rangkuman yang
+        # masih menunggu (router_reply).
+        if (
+            context.get("active_intent")
+            and interpretation.get("intent") in task_intents
+            and interpretation.get("intent")
+            != context.get("active_intent")
+            and result.get("action") == "ADD_INFORMATION"
+            and (
+                "?" in message_text
+                or any(
+                    word in lowered_text
+                    for word in (
+                        "apa", "berapa", "gimana", "bagaimana",
+                        "kelas", "zona",
+                    )
+                )
+            )
+        ):
+            result["action"] = "ASK_KNOWLEDGE"
+            result["reason"] = "side_question_guardrail"
+
         # Topik jalan buntu (biaya, petugas manusia/komplain,
         # luar Medan, kirim lokasi) belum punya intent/state
         # sendiri dan sering salah baca classifier. Arahkan
@@ -211,6 +271,38 @@ class DialogueActState(BaseState):
                 return "CONFIRM"
             if any(
                 emoji in text for emoji in ("👎", "❌", "✖")
+            ):
+                return "REJECT"
+            # Kata konfirmasi sehari-hari yang tidak tertangkap
+            # recognizer: "lanjut", "gas bang", "oke siap".
+            # Hanya untuk pesan pendek tanpa isi tugas baru,
+            # supaya "lanjut bangun gudang di Jalan X" tidak
+            # tertelan sebagai konfirmasi rangkuman lama.
+            lowered = text.lower()
+            words = [
+                word.strip(".,;:!?()")
+                for word in lowered.split()
+            ]
+            confirm_words = {
+                "lanjut", "gas", "oke", "ok", "siap", "setuju",
+                "betul", "benar", "mantap", "silakan", "yoi",
+                "iya", "ya", "baik", "boleh",
+            }
+            if len(words) <= 4 and any(
+                word in confirm_words for word in words
+            ):
+                return "CONFIRM"
+            # Penolakan lunak / menunda: "kayaknya belum deh",
+            # "nanti dulu". Diperlakukan REJECT supaya bot
+            # bertanya bagian mana yang diubah, bukan reset
+            # ke sapaan dan kehilangan rangkuman.
+            if any(
+                phrase in lowered
+                for phrase in (
+                    "belum deh", "kayaknya belum", "nanti dulu",
+                    "tunda dulu", "belum jadi", "gak jadi",
+                    "nggak jadi", "tidak jadi",
+                )
             ):
                 return "REJECT"
 

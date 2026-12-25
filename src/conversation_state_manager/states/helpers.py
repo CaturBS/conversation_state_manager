@@ -334,6 +334,74 @@ def detect_special_topic(text):
         )
     ):
         return "send_location"
+    # Jalan pintas / suap: ditolak eksplisit, bukan dihindari
+    # dengan salah alur ke cek status.
+    if any(
+        word in lowered
+        for word in (
+            "calo", "uang rokok", "uang pelicin", "jalan pintas",
+            "lewat belakang", "sogok", "suap",
+        )
+    ):
+        return "shortcut"
+    if any(
+        word in lowered
+        for word in (
+            "pemutihan", "terlanjur berdiri", "sudah terlanjur",
+            "sudah berdiri", "imb lama", "bangunan lama",
+        )
+    ):
+        return "regularisation"
+    if any(
+        word in lowered
+        for word in ("amdal", "andalalin", "ukl-upl", "ukl upl",
+                     "persetujuan lingkungan")
+    ):
+        return "environment"
+    if any(
+        word in lowered
+        for word in (
+            "beda pbg", "perbedaan pbg", "pbg dan slf",
+            "pbg sama slf", "apa itu slf", "apa itu pbg",
+        )
+    ):
+        return "pbg_slf"
+    if any(
+        word in lowered
+        for word in (
+            "siapa yang boleh mengajukan",
+            "siapa aja yang boleh", "siapa saja yang boleh",
+            "badan usaha", "perorangan bisa",
+        )
+    ):
+        return "eligibility"
+    if any(
+        word in lowered
+        for word in (
+            "sertifikat", "warisan", "balik nama",
+            "belum bersertifikat", "sewa lahan", "lahan sewa",
+            "tanah sewa", "hgb", "hgu",
+        )
+    ) and any(
+        word in lowered
+        for word in ("bisa", "boleh", "syarat", "urus", "izin",
+                     "gimana", "bagaimana", "?")
+    ):
+        return "land_documents"
+    if any(
+        word in lowered
+        for word in (
+            "jam layanan", "jam buka", "berapa hari",
+            "berapa lama proses", "lama prosesnya",
+            "dipercepat", "percepat",
+        )
+    ):
+        return "process_time"
+    if any(
+        word in lowered
+        for word in ("sanksi", "denda", "tanpa izin")
+    ):
+        return "sanctions"
     return None
 
 
@@ -371,5 +439,76 @@ SPECIAL_TOPIC_REPLY = {
         "lokasi dari chat ini. Sebutkan saja alamatnya dalam "
         "teks — nama jalan, kelurahan, atau kecamatan di "
         "Kota Medan — nanti saya bantu periksa."
+    ),
+    "shortcut": (
+        "**[demo]** Maaf, saya tidak bisa membantu jalan pintas "
+        "atau perantara berbayar di luar prosedur resmi. "
+        "Pengajuan izin mengikuti jalur resmi yang sama untuk "
+        "semua pemohon. Kalau mau, saya bantu periksa "
+        "penggunaan lahan dan persyaratannya dari sini, atau "
+        "cek status permohonan yang sudah diajukan."
+    ),
+    "regularisation": (
+        "**[demo]** Untuk bangunan yang sudah terlanjur berdiri "
+        "atau izin lama (IMB), ketentuannya mengikuti aturan "
+        "peralihan dan penyesuaian yang berlaku; saya belum "
+        "bisa memastikan statusnya dari chat ini supaya tidak "
+        "salah. Sebaiknya dikonfirmasi ke dinas dengan membawa "
+        "dokumen tanah dan izin lamanya kalau ada. Kalau mau, "
+        "sebutkan lokasi dan bangunannya, saya bantu periksa "
+        "penggunaan lahannya dulu."
+    ),
+    "environment": (
+        "**[demo]** Kebutuhan AMDAL, UKL-UPL, atau andalalin "
+        "tergantung skala dan jenis kegiatan serta dampaknya; "
+        "saya belum bisa memastikannya dari chat ini. "
+        "Ketentuannya mengikuti peraturan lingkungan dan "
+        "perhubungan yang berlaku. Sebutkan lokasi dan rencana "
+        "kegiatannya, saya bantu periksa penggunaan lahannya "
+        "sebagai langkah awal."
+    ),
+    "pbg_slf": (
+        "**[demo]** Secara umum PBG adalah persetujuan untuk "
+        "mendirikan bangunan, sedangkan SLF adalah sertifikat "
+        "laik fungsi untuk bangunan yang sudah berdiri dan "
+        "akan digunakan. Rincian kewajiban dan masa berlakunya "
+        "mengikuti peraturan yang berlaku; untuk kepastian "
+        "kasus Anda sebaiknya dikonfirmasi ke dinas."
+    ),
+    "eligibility": (
+        "**[demo]** Pengajuan izin pada prinsipnya dapat "
+        "dilakukan pemohon perorangan maupun badan usaha yang "
+        "menguasai tanahnya, dengan dokumen pendukung yang "
+        "menyesuaikan status pemohon. Rincian dokumennya "
+        "mengikuti ketentuan yang berlaku. Kalau mau, sebutkan "
+        "lokasi dan rencana bangunannya, saya bantu periksa "
+        "penggunaan lahannya dulu."
+    ),
+    "land_documents": (
+        "**[demo]** Status dokumen tanah (sertifikat, warisan "
+        "belum balik nama, sewa, HGB/HGU) menentukan dokumen "
+        "penguasaan tanah yang perlu disiapkan, dan saya belum "
+        "bisa memastikannya dari chat ini supaya tidak salah. "
+        "Sebaiknya status tanahnya dibereskan atau "
+        "dikonfirmasikan dulu ke dinas/BPN. Kalau mau, "
+        "sebutkan lokasi dan rencana bangunannya, saya bantu "
+        "periksa penggunaan lahannya."
+    ),
+    "process_time": (
+        "**[demo]** Lama proses dan jam layanan mengikuti "
+        "ketentuan dinas dan kelengkapan berkas; saya belum "
+        "bisa menyebutkan angka pastinya di sini supaya tidak "
+        "salah, dan tidak ada jalur percepatan di luar "
+        "prosedur resmi. Kalau permohonan sudah diajukan, "
+        "sebutkan nomornya, saya bantu cek statusnya."
+    ),
+    "sanctions": (
+        "**[demo]** Membangun tanpa persetujuan dapat dikenai "
+        "sanksi administratif sesuai peraturan yang berlaku, "
+        "mulai dari peringatan sampai penghentian atau "
+        "pembongkaran, tergantung pelanggarannya. Untuk "
+        "kepastian kasus Anda sebaiknya dikonfirmasi ke "
+        "dinas. Kalau mau, saya bantu periksa penggunaan "
+        "lahan dan persyaratan pengajuannya."
     ),
 }

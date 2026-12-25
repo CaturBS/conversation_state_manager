@@ -38,11 +38,25 @@ class RouterReplyState(BaseState):
         current_message = execution_context.current_message or {}
         context = execution_context.context or {}
 
+        reply = self._fallback_text(
+            context, current_message.get("text")
+        )
+        # Pertanyaan sampingan di tengah rangkuman pending:
+        # ingatkan tugas yang masih menunggu konfirmasi,
+        # supaya user tahu rangkumannya tidak hilang.
+        if (
+            (context.get("last_bot_question") or {}).get("type")
+            == "confirmation"
+            and context.get("active_intent")
+        ):
+            reply += (
+                "\n\nRangkuman permintaan Anda sebelumnya masih "
+                "menunggu konfirmasi. Jawab ya untuk melanjutkan, "
+                "atau sebutkan yang perlu diubah."
+            )
         helpers.send_reply(
             execution_context,
-            self._fallback_text(
-                context, current_message.get("text")
-            )
+            reply
             + helpers.take_pending_question_note(
                 execution_context
             ),

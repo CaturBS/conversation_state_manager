@@ -73,10 +73,31 @@ class SlotExtractorState(BaseState):
                 del source["application_number"]
 
         activity_before = filled.get("activity_type")
+        pending_confirmation = (
+            (context.get("last_bot_question") or {}).get("type")
+            == "confirmation"
+        )
         for slot, value in found.items():
-            if slot not in filled or action in (
-                "CORRECT_INFORMATION",
-                "NEW_REQUEST",
+            # Saat rangkuman menunggu konfirmasi, nilai slot
+            # berbeda yang disebut user adalah koreksi pada
+            # praktiknya ("kegiatannya barbershop bang",
+            # melengkapi nomor "lengkapnya 777"), walaupun
+            # action terbaca ADD_INFORMATION. Tanpa ini
+            # rangkuman basi: slot debug berubah, tampilan
+            # tetap nilai lama.
+            correction_in_effect = (
+                pending_confirmation
+                and slot in ("activity_type", "application_number")
+                and slot in filled
+                and str(value).lower() != str(filled[slot]).lower()
+            )
+            if (
+                slot not in filled
+                or correction_in_effect
+                or action in (
+                    "CORRECT_INFORMATION",
+                    "NEW_REQUEST",
+                )
             ):
                 # Permintaan baru membawa nilai baru: timpa
                 # nilai lama, kecuali lokasi yang sama disebut
@@ -321,6 +342,8 @@ class SlotExtractorState(BaseState):
         just_set = found_value and (
             activity_before is None
             or action in ("CORRECT_INFORMATION", "NEW_REQUEST")
+            or found_value.lower()
+            not in (activity_before or "").lower()
         )
         if just_set:
             match = re.search(
@@ -392,6 +415,27 @@ class SlotExtractorState(BaseState):
             r"(?:meter persegi|m2|m²|hektar|ha)\b",
             r"usaha\s+[A-Za-z][A-Za-z ]*?"
             r"(?=[.,;!?]|$|\s+(?:di|yang|dengan|untuk|bang|kak)\b)",
+            # Detail ukuran/jumlah yang dulu hilang dari
+            # rangkuman: dimensi, lebar depan, KDB/KLB,
+            # parkir, unit/kamar, tinggi, are, basement,
+            # rooftop, luas rentang/pecahan.
+            r"(?:ukuran(?:nya)?|dimensi)\s+\d+[\d.,]*\s*"
+            r"(?:x|kali)\s*\d+[\d.,]*\s*(?:meter|m)?\b",
+            r"\d+[\d.,]*\s*(?:x|kali)\s*\d+[\d.,]*\s*meter\b",
+            r"lebar\s+depan(?:nya)?\s+\d+[\d.,]*\s*meter\b",
+            r"\b(?:kdb|klb)\s+\d+[\d.,]*\s*(?:persen|%)?\b",
+            r"parkir(?:an)?\s+(?:untuk\s+)?\d+\s*"
+            r"(?:mobil|motor|kendaraan)\b",
+            r"\d+\s*(?:unit|kamar)\b",
+            r"tinggi(?:nya)?\s+(?:bangunan\s+)?\d+[\d.,]*\s*"
+            r"meter\b",
+            r"\d+[\d.,]*\s*are\b",
+            r"(?:setengah|seperempat)\s+hektar\b",
+            r"(?:luas(?:nya)?\s+)?(?:sekitar\s+)?"
+            r"\d+[\d.,]*\s*-\s*\d+[\d.,]*\s*"
+            r"(?:meter persegi|m2|m²)\b",
+            r"\bbasement\b",
+            r"\brooftop\b",
         ]
         for pattern in patterns:
             match = re.search(pattern, text, re.IGNORECASE)
