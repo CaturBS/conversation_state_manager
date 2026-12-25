@@ -511,4 +511,20 @@ SPECIAL_TOPIC_REPLY = {
         "dinas. Kalau mau, saya bantu periksa penggunaan "
         "lahan dan persyaratan pengajuannya."
     ),
+    "spbu": (
+        "**[demo]** SPBU termasuk kegiatan khusus: selain "
+        "persyaratan bangunan umum, ada persyaratan teknis "
+        "keselamatan, jarak aman, dan persetujuan instansi "
+        "terkait bahan bakar yang harus dipenuhi, dan saya "
+        "belum bisa merincinya secara resmi di sini. "
+        "Sebutkan lokasi rencananya, saya bantu periksa "
+        "penggunaan lahannya dulu."
+    ),
+    "compare_locations": (
+        "**[demo]** Saya belum bisa membandingkan dua lokasi "
+        "sekaligus dalam satu pemeriksaan. Sebutkan satu "
+        "lokasi dulu beserta kegiatannya, saya periksa; "
+        "setelah itu kita periksa lokasi kedua dengan cara "
+        "yang sama supaya hasilnya bisa dibandingkan."
+    )
 }

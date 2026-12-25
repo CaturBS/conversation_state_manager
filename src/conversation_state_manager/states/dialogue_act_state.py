@@ -158,6 +158,26 @@ class DialogueActState(BaseState):
             result["action"] = "ASK_KNOWLEDGE"
             result["reason"] = "side_question_guardrail"
 
+        # Lokasi disebut sebelum ada tugas ("lokasinya di
+        # Jalan Cemara Barat" sebagai pesan pertama): simpan
+        # sebagai calon lokasi supaya giliran berikutnya
+        # ("mau bangun rumah") tidak ditanya lokasi lagi.
+        if not context.get("active_intent"):
+            import re as _re
+            match = _re.search(
+                r"\b((?:jalan|jl\.?|gang|gg\.?)\s+"
+                r"[A-Za-z][A-Za-z ]*?)(?:\s+\d+)?\s*[.!?]*$",
+                text.strip(),
+                _re.IGNORECASE,
+            )
+            if match and result.get("action") in (
+                "NEW_REQUEST", "UNCLEAR", "ADD_INFORMATION",
+            ):
+                execution_context.set_context_value(
+                    "pending_location",
+                    match.group(1).strip().title(),
+                )
+
         # Topik jalan buntu (biaya, petugas manusia/komplain,
         # luar Medan, kirim lokasi) belum punya intent/state
         # sendiri dan sering salah baca classifier. Arahkan
@@ -251,6 +271,11 @@ class DialogueActState(BaseState):
         context = execution_context.context or {}
         interpretation = context.get("interpretation") or {}
         intent = interpretation.get("intent")
+        text = (
+            (execution_context.current_message or {}).get("text")
+            or ""
+        )
+        lowered = text.lower()
 
         # Jawaban konfirmasi yang tidak berdiri sendiri
         # ("ya bang") tidak tertangkap recognizer; pola
@@ -277,9 +302,6 @@ class DialogueActState(BaseState):
                 return "CONFIRM"
             if "NEGATIVE_EXPRESSION" in categories:
                 return "REJECT"
-            text = (
-                execution_context.current_message or {}
-            ).get("text") or ""
             if any(
                 emoji in text
                 for emoji in ("👍", "👌", "✅", "✔", "☑")
@@ -294,7 +316,6 @@ class DialogueActState(BaseState):
             # Hanya untuk pesan pendek tanpa isi tugas baru,
             # supaya "lanjut bangun gudang di Jalan X" tidak
             # tertelan sebagai konfirmasi rangkuman lama.
-            lowered = text.lower()
             words = [
                 word.strip(".,;:!?()")
                 for word in lowered.split()

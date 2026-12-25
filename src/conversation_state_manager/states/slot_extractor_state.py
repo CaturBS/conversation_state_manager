@@ -99,6 +99,9 @@ class SlotExtractorState(BaseState):
                 ).strip(" ,")
                 if cleaned:
                     source["location"] = cleaned
+                else:
+                    # "Rumah Saya" saja bukan lokasi.
+                    del source["location"]
 
         activity_before = filled.get("activity_type")
         pending_confirmation = (
@@ -229,6 +232,38 @@ class SlotExtractorState(BaseState):
                 )
                 or "",
             )
+
+        if "location" not in filled and context.get(
+            "pending_location"
+        ):
+            filled["location"] = context["pending_location"]
+            execution_context.set_context_value(
+                "pending_location", None
+            )
+        if intent == "ROAD_CLASS_CHECK" and filled.get(
+            "road_name"
+        ):
+            # "Gang Kenanga di Jalan Karya Jaya": jalan
+            # induknya jangan dibuang dari nama jalan.
+            message = (
+                (execution_context.current_message or {}).get(
+                    "text"
+                )
+                or ""
+            )
+            parent = re.search(
+                r"\bdi\s+(jalan\s+[A-Za-z][A-Za-z ]*?)"
+                r"\s*[.!?]*$",
+                message.strip(),
+                re.IGNORECASE,
+            )
+            if parent and parent.group(1).lower() not in str(
+                filled["road_name"]
+            ).lower():
+                filled["road_name"] = (
+                    f"{filled['road_name']}, "
+                    f"{parent.group(1).strip().title()}"
+                )
 
         missing = [
             slot
