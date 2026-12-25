@@ -155,6 +155,22 @@ class _ChatPanelState extends State<ChatPanel> {
                   },
                 ),
         ),
+        if (widget.items.isNotEmpty &&
+            widget.items.last['sender'] == 'user')
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                SizedBox(width: 8),
+                Text('Bot sedang memproses…'),
+              ],
+            ),
+          ),
         if (_error != null)
           Padding(
             padding: const EdgeInsets.all(8),
@@ -168,7 +184,7 @@ class _ChatPanelState extends State<ChatPanel> {
           child: Row(
             children: [
               SizedBox(
-                width: 72,
+                width: 92,
                 child: TextField(
                   controller: _chatIdController,
                   keyboardType: TextInputType.number,
@@ -192,8 +208,16 @@ class _ChatPanelState extends State<ChatPanel> {
               const SizedBox(width: 8),
               FilledButton.icon(
                 onPressed: _sending ? null : _send,
-                icon: const Icon(Icons.send),
-                label: const Text('Kirim'),
+                icon: _sending
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : const Icon(Icons.send),
+                label: Text(_sending ? 'Mengirim…' : 'Kirim'),
               ),
             ],
           ),

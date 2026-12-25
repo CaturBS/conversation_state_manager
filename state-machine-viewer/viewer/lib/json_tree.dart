@@ -37,7 +37,9 @@ class _JsonNode extends StatefulWidget {
 }
 
 class _JsonNodeState extends State<_JsonNode> {
-  bool _expanded = false;
+  // Dua level pertama terbuka bawaan: panel context
+  // langsung terbaca tanpa klik satu-satu.
+  late bool _expanded = widget.depth < 2;
 
   bool get _isBranch => widget.value is Map || widget.value is List;
 

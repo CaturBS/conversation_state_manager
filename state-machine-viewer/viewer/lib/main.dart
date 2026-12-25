@@ -340,20 +340,13 @@ class _ViewerPageState extends State<ViewerPage> {
                     width: 500,
                     child: Padding(
                       padding: EdgeInsets.all(2),
-                      child: _showChat &&
-                              _selectedConversationId != null
-                          ? ChatPanel(
-                              title: _selectedTitle,
-                              items: _chatItems,
-                              suggestedChatId: _suggestedChatId,
-                              onBack: () {
-                                setState(() {
-                                  _showChat = false;
-                                });
-                              },
-                              onSend: _sendChatMessage,
-                            )
-                          : Column(
+                      child: IndexedStack(
+                        index: _showChat &&
+                                _selectedConversationId != null
+                            ? 1
+                            : 0,
+                        children: [
+                          Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -415,13 +408,7 @@ class _ViewerPageState extends State<ViewerPage> {
                                                     )
                                                   ],
                                                 ),
-                                                Text(
-                                                  conversationDetail.toString(),
-                                                  maxLines: 3,
-                                                  style: TextStyle(
-                                                    fontSize: 11,
-                                                  ),
-                                                ),
+
                                               ],
                                             ),
                                             trailing: Chip(label: Text(conversationDetail['status'])),
@@ -444,6 +431,22 @@ class _ViewerPageState extends State<ViewerPage> {
                               ),
                             ),
 
+                        ],
+                          ),
+                          if (_selectedConversationId != null)
+                            ChatPanel(
+                              title: _selectedTitle,
+                              items: _chatItems,
+                              suggestedChatId: _suggestedChatId,
+                              onBack: () {
+                                setState(() {
+                                  _showChat = false;
+                                });
+                              },
+                              onSend: _sendChatMessage,
+                            )
+                          else
+                            const SizedBox.shrink(),
                         ],
                       ),
                     ),
@@ -534,11 +537,13 @@ class _ViewerPageState extends State<ViewerPage> {
 
   Widget _makeStateDiagram(List<StateMeta> states, List<Map<String, dynamic>> history) {
     final data = StateDiagramData.fromHistory(history);
-    return StateDiagram(
+    return ClipRect(
+      child: StateDiagram(
       states: states,
       currentStateId: data.currentStateId,
       visitedStateIds: data.visitedStateIds,
       executions: data.executions,
+      ),
     );
   }
 
