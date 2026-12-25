@@ -84,7 +84,9 @@ def list_states():
 
 @router.get("/conversations")
 def list_conversations(
-    limit: int = Query(default=100, ge=1, le=500),
+    limit: int = Query(default=30, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
+    q: str = Query(default=""),
     session: Session = Depends(get_db),
 ):
     """Conversations, most recently updated first.
@@ -99,7 +101,7 @@ def list_conversations(
 
     conversations = []
     seen: set[UUID] = set()
-    for row in state_repository.list_all(limit=limit):
+    for row in state_repository.list_all(limit=500):
         seen.add(row.conversation_id)
         conversations.append(
             {
@@ -143,7 +145,22 @@ def list_conversations(
             }
         )
 
-    return {"conversations": conversations}
+    needle = q.strip().lower()
+    if needle:
+        conversations = [
+            c
+            for c in conversations
+            if needle in (c["title"] or "").lower()
+            or needle in (c["current_state_id"] or "").lower()
+            or needle in (c["status"] or "").lower()
+        ]
+    total = len(conversations)
+    page = conversations[offset : offset + limit]
+    return {
+        "conversations": page,
+        "total": total,
+        "has_more": offset + limit < total,
+    }
 
 
 @router.post("/conversations", status_code=201)

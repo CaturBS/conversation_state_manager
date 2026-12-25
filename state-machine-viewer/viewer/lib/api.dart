@@ -78,7 +78,13 @@ class ApiClient {
 
   Future<ApiResult> getStates() => _get('/states');
 
-  Future<ApiResult> listConversations() => _get('/conversations');
+  Future<ApiResult> listConversations({
+    int limit = 30,
+    int offset = 0,
+    String q = '',
+  }) =>
+      _get('/conversations?limit=$limit&offset=$offset'
+          '&q=${Uri.encodeQueryComponent(q)}');
 
   Future<ApiResult> createConversation() => _post('/conversations');
 

@@ -88,25 +88,45 @@ class _ViewerPageState extends State<ViewerPage> {
   double _contextWidth = 380;
   String _searchQuery = '';
 
-  List<Map<String, dynamic>> get _visibleConversations {
-    final q = _searchQuery.trim().toLowerCase();
-    if (q.isEmpty) return _conversations;
-    return _conversations.where((c) {
-      return '${c['title'] ?? ''}'.toLowerCase().contains(q) ||
-          '${c['current_state_id'] ?? ''}'
-              .toLowerCase()
-              .contains(q) ||
-          '${c['status'] ?? ''}'.toLowerCase().contains(q);
-    }).toList();
-  }
+  final ScrollController _listScroll = ScrollController();
+  bool _loadingMore = false;
+  bool _hasMore = true;
   List<Map<String, dynamic>> _chatItems = [];
   Map<String, dynamic> _latestContext = {};
   String? _lastReplyText;
   @override
   void initState() {
     super.initState();
+    _listScroll.addListener(() {
+      if (_listScroll.position.pixels >=
+          _listScroll.position.maxScrollExtent - 200) {
+        _loadMoreConversations();
+      }
+    });
     _openViewerStream();
     _refreshAll();
+  }
+
+  Future<void> _loadMoreConversations() async {
+    if (_loadingMore || !_hasMore) return;
+    setState(() => _loadingMore = true);
+    final result = await _api.listConversations(
+      offset: _conversations.length,
+      q: _searchQuery.trim(),
+    );
+    if (!mounted) return;
+    setState(() {
+      _loadingMore = false;
+      if (result.ok) {
+        _conversations = [
+          ..._conversations,
+          for (final c
+              in (result.asMap['conversations'] as List? ?? []))
+            c as Map<String, dynamic>,
+        ];
+        _hasMore = result.asMap['has_more'] == true;
+      }
+    });
   }
 
   Widget _makeScroll(Widget contentWidget){
@@ -128,7 +148,8 @@ class _ViewerPageState extends State<ViewerPage> {
   }
   void _refreshAll() async{
     final statesResult = await _api.getStates();
-    final conversationsResult = await _api.listConversations();
+    final conversationsResult = await _api.listConversations(
+        q: _searchQuery.trim());
     final coordinatorResult = await _api.coordinatorInfo();
 
     if (!mounted) return;
@@ -148,6 +169,8 @@ class _ViewerPageState extends State<ViewerPage> {
               []))
             c as Map<String, dynamic>,
         ];
+        _hasMore =
+            conversationsResult.asMap['has_more'] == true;
         _conversationListIsLoaded = true;
       }
 
@@ -454,21 +477,26 @@ class _ViewerPageState extends State<ViewerPage> {
                                 border: OutlineInputBorder(),
                                 isDense: true,
                               ),
-                              onChanged: (v) =>
-                                  setState(() => _searchQuery = v),
+                              onChanged: (v) {
+                                _searchQuery = v;
+                                _refreshAll();
+                              },
                             ),
                           ),
                           if (_conversationListIsLoaded == false) CircularProgressIndicator(),
-                          if (_visibleConversations.length==0) Text("No conversations data"),
-                          if (_visibleConversations.length>0)
+                          if (_conversations.length==0) Text("No conversations data"),
+                          if (_conversations.length>0)
                             Expanded(
-                              child: _makeScroll(
-                                ListView.builder(
-                                    physics: NeverScrollableScrollPhysics(),
-                                    shrinkWrap: true,
-                                    itemCount: _visibleConversations.length,
+                              child: ListView.builder(
+                                    controller: _listScroll,
+                                    itemCount: _conversations.length +
+                                        (_loadingMore ? 3 : 0),
                                     itemBuilder: (ctx,idx){
-                                      var conversationDetail = _visibleConversations[idx];
+                                      if (idx >=
+                                          _conversations.length) {
+                                        return const _ListShimmerRow();
+                                      }
+                                      var conversationDetail = _conversations[idx];
                                       bool isSelected = false;
                                       if (_selectedConversationId != null) {
                                         isSelected = _selectedConversationId == conversationDetail['conversation_id'];
@@ -487,7 +515,7 @@ class _ViewerPageState extends State<ViewerPage> {
                                                   const EdgeInsets.only(
                                                       top: 4),
                                               child: Text(
-                                                '${conversationDetail['current_state_id']}'
+                                                '${conversationDetail['current_state_id'] ?? '-'}'
                                                 ' · ${_relativeTime(conversationDetail['updated_at'])}',
                                                 style: TextStyle(
                                                   fontSize: 12,
@@ -514,7 +542,6 @@ class _ViewerPageState extends State<ViewerPage> {
                                       );
                                     },
                                   ),
-                              ),
                             ),
 
                         ],
@@ -748,4 +775,67 @@ class _ViewerPageState extends State<ViewerPage> {
     );
   }
 
+}
+
+/// Baris shimmer di bawah daftar saat halaman berikutnya dimuat.
+class _ListShimmerRow extends StatefulWidget {
+  const _ListShimmerRow();
+
+  @override
+  State<_ListShimmerRow> createState() => _ListShimmerRowState();
+}
+
+class _ListShimmerRowState extends State<_ListShimmerRow>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context)
+        .colorScheme
+        .surfaceContainerHighest;
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) => Opacity(
+        opacity: 0.35 + 0.4 * _controller.value,
+        child: child,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: 16, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 14,
+              width: 220,
+              decoration: BoxDecoration(
+                color: base,
+                borderRadius: BorderRadius.circular(6),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              height: 11,
+              width: 140,
+              decoration: BoxDecoration(
+                color: base,
+                borderRadius: BorderRadius.circular(6),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
