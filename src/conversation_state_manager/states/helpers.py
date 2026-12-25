@@ -151,6 +151,20 @@ def send_reply(execution_context, text: str, close: bool = True) -> bool:
         ReplyStreamRepository,
     )
 
+    # Keterangan demo tidak lagi menempel di awal kalimat:
+    # dipindah jadi paragraf sendiri di bawah, bersama
+    # keterangan bahwa jawaban resminya nanti ditangani
+    # engine. Viewer menampilkannya sebagai subtitle.
+    if text.startswith("**[demo]**"):
+        text = text[len("**[demo]**"):].strip()
+        if "engine" not in text:
+            text += (
+                "\n\n_Demo — jawaban sementara; jawaban "
+                "resminya nantinya ditangani engine._"
+            )
+        else:
+            text += "\n\n_Demo — jawaban sementara._"
+
     stream = _current_reply_stream(execution_context)
     if stream is None or stream.status != "OPEN":
         return False
