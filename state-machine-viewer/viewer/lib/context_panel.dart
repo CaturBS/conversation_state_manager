@@ -118,7 +118,7 @@ class ContextPanel extends StatelessWidget {
               _summaryRow(
                 context,
                 'Intent',
-                '${contextData['active_intent'] ?? '-'}',
+                '${contextData['active_intent'] ?? (contextData['last_task'] as Map?)?['intent'] ?? (contextData['intent_classification'] as Map?)?['intent'] ?? '-'}',
               ),
               _summaryRow(
                 context,
@@ -128,7 +128,7 @@ class ContextPanel extends StatelessWidget {
               _summaryRow(
                 context,
                 'Slot terisi',
-                _slotText(contextData['filled_slots']),
+                _slotText((contextData['filled_slots'] as Map?)?.isNotEmpty == true ? contextData['filled_slots'] : (contextData['last_task'] as Map?)?['slots']),
               ),
               _summaryRow(
                 context,

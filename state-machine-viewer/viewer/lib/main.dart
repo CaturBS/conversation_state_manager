@@ -582,12 +582,19 @@ class _ViewerPageState extends State<ViewerPage> {
 
   Widget _makeStateDiagram(List<StateMeta> states, List<Map<String, dynamic>> history) {
     final data = StateDiagramData.fromHistory(history);
-    return ClipRect(
-      child: StateDiagram(
+    return LayoutBuilder(
+      builder: (context, constraints) => ClipRect(
+        clipBehavior: Clip.hardEdge,
+        child: SizedBox(
+          width: constraints.maxWidth,
+          height: constraints.maxHeight,
+          child: StateDiagram(
       states: states,
       currentStateId: data.currentStateId,
       visitedStateIds: data.visitedStateIds,
       executions: data.executions,
+          ),
+        ),
       ),
     );
   }
