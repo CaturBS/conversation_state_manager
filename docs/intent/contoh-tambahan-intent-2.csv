@@ -1,0 +1,75 @@
+text;code
+warung kopi di jl asia gimana bang;LAND_USE_CHECK
+bengkel di jl denai boleh gak bang;LAND_USE_CHECK
+kost di dekat usu bisa gak kak;LAND_USE_CHECK
+toko di jl pancing gimana kak bisa dibuka;LAND_USE_CHECK
+laundry di jl bromo boleh gak;LAND_USE_CHECK
+cafe di jl ringroad gimana bang aman gak;LAND_USE_CHECK
+gudang di jl marelan raya bisa gak bang;LAND_USE_CHECK
+ruko di jl kapten muslim gimana kak;LAND_USE_CHECK
+bangun gudang;LAND_USE_CHECK
+bangun ruko dua lantai;LAND_USE_CHECK
+mau bangun rumah kos;LAND_USE_CHECK
+buka warung makan;LAND_USE_CHECK
+mau buka bengkel motor;LAND_USE_CHECK
+rencana bangun hotel kecil;LAND_USE_CHECK
+mau buat gudang pupuk;LAND_USE_CHECK
+bangun rumah tinggal;LAND_USE_CHECK
+izn bangun gudang di jl marelan;LAND_USE_CHECK
+mau bngun ruko di jl setiabudi bisa gak;LAND_USE_CHECK
+ijin buka toko di jl karya gimana;LAND_USE_CHECK
+bngun kost di jl dr mansyur boleh gak bang;LAND_USE_CHECK
+izin bangun pabrik di kawasan industri bisa gak;LAND_USE_CHECK
+can i build a warehouse on jalan marelan in medan;LAND_USE_CHECK
+is it allowed to open a shop on jalan asia medan;LAND_USE_CHECK
+i want to build a boarding house near usu medan;LAND_USE_CHECK
+can we build a small hotel on jalan sisingamangaraja;LAND_USE_CHECK
+is building a workshop allowed on jalan denai;LAND_USE_CHECK
+bang kalo mau bangun gudang di sunggal cemana caranya;LAND_USE_CHECK
+kak tanah saya di medan johor mau kubangun ruko boleh gak;LAND_USE_CHECK
+awak mau buka warung di jl besar deli tua bisa gak bang;LAND_USE_CHECK
+gimana bang mau bangun kost di jl padang bulan;LAND_USE_CHECK
+ketentuan bangun ruko apa aja bang;REQUIREMENTS_INFO
+syarat bangun rumah apa aja kak;REQUIREMENTS_INFO
+persyaratan izin bangunan apa aja bang;REQUIREMENTS_INFO
+kalo mau urus imb syaratnya apa aja;REQUIREMENTS_INFO
+dokumen apa aja buat izin mendirikan bangunan;REQUIREMENTS_INFO
+syarat buat bangun gudang apa aja bang;REQUIREMENTS_INFO
+ketentuan umum pendirian bangunan gimana bang;REQUIREMENTS_INFO
+apa aja yang harus disiapkan buat ngurus izin bangunan;REQUIREMENTS_INFO
+what are the requirements to build a house in medan;REQUIREMENTS_INFO
+what documents do i need for a building permit;REQUIREMENTS_INFO
+bang syarat pbg apa aja ya;REQUIREMENTS_INFO
+prosedur izin bangun ruko gimana kak;REQUIREMENTS_INFO
+jl asia itu zonanya apa bang;ZONE_INFO
+kawasan jl pancing masuk zona apa kak;ZONE_INFO
+jl bromo zonanya apa ya bang;ZONE_INFO
+daerah sunggal itu zona apa bang;ZONE_INFO
+what zone is jalan asia in medan;ZONE_INFO
+which zone does jalan denai belong to;ZONE_INFO
+zona di jl kapten muslim apa bang;ZONE_INFO
+jl ringroad masuk kawasan apa kak;ZONE_INFO
+jl asia itu kelas jalannya apa bang;ROAD_CLASS_CHECK
+kelas jalan jl pancing apa kak;ROAD_CLASS_CHECK
+jl bromo itu jalan kelas berapa bang;ROAD_CLASS_CHECK
+fungsi jl denai itu apa bang jalan arteri kah;ROAD_CLASS_CHECK
+what class is jalan asia in medan;ROAD_CLASS_CHECK
+what is the road class of jalan marelan;ROAD_CLASS_CHECK
+jl kapten muslim kelas jalannya apa ya;ROAD_CLASS_CHECK
+jalan setiabudi itu termasuk jalan apa bang kolektor ya;ROAD_CLASS_CHECK
+bang cuaca medan hari ini gimana;OUT_OF_SCOPE
+kak ada info kos murah gak di dekat usu;OUT_OF_SCOPE
+harga tanah di jl asia berapa bang;OUT_OF_SCOPE
+bang rekomendasi tempat makan enak di medan dong;OUT_OF_SCOPE
+jadwal kereta ke kisaran jam berapa kak;OUT_OF_SCOPE
+bang bisa bantu bikin cv gak;OUT_OF_SCOPE
+info lowongan kerja di medan dong kak;OUT_OF_SCOPE
+bang skor bola tadi malam berapa;OUT_OF_SCOPE
+makasih banyak bang;SMALL_TALK
+makasih ya kak atas bantuannya;SMALL_TALK
+halo bang apa kabar;SMALL_TALK
+pagi kak sehat selalu ya;SMALL_TALK
+oke bang siap makasih infonya;SMALL_TALK
+horas bang;SMALL_TALK
+thanks a lot for your help;SMALL_TALK
+good morning how are you;SMALL_TALK

@@ -78,7 +78,13 @@ class ApiClient {
 
   Future<ApiResult> getStates() => _get('/states');
 
-  Future<ApiResult> listConversations() => _get('/conversations');
+  Future<ApiResult> listConversations({
+    int limit = 30,
+    int offset = 0,
+    String q = '',
+  }) =>
+      _get('/conversations?limit=$limit&offset=$offset'
+          '&q=${Uri.encodeQueryComponent(q)}');
 
   Future<ApiResult> createConversation() => _post('/conversations');
 
@@ -87,6 +93,11 @@ class ApiClient {
 
   Future<ApiResult> getMessages(String id) =>
       _get('/conversations/$id/messages');
+
+  /// Transcript chat satu conversation: pesan user + reply bot
+  /// tergabung per chat_id, untuk panel chat viewer.
+  Future<ApiResult> getChat(String id) =>
+      _get('/conversations/$id/chat');
 
   Future<ApiResult> getHistory(String id) =>
       _get('/conversations/$id/history?limit=100');

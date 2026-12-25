@@ -1,0 +1,38 @@
+{
+  "category": "CLOSING_EXPRESSION",
+  "name": "Ungkapan Penutup",
+  "patterns": [
+    {
+      "expression": "terima kasih",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "makasih",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "thanks",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "thank you",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "sampai jumpa",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat tinggal",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "dadah",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "sukses terus",
+      "match_type": "PHRASE"
+    }
+  ]
+}

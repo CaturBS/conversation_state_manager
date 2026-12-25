@@ -44,6 +44,7 @@ class StateDiagram extends StatefulWidget {
 class _StateDiagramState extends State<StateDiagram> {
   String? _selectedSubsystem;
   String? _highlightedStateId;
+  double _zoom = 1.0;
 
   Map<String, StateMeta> get _byId =>
       {for (final s in widget.states) s.id: s};
@@ -77,9 +78,62 @@ class _StateDiagramState extends State<StateDiagram> {
             ],
           ),
         Expanded(
-          child: _selectedSubsystem == null
-              ? _parentGraph()
-              : _childGraph(_selectedSubsystem!),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Transform.scale(
+                  scale: _zoom,
+                  alignment: Alignment.topLeft,
+                  child: _selectedSubsystem == null
+                      ? _parentGraph()
+                      : _childGraph(_selectedSubsystem!),
+                ),
+              ),
+              Positioned(
+                right: 8,
+                top: 8,
+                child: Card(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.remove),
+                        tooltip: 'Zoom out',
+                        onPressed: () => setState(
+                          () => _zoom =
+                              (_zoom - 0.1).clamp(0.4, 2.0),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 120,
+                        child: Slider(
+                          value: _zoom,
+                          min: 0.4,
+                          max: 2.0,
+                          onChanged: (v) =>
+                              setState(() => _zoom = v),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.add),
+                        tooltip: 'Zoom in',
+                        onPressed: () => setState(
+                          () => _zoom =
+                              (_zoom + 0.1).clamp(0.4, 2.0),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.fit_screen),
+                        tooltip: 'Reset zoom',
+                        onPressed: () =>
+                            setState(() => _zoom = 1.0),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         _tracePanel(),
       ],
@@ -119,10 +173,10 @@ class _StateDiagramState extends State<StateDiagram> {
       onTap: () => setState(() => _selectedSubsystem = sub),
       child: Container(
         padding:
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: active
-              ? scheme.primaryContainer
+              ? scheme.primary
               : scheme.surfaceContainerHighest,
           border: Border.all(
             color: active ? scheme.primary : scheme.outline,
@@ -133,10 +187,19 @@ class _StateDiagramState extends State<StateDiagram> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(sub,
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            Text('$count state',
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              sub,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: active ? scheme.onPrimary : null,
+              ),
+            ),
+            Text(
+              '$count state',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: active ? scheme.onPrimary : null,
+                  ),
+            ),
           ],
         ),
       ),
@@ -180,7 +243,7 @@ class _StateDiagramState extends State<StateDiagram> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: active
-              ? scheme.primaryContainer
+              ? scheme.primary
               : visited
               ? scheme.secondaryContainer
               : scheme.surfaceContainerHighest,
@@ -190,7 +253,13 @@ class _StateDiagramState extends State<StateDiagram> {
           ),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(s.id),
+        child: Text(
+          s.id,
+          style: TextStyle(
+            color: active ? scheme.onPrimary : null,
+            fontWeight: active ? FontWeight.bold : null,
+          ),
+        ),
       ),
     );
   }
@@ -215,11 +284,14 @@ class _StateDiagramState extends State<StateDiagram> {
   Widget _graphView(Graph graph, Widget Function(String id) builder) {
     final configuration = SugiyamaConfiguration()
       ..orientation = SugiyamaConfiguration.ORIENTATION_LEFT_RIGHT
-      ..nodeSeparation = 24
-      ..levelSeparation = 48;
+      ..nodeSeparation = 12
+      ..levelSeparation = 28;
     // GraphView sudah membawa InteractiveViewer-nya sendiri;
     // membungkusnya lagi membuat graph tergambar di luar layar.
-    return GraphView.builder(
+    // ClipRect menahan lukisan graph supaya tidak meluber ke
+    // panel context di kanan.
+    return ClipRect(
+      child: GraphView.builder(
       graph: graph,
       algorithm: SugiyamaAlgorithm(configuration),
       paint: Paint()
@@ -227,26 +299,30 @@ class _StateDiagramState extends State<StateDiagram> {
         ..strokeWidth = 1
         ..style = PaintingStyle.stroke,
       builder: (node) => builder(node.key!.value as String),
+      ),
     );
   }
 
   Widget _tracePanel() {
     if (widget.executions.isEmpty) return const SizedBox.shrink();
     return Container(
-      constraints: const BoxConstraints(maxHeight: 96),
       padding: const EdgeInsets.all(8),
-      child: SingleChildScrollView(
-        child: Wrap(
-          spacing: 4,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
+      child: ClipRect(
+        child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
           children: [
             for (var i = 0; i < widget.executions.length; i++) ...[
               if (i > 0) const Icon(Icons.arrow_forward, size: 14),
-              _traceChip(widget.executions[i],
-                  last: i == widget.executions.length - 1),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: _traceChip(widget.executions[i],
+                    last: i == widget.executions.length - 1),
+              ),
             ],
+            const SizedBox(width: 24),
           ],
+        ),
         ),
       ),
     );

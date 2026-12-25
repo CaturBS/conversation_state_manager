@@ -36,6 +36,11 @@ TEMPLATE = {
         "dijelaskan lagi, atau sebutkan layanan yang Anda "
         "butuhkan?"
     ),
+    "CLOSING": (
+        "**[demo]** Sama-sama, terima kasih kembali. "
+        "Silakan hubungi kami lagi kalau ada kebutuhan "
+        "perizinan bangunan di Kota Medan."
+    ),
     "CANCEL_REQUEST": (
         "**[demo]** Baik, permintaan Anda saya batalkan. "
         "Silakan mulai lagi kapan pun."
@@ -60,10 +65,23 @@ class GeneralReplyDemoState(BaseState):
     def execute(self, execution_context: ExecutionContext) -> None:
         context = execution_context.context or {}
         action = (context.get("dialogue_act") or {}).get("action")
-        teks = TEMPLATE.get(action, TEMPLATE_UMUM)
+        special_topic = context.get(
+            "special_topic"
+        ) or helpers.detect_special_topic(
+            (execution_context.current_message or {}).get("text")
+        )
+        teks = helpers.SPECIAL_TOPIC_REPLY.get(
+            special_topic, TEMPLATE.get(action, TEMPLATE_UMUM)
+        )
         # Reply penutup: menutup stream, bagian debug sebelumnya
         # sudah terkirim dengan close=False.
-        helpers.send_reply(execution_context, teks)
+        helpers.send_reply(
+            execution_context,
+            teks
+            + helpers.take_pending_question_note(
+                execution_context
+            ),
+        )
 
     def next(
         self,

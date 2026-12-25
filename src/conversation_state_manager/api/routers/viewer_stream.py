@@ -10,6 +10,10 @@ database; client hanya menerima event saat ada perubahan:
   diganti, dilepas (null), atau hilang dari database.
 - ``active_snapshot``: keadaan conversation aktif saat dipilih.
 - ``state_execution``: baris history baru conversation aktif.
+- ``reply_sent``: reply baru terkirim ke user di conversation
+  aktif, berisi teks reply + context terakhir conversation.
+  Inilah pengganti reply debug di chat: context dilihat di
+  viewer, bukan di bubble user.
 
 Conversation aktif diatur lewat REST biasa, bukan lewat stream
 (stream satu arah server ke client):
@@ -47,6 +51,10 @@ from conversation_state_manager.repositories.message_repository import (
 from conversation_state_manager.models.conversation_state import (
     ConversationState,
 )
+from conversation_state_manager.models.reply_message import (
+    ReplyMessage,
+)
+from conversation_state_manager.models.reply_stream import ReplyStream
 
 router = APIRouter(tags=["Viewer Stream"])
 
@@ -143,6 +151,7 @@ def _active_snapshot(conversation_id: uuid.UUID) -> dict | None:
             .order_by(ConversationHistory.sequence_no.desc())
             .limit(1)
         )
+        last_reply = _last_reply(session, conversation_id)
         return {
             "conversation_id": str(conversation_id),
             "current_state_id": conversation.current_state_id,
@@ -152,6 +161,12 @@ def _active_snapshot(conversation_id: uuid.UUID) -> dict | None:
                 else None
             ),
             "last_sequence_no": last_sequence or 0,
+            # Context terakhir + reply terakhir, supaya panel
+            # context viewer langsung terisi saat conversation
+            # dipilih, tidak menunggu reply berikutnya.
+            "context": conversation.context or {},
+            "version": conversation.version,
+            "last_reply": last_reply,
         }
 
 
@@ -190,6 +205,85 @@ def _new_history(conversation_id: uuid.UUID, after_sequence: int):
         ]
 
 
+def _reply_dict(row, stream, conversation) -> dict:
+    return {
+        "conversation_id": str(stream.conversation_id),
+        "chat_id": stream.chat_id,
+        "reply_id": str(row.id),
+        "sequence_no": row.sequence_no,
+        "type": row.type,
+        "text": row.text,
+        "stream_status": stream.status,
+        "created_at": (
+            row.created_at.isoformat() if row.created_at else None
+        ),
+        # Context terakhir conversation saat reply ini terlihat:
+        # reply dan context_after commit dalam transaksi step yang
+        # sama, jadi ini context pada saat reply dikirim (atau
+        # lebih baru kalau step berikutnya sudah commit duluan).
+        "context": (conversation.context or {}) if conversation else {},
+        "current_state_id": (
+            conversation.current_state_id if conversation else None
+        ),
+        "version": conversation.version if conversation else None,
+    }
+
+
+def _last_reply(session, conversation_id: uuid.UUID) -> dict | None:
+    row = session.scalars(
+        select(ReplyMessage)
+        .join(ReplyStream, ReplyMessage.stream_id == ReplyStream.id)
+        .where(ReplyStream.conversation_id == conversation_id)
+        .order_by(
+            ReplyStream.chat_id.desc(),
+            ReplyMessage.sequence_no.desc(),
+        )
+        .limit(1)
+    ).first()
+    if row is None:
+        return None
+    stream = session.get(ReplyStream, row.stream_id)
+    conversation = session.get(ConversationState, conversation_id)
+    return _reply_dict(row, stream, conversation)
+
+
+def _new_replies(
+    conversation_id: uuid.UUID,
+    after_chat_id: int | None,
+    after_sequence_no: int | None,
+):
+    """Reply conversation aktif sesudah watermark (chat_id, seq)."""
+    with database.session_factory() as session:
+        rows = session.scalars(
+            select(ReplyMessage)
+            .join(
+                ReplyStream,
+                ReplyMessage.stream_id == ReplyStream.id,
+            )
+            .where(ReplyStream.conversation_id == conversation_id)
+            .order_by(
+                ReplyStream.chat_id,
+                ReplyMessage.sequence_no,
+            )
+        ).all()
+        conversation = session.get(
+            ConversationState, conversation_id
+        )
+        result = []
+        for row in rows:
+            stream = session.get(ReplyStream, row.stream_id)
+            if after_chat_id is not None and (
+                stream.chat_id < after_chat_id
+                or (
+                    stream.chat_id == after_chat_id
+                    and row.sequence_no <= (after_sequence_no or 0)
+                )
+            ):
+                continue
+            result.append(_reply_dict(row, stream, conversation))
+        return result
+
+
 @router.post("/viewer/streams/{stream_id}/active-conversation")
 def set_active_conversation(
     stream_id: str, body: ActiveConversationRequest
@@ -223,6 +317,7 @@ async def viewer_stream(request: Request):
 
             active_id = None
             last_sequence = 0
+            reply_watermark = (None, None)
             idle_seconds = 0.0
             while True:
                 if await request.is_disconnected():
@@ -235,6 +330,7 @@ async def viewer_stream(request: Request):
                     previous_id = active_id
                     active_id = wanted
                     last_sequence = 0
+                    reply_watermark = (None, None)
                     yield _sse(
                         "active_conversation_changed",
                         {
@@ -273,6 +369,11 @@ async def viewer_stream(request: Request):
                             )
                         else:
                             last_sequence = snap["last_sequence_no"]
+                            last_reply = snap.get("last_reply") or {}
+                            reply_watermark = (
+                                last_reply.get("chat_id"),
+                                last_reply.get("sequence_no"),
+                            )
                             yield _sse("active_snapshot", snap)
 
                 # Daftar conversation berubah?
@@ -309,6 +410,20 @@ async def viewer_stream(request: Request):
                                     **api_call,
                                 },
                             )
+
+                    replies = await asyncio.to_thread(
+                        _new_replies,
+                        active_id,
+                        reply_watermark[0],
+                        reply_watermark[1],
+                    )
+                    for reply in replies:
+                        reply_watermark = (
+                            reply["chat_id"],
+                            reply["sequence_no"],
+                        )
+                        yield _sse("reply_sent", reply)
+                        sent = True
 
                 if sent:
                     idle_seconds = 0.0

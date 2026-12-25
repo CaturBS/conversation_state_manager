@@ -38,24 +38,6 @@ class IntentClassificationState(BaseState):
             message_id=payload["current_message"].get("message_id"),
         )
 
-        rule = execution_context.get_context_value(
-            "rule_interpretation", {}
-        ) or {}
-        # SEMENTARA (debug): tampilkan hasil interpretasi di chat.
-        # close=False: ini baru bagian pertama reply giliran ini;
-        # yang menutup stream state terakhir (router_reply).
-        helpers.send_reply(
-            execution_context,
-            "[debug interpretasi]\n"
-            f"intent: {intent} (confidence {confidence:.2f})\n"
-            f"interpretation_status: "
-            f"{rule.get('interpretation_status')}\n"
-            f"candidates: {rule.get('candidates') or []}\n"
-            f"detected_patterns: "
-            f"{rule.get('detected_patterns') or []}",
-            close=False,
-        )
-
         # Confidence rendah bukan kegagalan: intent_clarification
         # belum ada, dan FAILED itu terminal -- conversation mati
         # hanya karena classifier ragu. Tandai statusnya dan tetap

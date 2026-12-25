@@ -11,6 +11,7 @@ return raw metadata and raw context instead of a fixed schema.
 - POST /conversations                   create a new conversation
 - GET  /conversations/{id}              detail incl. context
 - GET  /conversations/{id}/messages     incoming messages
+- GET  /conversations/{id}/chat         transcript user + bot
 
 Sending a test message reuses POST /messages (the viewer suggests a
 chat_id, the user may edit it), stepping reuses
@@ -38,7 +39,7 @@ from conversation_state_manager.repositories import (
 router = APIRouter(tags=["Viewer"])
 
 
-def _title(text: str | None, limit: int = 40) -> str | None:
+def _title(text: str | None, limit: int = 90) -> str | None:
     """Judul conversation dari pesan pertama, dipotong + "..."."""
     if not text:
         return None
@@ -83,7 +84,9 @@ def list_states():
 
 @router.get("/conversations")
 def list_conversations(
-    limit: int = Query(default=100, ge=1, le=500),
+    limit: int = Query(default=30, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
+    q: str = Query(default=""),
     session: Session = Depends(get_db),
 ):
     """Conversations, most recently updated first.
@@ -98,7 +101,7 @@ def list_conversations(
 
     conversations = []
     seen: set[UUID] = set()
-    for row in state_repository.list_all(limit=limit):
+    for row in state_repository.list_all(limit=500):
         seen.add(row.conversation_id)
         conversations.append(
             {
@@ -142,7 +145,22 @@ def list_conversations(
             }
         )
 
-    return {"conversations": conversations}
+    needle = q.strip().lower()
+    if needle:
+        conversations = [
+            c
+            for c in conversations
+            if needle in (c["title"] or "").lower()
+            or needle in (c["current_state_id"] or "").lower()
+            or needle in (c["status"] or "").lower()
+        ]
+    total = len(conversations)
+    page = conversations[offset : offset + limit]
+    return {
+        "conversations": page,
+        "total": total,
+        "has_more": offset + limit < total,
+    }
 
 
 @router.post("/conversations", status_code=201)
@@ -217,6 +235,71 @@ def list_messages(
             for message in messages
         ]
     }
+
+
+@router.get("/conversations/{conversation_id}/chat")
+def get_chat(
+    conversation_id: UUID,
+    session: Session = Depends(get_db),
+):
+    """Transcript satu conversation: pesan user + reply bot.
+
+    Digabung per chat_id (satu giliran = satu chat_id): pesan
+    user dulu, lalu reply bot urut sequence_no. Untuk panel
+    chat viewer; reply baru juga datang lewat event reply_sent.
+    """
+    from sqlalchemy import select
+
+    from conversation_state_manager.models.reply_message import (
+        ReplyMessage,
+    )
+    from conversation_state_manager.models.reply_stream import (
+        ReplyStream,
+    )
+
+    message_repository = MessageRepository(session)
+    items = []
+    for message in message_repository.list_by_conversation(
+        conversation_id
+    ):
+        items.append(
+            {
+                "chat_id": message.chat_id,
+                "sender": "user",
+                "sequence_no": 0,
+                "text": message.content,
+                "created_at": _iso(message.created_at),
+            }
+        )
+    rows = session.execute(
+        select(ReplyMessage, ReplyStream.chat_id)
+        .join(
+            ReplyStream,
+            ReplyMessage.stream_id == ReplyStream.id,
+        )
+        .where(ReplyStream.conversation_id == conversation_id)
+        .order_by(
+            ReplyStream.chat_id, ReplyMessage.sequence_no
+        )
+    ).all()
+    for reply, chat_id in rows:
+        items.append(
+            {
+                "chat_id": chat_id,
+                "sender": "bot",
+                "sequence_no": reply.sequence_no,
+                "text": reply.text,
+                "created_at": _iso(reply.created_at),
+            }
+        )
+    items.sort(
+        key=lambda item: (
+            item["chat_id"],
+            0 if item["sender"] == "user" else 1,
+            item["sequence_no"],
+        )
+    )
+    return {"conversation_id": str(conversation_id), "items": items}
 
 
 @router.get("/coordinator")
