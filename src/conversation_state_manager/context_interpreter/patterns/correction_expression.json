@@ -31,23 +31,7 @@
       "match_type": "WORD"
     },
     {
-      "expression": "ganti ke",
-      "match_type": "PHRASE"
-    },
-    {
-      "expression": "ganti jadi",
-      "match_type": "PHRASE"
-    },
-    {
-      "expression": "lokasinya ganti",
-      "match_type": "PHRASE"
-    },
-    {
-      "expression": "diganti",
-      "match_type": "WORD"
-    },
-    {
-      "expression": "bukan di situ",
+      "expression": "eh bukan",
       "match_type": "PHRASE"
     },
     {
@@ -55,60 +39,24 @@
       "match_type": "PHRASE"
     },
     {
-      "expression": "pindah ke",
-      "match_type": "PHRASE"
-    },
-    {
-      "expression": "yang ... aja ...",
-      "match_type": "CONSTRUCTION"
-    },
-    {
-      "expression": "lokasinya ... aja ...",
-      "match_type": "CONSTRUCTION"
-    },
-    {
-      "expression": "hilangkan",
-      "match_type": "WORD"
-    },
-    {
-      "expression": "hapus",
-      "match_type": "WORD"
-    },
-    {
-      "expression": "buang",
-      "match_type": "WORD"
-    },
-    {
-      "expression": "cuma",
-      "match_type": "WORD"
-    },
-    {
-      "expression": "jangan pakai",
-      "match_type": "PHRASE"
-    },
-    {
-      "expression": "tidak usah pakai",
-      "match_type": "PHRASE"
-    },
-    {
       "expression": "salah",
       "match_type": "WORD"
     },
     {
-      "expression": "bukan yang itu",
+      "expression": "ganti jadi",
       "match_type": "PHRASE"
+    },
+    {
+      "expression": "diganti",
+      "match_type": "WORD"
     },
     {
       "expression": "ubah jadi",
       "match_type": "PHRASE"
     },
     {
-      "expression": "diubah jadi",
+      "expression": "bukan yang itu",
       "match_type": "PHRASE"
-    },
-    {
-      "expression": "jadinya",
-      "match_type": "WORD"
     }
   ]
 }

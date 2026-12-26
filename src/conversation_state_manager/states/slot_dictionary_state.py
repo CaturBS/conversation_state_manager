@@ -1,85 +1,94 @@
-"""Contoh state pemanggil Slot Dictionary Service (port 18104).
+"""Slot dictionary: coba kamus trigram sebelum extractor Qwen.
 
-CADANGAN, belum dipakai di flow. Nanti dipasang sebelum
-slot_extractor: dictionary dicoba dulu, kandidat skor kuat
-mengisi slot tanpa LLM; yang tidak dikenal diteruskan ke
-extractor Qwen seperti sekarang.
-
-Satu state, satu panggilan REST. Router tidak mengubah context;
-state ini yang menulis kandidat ke context.
+Satu state, maksimal satu panggilan REST ke slot-dictionary
+18104. Kandidat skor kuat mengisi slot; slot yang tidak
+ditemukan diteruskan ke slot_extractor (Qwen) seperti sekarang.
+Bila semua slot wajib terisi, langsung task_confirm.
 """
 
-import httpx
+from typing import ClassVar
 
-from ..base import BaseState
+from conversation_state_manager.engine.execution_context import (
+    ExecutionContext,
+)
+from conversation_state_manager.enums.execution_result import (
+    ExecutionResult,
+)
+from conversation_state_manager.states import helpers
+from conversation_state_manager.states.base import BaseState, StateOutcome
+from conversation_state_manager.states.clients import slot_dictionary
+from conversation_state_manager.states.slot_subrouter_state import (
+    SLOT_WAJIB,
+)
 
-DICTIONARY_URL = "http://localhost:18104"
 STRONG_SCORE = 0.6
-
-# Kategori dictionary -> nama slot di context.
-CATEGORY_TO_SLOT = {
-    "street": "location",
-    "kelurahan": "location",
-    "kecamatan": "location",
-    "activity": "activity_type",
-}
 
 
 class SlotDictionaryState(BaseState):
-    state_id = "slot_dictionary"
-    parent = "slot_filling"
-    is_interface = True
-    interface_to = "slot_dictionary_service"
+    state_id: ClassVar[str] = "slot_dictionary"
+    name: ClassVar[str] = "Slot Dictionary"
+    description: ClassVar[str] = (
+        "Extract slot values from the trigram dictionary "
+        "before falling back to the Qwen extractor."
+    )
+    possible_next_states: ClassVar[list[str]] = [
+        "slot_extractor",
+        "task_confirm",
+    ]
+    parent: ClassVar[str | None] = "slot_filling"
+    is_interface: ClassVar[bool] = True
 
-    async def execute(self, execution_context):
+    def execute(self, execution_context: ExecutionContext) -> None:
         context = execution_context.context or {}
+        intent = context.get("active_intent")
         filled = dict(context.get("filled_slots") or {})
+        action = (context.get("dialogue_act") or {}).get("action")
         text = (
             (execution_context.current_message or {}).get("text")
             or ""
         )
-        if not text:
-            return
+        wanted = SLOT_WAJIB.get(intent, [])
 
-        # Satu panggilan REST untuk semua kategori.
-        async with httpx.AsyncClient(timeout=5) as client:
-            response = await client.get(
-                f"{DICTIONARY_URL}/api/v1/dictionary/search",
-                params={"q": text, "limit": 10},
-            )
-            response.raise_for_status()
-            results = response.json().get("results", [])
+        found = {}
+        try:
+            result = slot_dictionary.extract(text, wanted)
+            for slot, candidate in (
+                result.get("results") or {}
+            ).items():
+                if candidate.get("score", 0) >= STRONG_SCORE:
+                    found[slot] = candidate["name"]
+        except Exception:
+            # Kamus mati tidak boleh mematikan percakapan;
+            # Qwen di state berikutnya tetap jalan.
+            found = {}
 
-        candidates = []
-        for result in results:
-            slot = CATEGORY_TO_SLOT.get(result["category"])
-            if slot is None:
-                continue
-            candidates.append(
-                {
-                    "slot": slot,
-                    "value": result["name"],
-                    "category": result["category"],
-                    "score": result["score"],
-                }
-            )
-            # Kandidat kuat mengisi slot yang masih kosong;
-            # slot terisi tidak ditimpa dictionary.
-            if (
-                result["score"] >= STRONG_SCORE
-                and slot not in filled
+        for slot, value in found.items():
+            if slot not in filled or action == "CORRECT_INFORMATION":
+                filled[slot] = value
+            elif slot == "location" and action in (
+                "ADD_INFORMATION",
+                "ANSWER_QUESTION",
             ):
-                filled[slot] = result["name"]
+                existing = filled[slot]
+                if value.lower() not in existing.lower():
+                    filled[slot] = f"{existing}, {value}"
 
+        missing = [slot for slot in wanted if slot not in filled]
+        execution_context.set_context_value("filled_slots", filled)
+        execution_context.set_context_value("missing_slots", missing)
         execution_context.set_context_value(
-            "filled_slots", filled
+            "dictionary_candidates", found
         )
-        execution_context.set_context_value(
-            "dictionary_candidates", candidates
-        )
+        self._missing = missing
 
-    def next(self, execution_context):
-        # Nanti: ke slot_extractor untuk slot yang belum
-        # terisi dictionary, atau langsung task_confirm
-        # bila semua slot wajib sudah terisi.
-        return "slot_extractor"
+    def next(
+        self,
+        execution_context: ExecutionContext,
+    ) -> StateOutcome:
+        return {
+            "status": ExecutionResult.SUCCESS,
+            "next_state": (
+                "slot_extractor" if self._missing
+                else "task_confirm"
+            ),
+        }

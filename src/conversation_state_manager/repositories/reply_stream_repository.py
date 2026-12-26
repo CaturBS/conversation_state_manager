@@ -89,3 +89,8 @@ class ReplyStreamRepository:
         self.session.flush()
 
         return stream
+
+    def set_status(self, stream_id, status: str) -> None:
+        stream = self.session.get(ReplyStream, stream_id)
+        if stream is not None:
+            stream.status = status

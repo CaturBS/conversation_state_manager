@@ -15,6 +15,7 @@ worker's coordinator -- the other workers never see the event.
 import asyncio
 import logging
 import uuid
+from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 from uuid import UUID
 
@@ -455,6 +456,33 @@ class ExecutionCoordinatorService:
             # watermark past it. The message scan then never finds
             # the conversation again, so check every WAITING
             # conversation's cursor directly.
+            # Retry percakapan FAILED yang reply-nya pending:
+            # 5 menit di jam pertama, lalu 30 menit, batas 24 jam.
+            now = datetime.now(timezone.utc)
+            for conversation in state_repository.list_failed():
+                pending = (conversation.context or {}).get(
+                    "_pending_retry"
+                )
+                if not pending:
+                    continue
+                since = datetime.fromisoformat(pending["since"])
+                last = datetime.fromisoformat(
+                    pending["last_attempt_at"]
+                )
+                if now - since > timedelta(hours=24):
+                    continue
+                interval = (
+                    timedelta(minutes=5)
+                    if now - since <= timedelta(hours=1)
+                    else timedelta(minutes=30)
+                )
+                if now - last >= interval:
+                    conversation.status = ConversationStatus.RUNNING
+                    conversation.current_state_id = pending["state_id"]
+                    session.commit()
+                    if conversation.conversation_id not in pending:
+                        pending.append(conversation.conversation_id)
+
             for conversation_id in state_repository.list_waiting_ids():
                 if conversation_id in pending:
                     continue

@@ -22,7 +22,10 @@ class GeneralSubrouterState(BaseState):
     description: ClassVar[str] = (
         "Route greeting, out-of-scope, unclear and cancel actions."
     )
-    possible_next_states: ClassVar[list[str]] = ["general_reply_demo"]
+    possible_next_states: ClassVar[list[str]] = [
+        "general_reply_demo",
+        "dictionary_rescue",
+    ]
     parent: ClassVar[str | None] = "routing"
     is_interface: ClassVar[bool] = True
     interface_to: ClassVar[str | None] = "reply"
@@ -35,7 +38,19 @@ class GeneralSubrouterState(BaseState):
         # OUT_OF_SCOPE -> out_of_scope_reply,
         # UNCLEAR -> clarify_intent,
         # CANCEL_REQUEST -> cancel_handler.
-        self._tujuan = "general_reply_demo"
+        status = (context.get("interpretation") or {}).get(
+            "status"
+        )
+        if (
+            action == "UNCLEAR"
+            and status == "NEEDS_CLARIFICATION"
+            and not context.get("active_intent")
+        ):
+            # Classifier ragu dan belum ada tugas: coba jalur
+            # penyelamat kamus sebelum fallback demo.
+            self._tujuan = "dictionary_rescue"
+        else:
+            self._tujuan = "general_reply_demo"
 
     def next(self, execution_context) -> StateOutcome:
         return {

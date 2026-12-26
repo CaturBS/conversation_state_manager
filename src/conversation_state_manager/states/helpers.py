@@ -166,7 +166,7 @@ def send_reply(execution_context, text: str, close: bool = True) -> bool:
             text += "\n\n_Demo — jawaban sementara._"
 
     stream = _current_reply_stream(execution_context)
-    if stream is None or stream.status != "OPEN":
+    if stream is None or stream.status not in ("OPEN", "PENDING"):
         return False
 
     ReplyMessageRepository(execution_context.session).create(
@@ -202,7 +202,7 @@ def close_reply(execution_context) -> bool:
     )
 
     stream = _current_reply_stream(execution_context)
-    if stream is None or stream.status != "OPEN":
+    if stream is None or stream.status not in ("OPEN", "PENDING"):
         return False
 
     message_repository = ReplyMessageRepository(
@@ -220,13 +220,16 @@ def close_reply(execution_context) -> bool:
             stream_id=stream.id,
             type="TEXT",
             text=(
-                "Maaf, pesan Anda belum bisa saya proses "
-                "saat ini. Silakan coba lagi, atau jelaskan "
-                "kebutuhan Anda dengan kalimat lain."
+                "Maaf, prosesnya sedang gagal untuk saat "
+                "ini. Pesan Anda sudah kami terima dan akan "
+                "kami proses lagi; hasilnya kami kirim "
+                "setelah prosesnya berhasil."
             ),
         )
 
-    ReplyStreamRepository(execution_context.session).complete(stream.id)
+    ReplyStreamRepository(execution_context.session).set_status(
+        stream.id, "PENDING"
+    )
     return True
 
 

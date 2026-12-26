@@ -21,6 +21,34 @@
     {
       "expression": "batal saja",
       "match_type": "PHRASE"
+    },
+    {
+      "expression": "batal aja",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "batal deh",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "batalkan saja",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "gak jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "nggak jadi",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "urungkan",
+      "match_type": "WORD"
+    },
+    {
+      "expression": "cancel",
+      "match_type": "WORD"
     }
   ]
 }

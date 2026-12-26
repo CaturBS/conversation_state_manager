@@ -29,9 +29,10 @@ class SlotSubrouterState(BaseState):
         "Route task intents by slot completeness."
     )
     possible_next_states: ClassVar[list[str]] = [
-        "slot_extractor",
+        "slot_dictionary",
         "task_confirm",
         "router_reply",
+        "dictionary_rescue",
     ]
     parent: ClassVar[str | None] = "routing"
     is_interface: ClassVar[bool] = True
@@ -40,8 +41,7 @@ class SlotSubrouterState(BaseState):
     def execute(self, execution_context: ExecutionContext) -> None:
         context = execution_context.context or {}
         intent = context.get("active_intent")
-        interpretation = context.get("interpretation") or {}
-        status = interpretation.get("status")
+        status = (context.get("interpretation") or {}).get("status")
         filled = context.get("filled_slots") or {}
         action = (context.get("dialogue_act") or {}).get("action")
         wajib = SLOT_WAJIB.get(intent, [])
@@ -52,35 +52,29 @@ class SlotSubrouterState(BaseState):
             and action
             in (
                 "ADD_INFORMATION",
-                "CORRECT_INFORMATION",
                 "ANSWER_QUESTION",
+                "CORRECT_INFORMATION",
             )
         ):
-            # Fragment jawaban slot ("nomer jalannya 37",
-            # "Jalan Ngumban Surbakti") wajar terbaca intent lain
-            # dengan confidence rendah; selama ada tugas aktif
-            # dan action-nya menambah/mengoreksi/menjawab,
+            # Fragment jawaban slot ("nomer jalannya 37") wajar
+            # terbaca intent lain dengan confidence rendah; selama
+            # ada tugas aktif dan action-nya menambah/mengoreksi,
             # lanjutkan tugas itu, jangan minta klarifikasi.
-            destination = "router_reply"  # intent perlu klarifikasi
-        elif action == "NEW_REQUEST" and interpretation.get(
-            "intent"
-        ) in ("REQUIREMENTS_INFO", "SMALL_TALK", "OUT_OF_SCOPE"):
-            # Permintaan baru yang bukan tugas slot (mis. tanya
-            # syarat PBG) saat rangkuman konfirmasi pending:
-            # jawab pertanyaan barunya, jangan mengulang
-            # rangkuman lama. Tugas lama tetap tersimpan.
-            destination = "router_reply"
+            destination = (
+                "dictionary_rescue"
+                if not intent
+                else "router_reply"
+            )  # intent perlu klarifikasi
         elif not wajib:
             destination = "router_reply"  # intent tidak butuh slot
         elif missing or action in (
             "CORRECT_INFORMATION",
             "ADD_INFORMATION",
-            "NEW_REQUEST",
+            "ANSWER_QUESTION",
         ):
-            # Koreksi, tambahan informasi, dan permintaan baru
-            # selalu lewat extractor supaya nilai barunya
-            # terbaca, walaupun slot lama sudah lengkap.
-            destination = "slot_extractor"
+            # Koreksi dan tambahan informasi selalu lewat extractor
+            # supaya nilai barunya terbaca, walaupun slot lengkap.
+            destination = "slot_dictionary"
         else:
             destination = "task_confirm"  # slot lengkap
         self._destination = destination

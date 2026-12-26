@@ -29,7 +29,7 @@ from conversation_state_manager.states.clients.http_client import (
 def classify(payload: dict) -> dict:
     url = os.getenv(
         "INTENT_CLASSIFICATION_URL",
-        "http://localhost:18101/api/v1/inference/",
+        "http://localhost:18105/api/v1/inference/",
     ).strip()
     timeout = float(
         os.getenv("INTENT_CLASSIFICATION_TIMEOUT", "30").strip()

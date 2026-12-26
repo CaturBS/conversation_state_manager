@@ -158,6 +158,32 @@ class DialogueActState(BaseState):
             result["action"] = "ASK_KNOWLEDGE"
             result["reason"] = "side_question_guardrail"
 
+        # Fragmen lokasi tanpa kata kelas/zona ("lokasinya di
+        # Jalan Cemara") bukan pertanyaan kelas jalan, walau
+        # classifier yakin. Perlakukan sebagai calon lokasi:
+        # action UNCLEAR membawa ke jalur penyelamat kamus,
+        # yang bertanya kegiatannya apa.
+        if (
+            not context.get("active_intent")
+            and interpretation.get("intent") == "ROAD_CLASS_CHECK"
+            and not any(
+                word in lowered
+                for word in (
+                    "kelas", "fungsi", "arteri", "kolektor",
+                    "lokal", "lingkungan",
+                )
+            )
+        ):
+            result["action"] = "UNCLEAR"
+            result["reason"] = "location_fragment_guardrail"
+            execution_context.set_context_value(
+                "interpretation",
+                {
+                    **interpretation,
+                    "status": "NEEDS_CLARIFICATION",
+                },
+            )
+
         # Lokasi disebut sebelum ada tugas ("lokasinya di
         # Jalan Cemara Barat" sebagai pesan pertama): simpan
         # sebagai calon lokasi supaya giliran berikutnya
