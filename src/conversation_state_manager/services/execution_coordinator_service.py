@@ -460,14 +460,14 @@ class ExecutionCoordinatorService:
             # 5 menit di jam pertama, lalu 30 menit, batas 24 jam.
             now = datetime.now(timezone.utc)
             for conversation in state_repository.list_failed():
-                pending = (conversation.context or {}).get(
+                retry_info = (conversation.context or {}).get(
                     "_pending_retry"
                 )
-                if not pending:
+                if not retry_info:
                     continue
-                since = datetime.fromisoformat(pending["since"])
+                since = datetime.fromisoformat(retry_info["since"])
                 last = datetime.fromisoformat(
-                    pending["last_attempt_at"]
+                    retry_info["last_attempt_at"]
                 )
                 if now - since > timedelta(hours=24):
                     continue
@@ -478,7 +478,7 @@ class ExecutionCoordinatorService:
                 )
                 if now - last >= interval:
                     conversation.status = ConversationStatus.RUNNING
-                    conversation.current_state_id = pending["state_id"]
+                    conversation.current_state_id = retry_info["state_id"]
                     session.commit()
                     if conversation.conversation_id not in pending:
                         pending.append(conversation.conversation_id)
