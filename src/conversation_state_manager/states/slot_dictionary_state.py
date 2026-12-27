@@ -49,18 +49,18 @@ class SlotDictionaryState(BaseState):
         )
         wanted = SLOT_WAJIB.get(intent, [])
 
+        # Kamus tidak menjawab = kegagalan infrastruktur:
+        # biarkan exception naik supaya percakapan FAILED
+        # dan masuk pending retry, bukan bertanya slot
+        # seolah user belum menyebutnya. Kamus menjawab
+        # tapi tidak ketemu tetap lanjut seperti biasa.
         found = {}
-        try:
-            result = slot_dictionary.extract(text, wanted)
-            for slot, candidate in (
-                result.get("results") or {}
-            ).items():
-                if candidate.get("score", 0) >= STRONG_SCORE:
-                    found[slot] = candidate["name"]
-        except Exception:
-            # Kamus mati tidak boleh mematikan percakapan;
-            # Qwen di state berikutnya tetap jalan.
-            found = {}
+        result = slot_dictionary.extract(text, wanted)
+        for slot, candidate in (
+            result.get("results") or {}
+        ).items():
+            if candidate.get("score", 0) >= STRONG_SCORE:
+                found[slot] = candidate["name"]
 
         for slot, value in found.items():
             if slot not in filled or action == "CORRECT_INFORMATION":

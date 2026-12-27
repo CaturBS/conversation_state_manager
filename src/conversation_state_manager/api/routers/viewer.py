@@ -30,6 +30,9 @@ from conversation_state_manager.api.dependencies import (
     get_db,
     state_registry,
 )
+from conversation_state_manager.enums.conversation_status import (
+    ConversationStatus,
+)
 from conversation_state_manager.repositories import (
     ConversationStateRepository,
     ConversationWaitingStateRepository,
@@ -312,3 +315,34 @@ def coordinator_info(request: Request):
         "running": coordinator._task is not None
         and not coordinator._task.done(),
     }
+
+
+@router.post("/conversations/{conversation_id}/retry")
+def retry_conversation(
+    conversation_id: UUID,
+    request: Request,
+    session: Session = Depends(get_db),
+):
+    """Operator retry: jalankan ulang percakapan FAILED pending
+    sekarang juga, tanpa menunggu jadwal retry otomatis."""
+    repository = ConversationStateRepository(session)
+    row = repository.get(conversation_id)
+    if row is None:
+        raise HTTPException(
+            status_code=404, detail="Unknown conversation"
+        )
+    retry_info = (row.context or {}).get("_pending_retry")
+    if row.status is not ConversationStatus.FAILED or not retry_info:
+        raise HTTPException(
+            status_code=409,
+            detail="Conversation is not failed pending",
+        )
+    row.status = ConversationStatus.RUNNING
+    row.current_state_id = retry_info["state_id"]
+    session.commit()
+    coordinator = getattr(
+        request.app.state, "execution_coordinator", None
+    )
+    if coordinator is not None:
+        coordinator.notify()
+    return {"conversation_id": str(conversation_id), "status": "RUNNING"}

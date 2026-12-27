@@ -44,18 +44,17 @@ class DictionaryRescueState(BaseState):
             (execution_context.current_message or {}).get("text")
             or ""
         )
+        # Sama seperti slot_dictionary: kamus mati naik
+        # sebagai FAILED pending, bukan fallback diam-diam.
         found = {}
-        try:
-            result = slot_dictionary.extract(
-                text, ["location", "activity_type"]
-            )
-            for slot, candidate in (
-                result.get("results") or {}
-            ).items():
-                if candidate.get("score", 0) >= RESCUE_SCORE:
-                    found[slot] = candidate
-        except Exception:
-            found = {}
+        result = slot_dictionary.extract(
+            text, ["location", "activity_type"]
+        )
+        for slot, candidate in (
+            result.get("results") or {}
+        ).items():
+            if candidate.get("score", 0) >= RESCUE_SCORE:
+                found[slot] = candidate
 
         self._next = "router_reply"
         if not found:

@@ -470,6 +470,39 @@ class ExecutionCoordinatorService:
                     retry_info["last_attempt_at"]
                 )
                 if now - since > timedelta(hours=24):
+                    # Batas pending lewat: kirim balasan penutup,
+                    # stream FAILED, metadata dibersihkan supaya
+                    # tidak diproses lagi. Percakapan tetap FAILED
+                    # untuk operator.
+                    from conversation_state_manager.repositories.reply_message_repository import (
+                        ReplyMessageRepository,
+                    )
+                    from conversation_state_manager.repositories.reply_stream_repository import (
+                        ReplyStreamRepository,
+                    )
+
+                    stream_repository = ReplyStreamRepository(session)
+                    stream = stream_repository.get_pending_by_conversation(
+                        conversation.conversation_id
+                    )
+                    if stream is not None:
+                        ReplyMessageRepository(session).create(
+                            stream_id=stream.id,
+                            type="TEXT",
+                            text=(
+                                "Maaf, pesan Anda belum berhasil "
+                                "kami proses sampai saat ini. "
+                                "Permintaan Anda akan ditangani "
+                                "petugas kami."
+                            ),
+                        )
+                        stream_repository.set_status(
+                            stream.id, "FAILED"
+                        )
+                    context = dict(conversation.context or {})
+                    context.pop("_pending_retry", None)
+                    conversation.context = context
+                    session.commit()
                     continue
                 interval = (
                     timedelta(minutes=5)
