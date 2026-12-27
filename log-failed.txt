@@ -1,0 +1,51 @@
+2026-12-25 14:05:33.923514+07:00 | state=dialogue_act | FAILED | service=None
+  result: null
+  event_data: {"error": "cannot access free variable 'lowered' where it is not associated with a value in enclosing scope"}
+
+2026-12-25 14:01:50.937538+07:00 | state=dialogue_act | FAILED | service=None
+  result: null
+  event_data: {"error": "cannot access free variable 'lowered' where it is not associated with a value in enclosing scope"}
+
+2026-12-25 13:47:18.915433+07:00 | state=intent_classification | FAILED | service=intent_classification
+  result: null
+  event_data: {"error": "Service 'intent_classification' tidak terjangkau di http://localhost:18101/api/v1/inference/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18101/api/v1/inference/", "name": "intent_classification", "error": "[Errno 111] Connection refused", "request": {"messages": [{"text": "halo", "message_id": "4435c8cb-41aa-46e8-b4a0-0b1de82295c1"}], "request_id": "req-4435c8cb-41aa-46e8-b4a0-0b1de82295c1"}, "started_at": "2026-12-25T06:47:18.919649+00:00", "duration_ms": 1}}
+
+2026-12-25 13:44:29.783555+07:00 | state=intent_classification | FAILED | service=intent_classification
+  result: null
+  event_data: {"error": "Service 'intent_classification' tidak terjangkau di http://localhost:18101/api/v1/inference/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18101/api/v1/inference/", "name": "intent_classification", "error": "[Errno 111] Connection refused", "request": {"messages": [{"text": "halo", "message_id": "6007368d-0f3c-4346-acf6-81ecc10a180a"}], "request_id": "req-6007368d-0f3c-4346-acf6-81ecc10a180a"}, "started_at": "2026-12-25T06:44:29.787187+00:00", "duration_ms": 1}}
+
+2026-12-25 10:06:30.072375+07:00 | state=dialogue_act | FAILED | service=None
+  result: null
+  event_data: {"error": "cannot access free variable 'lowered' where it is not associated with a value in enclosing scope"}
+
+2026-12-25 09:58:42.193712+07:00 | state=dialogue_act | FAILED | service=None
+  result: null
+  event_data: {"error": "cannot access free variable 'lowered' where it is not associated with a value in enclosing scope"}
+
+2026-12-25 03:58:22.497153+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "izn bngun gdng d jl. marelan", "sender": "user", "timestamp": "2026-12-25T03:58:21.972940+07:00", "message_id": "442741f6-f794-47d2-8e0e-52fdf0b35152", "conversation_id": "ff5d8b0d-7759-4f72-9d6a-aaa06f088f0d"}, "conversation_context": {"interpretation": {"intent": "ZONE_INFO", "status": "NEEDS_CLARIFICATION", "confidence": 0.4996189475059509}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [], "interpretation_status": null}, "intent_classification": {"status": "success", "results": [{"intent": "ZONE_INFO", "confidence": 0.4996189475059509, "message_id": "442741f6-f794-47d2-8e0e-52fdf0b35152
+
+2026-12-25 03:58:09.444293+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "Can I build a warehouse on Jalan Gatot Subroto in Medan?", "sender": "user", "timestamp": "2026-12-25T03:58:08.939101+07:00", "message_id": "fdd13e6c-79ce-4eb7-b91f-f8390009a705", "conversation_id": "fe422deb-4b22-4f98-a7ae-62bae98a1ad9"}, "conversation_context": {"interpretation": {"intent": "ROAD_CLASS_CHECK", "status": "CLEAR", "confidence": 0.8476772308349609}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [{"end": 32, "start": 27, "category": "LOCATION_FRAGMENT", "expression": "jalan", "match_type": "WORD", "pattern_id": 50, "matched_text": "Jalan"}], "interpretation_status": null}, "i
+
+2026-12-25 03:57:52.032210+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "ketentuan bangun rumah apa aja bang?", "sender": "user", "timestamp": "2026-12-25T03:57:51.479350+07:00", "message_id": "f1e5d29b-57c9-45f8-949e-82b8fb4606a5", "conversation_id": "438ddf19-6b0c-46ca-be6c-a193d8904e18"}, "conversation_context": {"interpretation": {"intent": "OUT_OF_SCOPE", "status": "CLEAR", "confidence": 0.9777129292488098}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [], "interpretation_status": null}, "intent_classification": {"status": "success", "results": [{"intent": "OUT_OF_SCOPE", "confidence": 0.9777129292488098, "message_id": "f1e5d29b-57c9-45f8-949e-82b8fb4606a5
+
+2026-12-25 03:57:39.797775+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "bangun hotel", "sender": "user", "timestamp": "2026-12-25T03:57:39.334941+07:00", "message_id": "6578875e-70dc-4071-8630-ec50c68e9d43", "conversation_id": "7685e4e1-283a-4231-8e52-4956737be7a5"}, "conversation_context": {"interpretation": {"intent": "SMALL_TALK", "status": "NEEDS_CLARIFICATION", "confidence": 0.5280824303627014}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [], "interpretation_status": null}, "intent_classification": {"status": "success", "results": [{"intent": "SMALL_TALK", "confidence": 0.5280824303627014, "message_id": "6578875e-70dc-4071-8630-ec50c68e9d43"}], "request_
+
+2026-12-25 03:57:30.949220+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "warung di jl karya gimana bang?", "sender": "user", "timestamp": "2026-12-25T03:57:30.671854+07:00", "message_id": "873c66d0-794c-4d77-bccf-e29744c69293", "conversation_id": "fb2e052c-b3fe-47c0-9144-faec9ffde535"}, "conversation_context": {"interpretation": {"intent": "OUT_OF_SCOPE", "status": "NEEDS_CLARIFICATION", "confidence": 0.5726276636123657}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [], "interpretation_status": null}, "intent_classification": {"status": "success", "results": [{"intent": "OUT_OF_SCOPE", "confidence": 0.5726276636123657, "message_id": "873c66d0-794c-4d77-bccf-e29
+
+2026-12-25 03:57:19.666134+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "mau bangun ruko tiga lantai di jl setiabudi, luas tanah 200 meter persegi untuk usaha toko elektronik", "sender": "user", "timestamp": "2026-12-25T03:57:19.185304+07:00", "message_id": "1dc332b4-ebfb-4b37-9e67-980f4d2ef3f3", "conversation_id": "a83aa8a1-a933-4476-9971-b5bff9165e09"}, "conversation_context": {"interpretation": {"intent": "LAND_USE_CHECK", "status": "CLEAR", "confidence": 0.9975053668022156}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [], "interpretation_status": null}, "intent_classification": {"status": "success", "results": [{"intent": "LAND_USE_CHECK", "confidence": 0.
+
+2026-12-25 03:55:50.318863+07:00 | state=dialogue_act | FAILED | service=conversation_act_dialogue
+  result: null
+  event_data: {"error": "Service 'conversation_act_dialogue' tidak terjangkau di http://localhost:18102/api/v1/dialogue-act/: [Errno 111] Connection refused", "api_call": {"url": "http://localhost:18102/api/v1/dialogue-act/", "name": "conversation_act_dialogue", "error": "[Errno 111] Connection refused", "request": {"current_message": {"text": "jalan sutomo medan itu kelas jalannya apa ya?", "sender": "user", "timestamp": "2026-12-25T03:55:49.827293+07:00", "message_id": "abc7f4e0-9b98-49f9-bbb3-650acd42b2cc", "conversation_id": "5f323504-33c3-4e89-b090-d7650f84d3a7"}, "conversation_context": {"interpretation": {"intent": "ROAD_CLASS_CHECK", "status": "CLEAR", "confidence": 0.9935865998268127}, "rule_interpretation": {"method": "RULE", "evidence": [], "candidates": [], "dialog_acts": [], "detected_patterns": [{"end": 5, "start": 0, "category": "LOCATION_FRAGMENT", "expression": "jalan", "match_type": "WORD", "pattern_id": 50, "matched_text": "jalan"}, {"end": 44, "start": 42, "category": "AFFIRMATIV

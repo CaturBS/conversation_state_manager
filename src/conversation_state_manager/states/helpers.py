@@ -151,8 +151,22 @@ def send_reply(execution_context, text: str, close: bool = True) -> bool:
         ReplyStreamRepository,
     )
 
+    # Keterangan demo tidak lagi menempel di awal kalimat:
+    # dipindah jadi paragraf sendiri di bawah, bersama
+    # keterangan bahwa jawaban resminya nanti ditangani
+    # engine. Viewer menampilkannya sebagai subtitle.
+    if text.startswith("**[demo]**"):
+        text = text[len("**[demo]**"):].strip()
+        if "engine" not in text:
+            text += (
+                "\n\n_Demo — jawaban sementara; jawaban "
+                "resminya nantinya ditangani engine._"
+            )
+        else:
+            text += "\n\n_Demo — jawaban sementara._"
+
     stream = _current_reply_stream(execution_context)
-    if stream is None or stream.status != "OPEN":
+    if stream is None or stream.status not in ("OPEN", "PENDING"):
         return False
 
     ReplyMessageRepository(execution_context.session).create(
@@ -188,7 +202,7 @@ def close_reply(execution_context) -> bool:
     )
 
     stream = _current_reply_stream(execution_context)
-    if stream is None or stream.status != "OPEN":
+    if stream is None or stream.status not in ("OPEN", "PENDING"):
         return False
 
     message_repository = ReplyMessageRepository(
@@ -206,13 +220,16 @@ def close_reply(execution_context) -> bool:
             stream_id=stream.id,
             type="TEXT",
             text=(
-                "Maaf, pesan Anda belum bisa saya proses "
-                "saat ini. Silakan coba lagi, atau jelaskan "
-                "kebutuhan Anda dengan kalimat lain."
+                "Maaf, prosesnya sedang gagal untuk saat "
+                "ini. Pesan Anda sudah kami terima dan akan "
+                "kami proses lagi; hasilnya kami kirim "
+                "setelah prosesnya berhasil."
             ),
         )
 
-    ReplyStreamRepository(execution_context.session).complete(stream.id)
+    ReplyStreamRepository(execution_context.session).set_status(
+        stream.id, "PENDING"
+    )
     return True
 
 
@@ -456,7 +473,9 @@ SPECIAL_TOPIC_REPLY = {
         "salah. Sebaiknya dikonfirmasi ke dinas dengan membawa "
         "dokumen tanah dan izin lamanya kalau ada. Kalau mau, "
         "sebutkan lokasi dan bangunannya, saya bantu periksa "
-        "penggunaan lahannya dulu."
+        "penggunaan lahannya dulu. Rincian persyaratan "
+        "resminya nantinya berasal dari engine berdasarkan "
+        "dokumen resmi."
     ),
     "environment": (
         "**[demo]** Kebutuhan AMDAL, UKL-UPL, atau andalalin "
@@ -482,7 +501,9 @@ SPECIAL_TOPIC_REPLY = {
         "menyesuaikan status pemohon. Rincian dokumennya "
         "mengikuti ketentuan yang berlaku. Kalau mau, sebutkan "
         "lokasi dan rencana bangunannya, saya bantu periksa "
-        "penggunaan lahannya dulu."
+        "penggunaan lahannya dulu. Rincian persyaratan "
+        "resminya nantinya berasal dari engine berdasarkan "
+        "dokumen resmi."
     ),
     "land_documents": (
         "**[demo]** Status dokumen tanah (sertifikat, warisan "
@@ -511,4 +532,22 @@ SPECIAL_TOPIC_REPLY = {
         "dinas. Kalau mau, saya bantu periksa penggunaan "
         "lahan dan persyaratan pengajuannya."
     ),
+    "spbu": (
+        "**[demo]** SPBU termasuk kegiatan khusus: selain "
+        "persyaratan bangunan umum, ada persyaratan teknis "
+        "keselamatan, jarak aman, dan persetujuan instansi "
+        "terkait bahan bakar yang harus dipenuhi, dan saya "
+        "belum bisa merincinya secara resmi di sini. "
+        "Sebutkan lokasi rencananya, saya bantu periksa "
+        "penggunaan lahannya dulu. Rincian persyaratan "
+        "resminya nantinya berasal dari engine berdasarkan "
+        "dokumen resmi."
+    ),
+    "compare_locations": (
+        "**[demo]** Saya belum bisa membandingkan dua lokasi "
+        "sekaligus dalam satu pemeriksaan. Sebutkan satu "
+        "lokasi dulu beserta kegiatannya, saya periksa; "
+        "setelah itu kita periksa lokasi kedua dengan cara "
+        "yang sama supaya hasilnya bisa dibandingkan."
+    )
 }

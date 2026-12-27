@@ -66,6 +66,12 @@ class ConversationStateRepository:
         )
         return list(self.session.scalars(statement).all())
 
+    def list_failed(self) -> list[ConversationState]:
+        statement = select(ConversationState).where(
+            ConversationState.status == ConversationStatus.FAILED
+        )
+        return list(self.session.scalars(statement).all())
+
     def create(
         self,
         conversation_id: uuid.UUID,

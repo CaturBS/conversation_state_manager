@@ -1,0 +1,1104 @@
+text;label
+Selamat pagi, saya berencana bangun klinik di Jl. Gatot Subroto, apakah tata guna lahannya mengizinkan?;LAND_USE_CHECK
+Boleh digunakan untuk lapangan futsal tidak, lokasi itu?;LAND_USE_CHECK
+Apakah lahan tersebut sesuai untuk usaha laundry?;LAND_USE_CHECK
+Saya ingin mendirikan SPBU di lahan itu, bisa diperiksa kesesuaiannya?;LAND_USE_CHECK
+Apakah lokasi ini diperbolehkan untuk pembangunan apartemen?;LAND_USE_CHECK
+Tanah di dekat kantor kecamatan ingin saya jadikan gudang. Apakah sesuai?;LAND_USE_CHECK
+Saya berencana membuka salon di alamat tersebut. Sesuai peruntukan?;LAND_USE_CHECK
+Tanah itu akan dipakai untuk bengkel motor, apakah sesuai?;LAND_USE_CHECK
+Saya ingin membuka apotek di ruko itu, apakah tata ruang mengizinkan?;LAND_USE_CHECK
+Apakah lokasi yang saya sebutkan cocok untuk usaha kafe?;LAND_USE_CHECK
+Apakah lahan ini bisa dipakai untuk kantor?;LAND_USE_CHECK
+Paham, berarti harus sesuai RDTR ya. Coba tolong cekkan, lokasi di titik ini boleh dibangun gudang logistik nggak?;LAND_USE_CHECK
+Makasih infonya min. Oh iya, sekalian mau pastikan, lahan seluas 1.000 m2 di kecamatan Coblong itu zonanya masuk perdagangan dan jasa bukan ya?;LAND_USE_CHECK
+Apakah lahan di sekitar terminal bisa dipakai untuk toko bangunan?;LAND_USE_CHECK
+Kalau saya mau membangun hotel di situ, boleh atau tidak?;LAND_USE_CHECK
+Jadi, kegiatan operasional bengkel otomotif di alamat tersebut tidak melanggar ketentuan pemanfaatan ruang?;LAND_USE_CHECK
+Dengan demikian, dapat dipastikan bahwa rencana pembangunan fasilitas kesehatan di titik koordinat tersebut diperbolehkan, ya?;LAND_USE_CHECK
+Rencana penggunaan lahannya untuk perumahan. Apakah cocok?;LAND_USE_CHECK
+Kalau gitu, artinya tanah yang barusan saya kirim lokasinya itu aman ya kalau mau didirikan ruko?;LAND_USE_CHECK
+Apakah tanah saya di daerah rawa buaya dapat dibangun minimarket?;LAND_USE_CHECK
+Apakah tanah di lokasi ini diizinkan untuk buka kafe atau restoran?;LAND_USE_CHECK
+Saya mau mengubah rumah menjadi tempat usaha. Perlu dicek kesesuaian ruangnya?;LAND_USE_CHECK
+Oh begitu, kalau digunakan untuk pertanian diijinkan tidak?;LAND_USE_CHECK
+Apakah bidang tanah ini dapat digunakan sebagai restoran dan tempat makan?;LAND_USE_CHECK
+Saya berencana membuat tempat ibadah di lahan ini. Bisa dicek kesesuaiannya?;LAND_USE_CHECK
+Oh kalau tanah diseberangnya yang sudah masuk kecamatan lain diijinkan juga untuk kegiatan itu?;LAND_USE_CHECK
+Saya rencana mau bikin bengkel mobil di alamat ini, secara aturan tata ruang diperbolehkan tidak?;LAND_USE_CHECK
+Apakah area ini bisa dipakai untuk bangun minimarket atau swalayan?;LAND_USE_CHECK
+Diizinkan nggak bangun hotel atau penginapan di kawasan ini?;LAND_USE_CHECK
+Bisa nggak tanah ini dipakai untuk tempat penyimpanan alat berat?;LAND_USE_CHECK
+Apakah lahan tersebut boleh dijadikan tempat parkir komersial?;LAND_USE_CHECK
+Boleh tidak membangun kos-kosan di Jalan Melati nomor 27?;LAND_USE_CHECK
+Apakah lokasi ini diperbolehkan untuk usaha pengolahan limbah atau daur ulang?;LAND_USE_CHECK
+Kalau saya mau bangun workshop las dan konstruksi di tanah ini, diizinkan tidak?;LAND_USE_CHECK
+Tanah ini boleh dibangun rumah tinggal pribadi nggak?;LAND_USE_CHECK
+Apakah tanah tersebut sesuai untuk peternakan ayam?;LAND_USE_CHECK
+Saya ingin mendirikan sekolah di lokasi tersebut, sesuai peruntukan tidak?;LAND_USE_CHECK
+Kalau tanahnya dijadikan gudang logistik, apakah sesuai zonasi?;LAND_USE_CHECK
+Apakah tanah dekat pasar boleh digunakan untuk rumah tinggal?;LAND_USE_CHECK
+Bisa cek kesesuaian lahan untuk pembangunan pabrik makanan?;LAND_USE_CHECK
+Lokasi itu mau saya gunakan untuk minimarket. Apakah diperbolehkan?;LAND_USE_CHECK
+Saya ingin membuka klinik kecil, apakah penggunaan lahannya sesuai?;LAND_USE_CHECK
+Bisa diperiksa apakah lokasi ini sesuai untuk industri rumahan?;LAND_USE_CHECK
+Rencana saya membangun tempat cuci mobil di lahan itu.;LAND_USE_CHECK
+Tanah saya rencananya akan dijadikan tempat penyimpanan barang. Bisa diperiksa?;LAND_USE_CHECK
+Apakah kegiatan restoran diperbolehkan di bidang tanah tersebut?;LAND_USE_CHECK
+Kalau saya membangun rumah kos di lokasi ini, sesuai tata ruang tidak?;LAND_USE_CHECK
+Apakah lahan di Jalan Ahmad Yani cocok untuk usaha bengkel?;LAND_USE_CHECK
+Apakah lahan di koordinat ini diizinkan untuk pengembangan perumahan klaster?;LAND_USE_CHECK
+Saya mau tahu apakah tanah ini boleh dipakai untuk gudang.;LAND_USE_CHECK
+Boleh nggak kalau di lahan ini dibangun apartemen atau rumah susun?;LAND_USE_CHECK
+Halo min, perusahaan kami lagi survei lokasi buat bangun pembangkit listrik tenaga surya (PLTS) skala komersial. Di koordinat ini kegiatannya diperbolehkan nggak ya?;LAND_USE_CHECK
+Kalau lahan di titik ini saya jadikan tempat kos-kosan, melanggar aturan tidak ya?;LAND_USE_CHECK
+Halo, saya ingin memastikan apakah bidang tanah seluas 1.200 meter persegi di alamat ini diizinkan untuk pembangunan klinik kesehatan dan apotek.;LAND_USE_CHECK
+Selamat siang. Kami sedang dalam tahap perencanaan pembangunan perumahan klaster di wilayah Kecamatan Medan Selayang. Apakah lokasi pada titik ini diperbolehkan untuk kegiatan pengembangan hunian tersebut?;LAND_USE_CHECK
+Mohon bantuan pengecekan terkait rencana pemanfaatan lahan bekas perkebunan ini untuk kegiatan bengkel kendaraan berat. Apakah secara aturan tata ruang kegiatan tersebut diizinkan?;LAND_USE_CHECK
+Selamat siang, mau tanya untuk lahan di daerah sini apa masuk area yang diizinkan buat eksplorasi tambang batubara?;LAND_USE_CHECK
+Halo admin, kami ada rencana mau buka usaha tambang galian C jenis pasir dan batu di titik koordinat ini. Secara aturan tata ruang, lokasi ini diperbolehkan untuk kegiatan penambangan nggak ya?;LAND_USE_CHECK
+Permisi, kalau di lahan ini kami pakai buat tempat stockpile (penumpukan) hasil tambang sementara, kira-kira aturannya membolehkan tidak?;LAND_USE_CHECK
+Mau memastikan saja, titik lokasi ini aman nggak ya kalau dipakai buat kegiatan crushing plant atau pemecah batu?;LAND_USE_CHECK
+Kalau izin tambang galiannya nggak keluar di titik ini, gimana kalau lahannya cuma dipakai buat jalan angkut (hauling road) truk tambang?;LAND_USE_CHECK
+Apakah lahan ini boleh digunakan untuk membangun gudang penyimpanan barang?;LAND_USE_CHECK
+Ok, kalau untuk buka toko kelontong tidak bisa juga?;LAND_USE_CHECK
+Ah susah juga ya. Bagaimana kalau buat gudang bahan kering bisa di tempat tadi?;LAND_USE_CHECK
+Apakah di lokasi ini diizinkan untuk mendirikan greenhouse pertanian?;LAND_USE_CHECK
+Apakah tanah ini boleh digunakan untuk membangun klinik kesehatan atau apotek?;LAND_USE_CHECK
+Saya berencana mendirikan sekolah TK di lokasi ini, apakah penggunaannya diizinkan?;LAND_USE_CHECK
+Terus kalau buat tempat parkir alat berat aja boleh nggak di situ;LAND_USE_CHECK
+Saya mau mendirikan pabrik skala kecil di daerah sini, apakah kegiatannya sesuai dengan aturan lahan?;LAND_USE_CHECK
+Saya mau bangun rumah di atas tanah warisan ini, apakah diperbolehkan secara tata ruang?;LAND_USE_CHECK
+Kalau buat ruko nggak boleh, terus kalau dijadiin rumah tinggal biasa aja bisa?;LAND_USE_CHECK
+Oh gitu ya min. Nah kalau misalnya cuma buat buka warung kecil-kecilan di depannya aja dibolehin nggak?;LAND_USE_CHECK
+Terus kalau di sebelahnya sekalian saya bikin gudang kecil buat nyimpen stok barangnya, aman nggak?;LAND_USE_CHECK
+Kalau pabrik emang nggak bisa, tapi kalau sebatas workshop las rumahan gitu masih masuk izin nggak?;LAND_USE_CHECK
+Misalnya nggak jadi bangun kos-kosan, terus lahannya saya pakai buat lapangan futsal aja boleh nggak di titik yang tadi?;LAND_USE_CHECK
+Nah kalau yang di titik ini gimana min, boleh nggak buat usaha yang tadi saya bilang?;LAND_USE_CHECK
+Coba cek yang koordinat ini deh, kalau di sini kegiatan yang sama diizinkan nggak?;LAND_USE_CHECK
+Kalau saya geser agak ke depan deket jalan besar, masih boleh nggak bangun yang kayak tadi?;LAND_USE_CHECK
+Jadi intinya buat bengkel di situ aman ya?;LAND_USE_CHECK
+Berarti kalau buka kafe di lahan tadi melanggar aturan ya min?;LAND_USE_CHECK
+Halo min, mau tanya dong. Saya punya lahan kosong di daerah Jalan Karya Wisata, Medan Johor, rencananya mau saya bangun ruko 2 pintu buat usaha kafe. Kira-kira di titik lokasi ini dibolehin nggak ya bangun tempat usaha gitu?;LAND_USE_CHECK
+Oh gitu ya min. Nah kalau misalnya saya bangun rumah tinggal biasa aja, terus depannya cuma buat buka warung kelontong kecil-kecilan dibolehin nggak?;LAND_USE_CHECK
+Permisi, saya lagi nyari lahan buat bangun gudang penyimpanan bahan bangunan sama parkir truk. Kalau di koordinat [3.5412, 98.6543] ini secara aturan aman nggak ya?;LAND_USE_CHECK
+Waduh nggak bisa ya. Nah kalau yang di titik ini gimana min [3.5987, 98.7120], boleh nggak buat usaha yang tadi saya bilang?;LAND_USE_CHECK
+Min, tanah bekas sawah kering di pinggir jalan boleh nggak sih diurug terus dibangun bengkel mobil sama tempat cuci steam?;LAND_USE_CHECK
+Mantap. Terus kalau di sebelahnya sekalian saya bikin kos-kosan 5 pintu buat karyawan, aman nggak di situ?;LAND_USE_CHECK
+Apakah lokasi tersebut bisa digunakan untuk usaha percetakan?;LAND_USE_CHECK
+Baik, terima kasih atas informasinya. Apabila pembangunan pabrik tidak diizinkan, apakah lahan tersebut diperbolehkan untuk kegiatan pergudangan ringan?;LAND_USE_CHECK
+Jika kegiatan komersial skala besar tidak diperkenankan di titik tersebut, bagaimana dengan pembangunan rumah tinggal pribadi?;LAND_USE_CHECK
+Selain pembangunan kantor, apakah di lokasi yang sama diizinkan untuk sekaligus mendirikan fasilitas tempat ibadah?;LAND_USE_CHECK
+Permisi, kalau di titik lokasi ini kami bangun menara telekomunikasi (BTS) tingginya sekitar 40 meter, secara tata ruang aman nggak ya?;LAND_USE_CHECK
+Kami berencana bikin fasilitas batching plant (pengadukan beton siap pakai) untuk proyek jalan tol di lahan ini, apakah kegiatan tersebut diperbolehkan?;LAND_USE_CHECK
+Apakah lahan di Jalan Sudirman dapat digunakan untuk bengkel mobil?;LAND_USE_CHECK
+Saya hendak mengurus Persetujuan Bangunan Gedung (PBG) untuk pembangunan hotel bintang tiga di lokasi ini. Apakah kegiatan perhotelan diperbolehkan di titik tersebut?;LAND_USE_CHECK
+Selamat pagi, saya mau tanya kalau lahan seluas 2 hektar di koordinat ini dipakai buat industri tekstil dan garmen, apakah sesuai dengan aturan tata ruang?;LAND_USE_CHECK
+Selamat pagi. Saya bermaksud mengajukan pengecekan kesesuaian pemanfaatan ruang untuk rencana pembangunan ruko komersial di lokasi Jalan Gatot Subroto, Medan. Apakah kegiatan tersebut diizinkan secara tata ruang?;LAND_USE_CHECK
+Permisi, kami berencana mendirikan fasilitas gudang logistik di titik koordinat berikut. Mohon informasinya, apakah aktivitas pergudangan diperbolehkan pada lahan tersebut?;LAND_USE_CHECK
+Apakah tanah ini boleh dipakai untuk fasilitas kesehatan?;LAND_USE_CHECK
+Apakah lahan ini boleh dibangun untuk gudang industri?;LAND_USE_CHECK
+Apakah lokasi ini sesuai dengan KKPR (Kesesuaian Kegiatan Pemanfaatan Ruang) untuk pembangunan pabrik?;LAND_USE_CHECK
+Saya mau beli tanah di daerah sini, tolong pastikan tidak masuk zona merah atau lahan lindung.;LAND_USE_CHECK
+Apakah kegiatan usaha restoran skala kecil masih diperbolehkan secara bersyarat pada bidang tanah tersebut?;LAND_USE_CHECK
+Bagaimana dengan titik koordinat alternatif berikut ini? Apakah rencana pembangunan fasilitas pendidikan yang saya sampaikan sebelumnya diizinkan di lokasi ini?;LAND_USE_CHECK
+Permisi, kami berencana mengembangkan wisata alam atau glamping di area perbukitan titik ini. Kegiatan seperti itu diizinkan nggak secara tata ruang?;LAND_USE_CHECK
+Selamat siang, mau cek untuk area pesisir di koordinat ini, apakah diizinkan untuk kegiatan tambak udang intensif?;LAND_USE_CHECK
+Mau nanya nih, kalau tanah di koordinat ini saya bangun klinik pratama sama apotek di depannya, secara aturan pemanfaatan ruang diperbolehkan nggak? Soalnya posisi tanahnya agak masuk gang dikit.;LAND_USE_CHECK
+Permisi, saya punya tanah warisan orang tua di pinggir jalan raya, luasnya sekitar 300 meter. Kalau mau saya bikin kos-kosan 10 pintu di situ secara aturan tata ruang aman nggak ya, takutnya nanti bermasalah pas ngurus izin.;LAND_USE_CHECK
+Halo min, mau tanya dong. Saya baru beli tanah kosong di daerah Medan Johor, rencananya mau saya bangun ruko 2 pintu buat usaha laundry sama warung kopi. Kira-kira di daerah situ dibolehin nggak ya bangun tempat usaha gitu?;LAND_USE_CHECK
+Apakah kawasan ini diperbolehkan untuk pembangunan perumahan subsidi?;LAND_USE_CHECK
+Boleh nggak kalau di lahan ini saya bangun ruko 3 lantai?;LAND_USE_CHECK
+Boleh nggak lahan ini dipakai untuk pembangunan rumah ibadah?;LAND_USE_CHECK
+Apakah area ini diperbolehkan untuk dijadikan lapangan olahraga komersial seperti lapangan futsal?;LAND_USE_CHECK
+Halo jadi boleh bangun pemancingan ditempat ini ya bos?;LAND_USE_CHECK
+Apakah lahan di daerah ini boleh dipakai untuk buka peternakan ayam petelur?;LAND_USE_CHECK
+Saya mau bikin kolam budidaya ikan lele di tanah ini, secara aturan dibolehkan tidak?;LAND_USE_CHECK
+Halo, kami berencana bangun pabrik pengolahan kelapa sawit (PKS) skala menengah di alamat ini. Boleh minta tolong dicek apakah kegiatannya diizinkan di lahan tersebut?;LAND_USE_CHECK
+Halo, kalau lahan di sekitar kawasan ini mau dimanfaatkan untuk pembangunan dermaga khusus bongkar muat barang, diperbolehkan tidak ya?;LAND_USE_CHECK
+oh ok. saya mau nanya tentang perijinan kegiatan pertanian di tanah saya.;LAND_USE_CHECK
+Saya ingin tahu kesesuaian ruang untuk pembangunan pusat olahraga.;LAND_USE_CHECK
+Permisi, di daerah sini diperbolehkan nggak ya untuk mendirikan pabrik perakitan komponen elektronik?;LAND_USE_CHECK
+Kami mau buka fasilitas pengolahan limbah B3 dan daur ulang plastik di titik ini. Secara regulasi pemanfaatan ruang, kegiatan seperti ini dibolehkan tidak?;LAND_USE_CHECK
+Halo admin, saya lagi nyari lahan buat bikin peternakan ayam petelur skala rumahan, nah nemu tanah cocok di titik ini. Boleh nggak sih lahan di situ dipakai buat usaha ternak gitu?;LAND_USE_CHECK
+Boleh nggak lahan ini dialihfungsikan jadi kebun sawit?;LAND_USE_CHECK
+Kalau luas tanahnya 500 meter persegi di kawasan Jalan Sudirman, apakah tata ruang di sana mengizinkan untuk dibangun kafe;LAND_USE_CHECK
+Kalo cuma buat kebun sawit berarti nggak masalah ya di lahan itu?;LAND_USE_CHECK
+Bos kalau bangun pertanian di kelurahan tanjung rejo, kecamatan medan sekip bisa tidak;LAND_USE_CHECK
+Saya mau bangun gudang di area ini, apakah zonanya mengizinkan?;LAND_USE_CHECK
+Selamat siang saya punya rencana membangun kolam udang di tanah saya di helvetia. Apakah kegiatan itu diijinkan?;LAND_USE_CHECK
+"""Min, tolong bantu cek dong. Ini ada lahan bekas sawah tapi udah lama kering dan nggak produktif, rencananya mau saya urug buat dijadiin gudang penyimpanan bahan bangunan. Emangnya boleh ya lahan kayak gitu dipake buat gudang?";LAND_USE_CHECK
+Bagaimana kalau disitu dibangun peternakakan bebek;LAND_USE_CHECK
+Mohon dicek kembali untuk bidang tanah di sebelah utaranya pada koordinat ini, apakah kegiatan usaha yang sama diperbolehkan?;LAND_USE_CHECK
+Kalau pabrik kimia berat memang nggak diizinkan di area ini, terus bagaimana kalau dialihkan jadi industri pengemasan makanan dan minuman saja?;LAND_USE_CHECK
+Mau tanya, apakah lahan di pinggir jalan lintas ini diizinkan untuk pembangunan stasiun pengisian bahan bakar (SPBU) atau SPBE?;LAND_USE_CHECK
+Saya mau membangun rumah makan di tanah itu. Bisa cek peruntukannya?;LAND_USE_CHECK
+Kalau di jalan itu dibangun gudang bahan kimia cocok?;LAND_USE_CHECK
+Selamat siang. Kalau saya mau membangun rumah kos 3 lantai seluas 200 meter persegi di tanah saya yang ada di jalan sudirman nomer 44 kecamatan Medan Marelan bisa tidak ya. apa ada persyartan khususnya?;LAND_USE_CHECK
+Apakah lokasi ini sesuai untuk mendirikan pabrik?;LAND_USE_CHECK
+Rencana saya membuat tempat penitipan anak di alamat itu. Sesuai tidak?;LAND_USE_CHECK
+Kalau saya membangun toko elektronik di lokasi itu, apakah diperbolehkan?;LAND_USE_CHECK
+Apakah lahan itu bisa dimanfaatkan sebagai tempat pengolahan makanan?;LAND_USE_CHECK
+Tanah saya di jalan sudirman ini boleh dibangun ruko nggak ya?;LAND_USE_CHECK
+Kira-kira bisa ga ya bang kalau tanah itu untuk kegiatan pertanian kebun sayur.;LAND_USE_CHECK
+Bisa anda cek di tanah saya itu bisa dan boleh dibangun tower gsm;LAND_USE_CHECK
+Kalau beli tanah di titik ini, bisa buat bangun rumah?;LAND_USE_CHECK
+Cek zona tata ruang untuk koordinat -6.9175, 107.6191 dong.;LAND_USE_CHECK
+Saya mau buat gudang di wilayah Medan Sunggal;LAND_USE_CHECK
+Saya mau tanya ijin tentang pembuatan gudang di wilayah Medan Sunggal;LAND_USE_CHECK
+Saya berencana membangun ruko dua lantai di Jalan Setiabudi;LAND_USE_CHECK
+Kami mau mendirikan pabrik pengolahan makanan di kawasan Medan Deli;LAND_USE_CHECK
+Rencananya lahan ini mau saya jadikan tempat parkir truk;LAND_USE_CHECK
+Saya ingin membuka bengkel mobil di daerah Medan Johor;LAND_USE_CHECK
+Kami berencana membuat perumahan cluster di Kecamatan Medan Tuntungan;LAND_USE_CHECK
+Saya mau bangun rumah kos di dekat kampus USU;LAND_USE_CHECK
+Lahan kosong ini rencananya untuk gudang penyimpanan bahan bangunan;LAND_USE_CHECK
+Saya berniat membuka kafe di Jalan Dr Mansyur;LAND_USE_CHECK
+Kami mau buat klinik pratama di wilayah Medan Amplas;LAND_USE_CHECK
+Saya rencana mendirikan sekolah swasta di Medan Selayang;LAND_USE_CHECK
+Tanah ini mau saya pakai untuk usaha cuci mobil dan steam motor;LAND_USE_CHECK
+Saya mau membuka minimarket di pinggir jalan besar Medan Marelan;LAND_USE_CHECK
+Kami berencana membangun hotel kecil di sekitar Jalan Sisingamangaraja;LAND_USE_CHECK
+Saya ingin membuat kolam pemancingan di lahan belakang rumah;LAND_USE_CHECK
+Rencana saya membuka tempat penitipan anak di Medan Polonia;LAND_USE_CHECK
+Saya mau mendirikan tower BTS di atas lahan kosong ini;LAND_USE_CHECK
+Kami mau buat gudang logistik dekat pelabuhan Belawan;LAND_USE_CHECK
+Saya berencana membuka restoran di kawasan Medan Baru;LAND_USE_CHECK
+Lahan ini akan saya gunakan untuk pertanian sayur hidroponik;LAND_USE_CHECK
+Saya mau bangun bengkel las di Jalan Pertahanan;LAND_USE_CHECK
+Kami ingin mendirikan SPBU mini di wilayah Medan Labuhan;LAND_USE_CHECK
+Saya rencana membuka apotek dan praktik dokter di Medan Denai;LAND_USE_CHECK
+Tanah warisan ini mau saya jadikan kos-kosan sepuluh pintu;LAND_USE_CHECK
+Saya mau membuat lapangan futsal indoor di Medan Helvetia;LAND_USE_CHECK
+Kami berencana membuka usaha laundry kiloan di Jalan Karya Wisata;LAND_USE_CHECK
+Saya ingin membangun rumah tinggal di tanah saya di Medan Timur;LAND_USE_CHECK
+Rencananya gudang lama ini mau saya ubah jadi tempat usaha kuliner;LAND_USE_CHECK
+Saya mau mendirikan pesantren di wilayah Medan Tembung;LAND_USE_CHECK
+Kami mau buat area parkir dan cuci truk di Jalan Lintas Sumatera;LAND_USE_CHECK
+Saya berencana membuka toko bahan bangunan di Medan Perjuangan;LAND_USE_CHECK
+Lahan sawah ini mau saya urug untuk dijadikan gudang;LAND_USE_CHECK
+Saya ingin membuka salon dan barbershop di Jalan Ring Road;LAND_USE_CHECK
+Kami rencana membangun apartemen lima lantai di Medan Kota;LAND_USE_CHECK
+Saya mau buat peternakan ayam di pinggiran Medan Krio;LAND_USE_CHECK
+Saya mau tanya soal ijin bangun gudang di Sunggal;LAND_USE_CHECK
+Mau urus perijinan buat bangun ruko di tanah saya;LAND_USE_CHECK
+Saya mau konsultasi rencana pembangunan gudang di wilayah ini;LAND_USE_CHECK
+Kami mau mengajukan pemeriksaan kesesuaian ruang untuk pabrik kami;LAND_USE_CHECK
+Apakah bidang tanah di alamat tersebut termasuk dalam zona Lahan Pertanian Pangan Berkelanjutan (LP2B)?;ZONE_INFO
+Min, tanah di titik ini peruntukannya buat apa sih?;ZONE_INFO
+Mau bertanya tentang ijin pembangunan di zona itu tadi bos;ZONE_INFO
+Cek peruntukan lahan di lokasi belakang pasar sekip.;ZONE_INFO
+Daerah sini masuknya zona hijau atau kuning?;ZONE_INFO
+Cek zonasi tanah dong;ZONE_INFO
+Lahan kosong di sebelah sini peruntukannya buat apa?;ZONE_INFO
+Cek kesesuaian kegiatan pemanfaatan ruang untuk tanah saya;ZONE_INFO
+Siang pak. saya mau mengecek perijinan buat tanah saya.;ZONE_INFO
+Oke, saya sudah paham syarat pengajuan PBG-nya. Sekarang tolong cek peruntukan lahan untuk titik koordinat -6.2088, 106.8456 ini masuk zona apa ya?;ZONE_INFO
+Tanah saya di jalan merdeka bisa untuk peruntukan apa ya?;ZONE_INFO
+Halo min, mau tanya kalau tanah di daerah Setiabudi ini peruntukan lahannya untuk apa ya?;ZONE_INFO
+Min, bantu cekin dong lahan di kelurahan Sukamaju itu masuk zona hijau atau kuning?;ZONE_INFO
+Info peruntukan lahan di sekitar kawasan industri Cikarang.;ZONE_INFO
+Oke siap, syarat PBG-nya sudah jelas. Nah sekarang kalau saya mau cek status zonasi tanah saya di Jl. Merdeka No. 10 gimana caranya?;ZONE_INFO
+Baik, datanya sudah saya catat. Selanjutnya tolong periksa tata guna lahan untuk area dengan koordinat berikut.;ZONE_INFO
+BIsa minta informasi perijinan pembangunan di tanah saya;ZONE_INFO
+Cek zonasi untuk tanah di Jalan Gatot Subroto Medan.;ZONE_INFO
+Mau tanya dong, kalau area di pinggir jalan ini peruntukannya masuk zona apa di RDTR?;ZONE_INFO
+Selamat pagi, saya rencana mau buka bengkel mobil sekaligus tempat cuci steam di lokasi titik ini. Lingkungan sekitarnya sih kebanyakan rumah warga, kira-kira kegiatan usaha kayak gini diizinkan nggak di lahan ini?;ZONE_INFO
+Selamat siang, saya mau memastikan tanah di lokasi ini masuk ke dalam zona perdagangan dan jasa bukan?;ZONE_INFO
+Tolong informasikan status kawasan untuk titik ini, apakah masuk kawasan lindung atau budidaya?;ZONE_INFO
+Halo, titik koordinat ini masuknya ke zona perumahan kepadatan tinggi atau sedang ya?;ZONE_INFO
+Cek zona lahan di alamat ini dong.;ZONE_INFO
+Lokasi ini masuk kawasan apa ya di peta?;ZONE_INFO
+Tolong lihatin dong min, tanah saya ini masuk zona hijau apa kuning?;ZONE_INFO
+Daerah sini masuknya area perumahan atau komersial ya?;ZONE_INFO
+Min, mau tahu dong status tata ruang tanah di koordinat ini.;ZONE_INFO
+Ini lahan kosong di daerah Marelan masuk zona apa ya?;ZONE_INFO
+Cek status tanah di titik ini dong, takutnya masuk jalur hijau.;ZONE_INFO
+Kalau di titik ini di petanya masuk zona apa ya min?;ZONE_INFO
+Tolong infokan status tata ruang untuk area sekitar Kecamatan Medan Baru.;ZONE_INFO
+Apakah alamat Jalan Sudirman No. 10 masuk zona perdagangan dan jasa?;ZONE_INFO
+Halo min, mau tanya untuk lahan di daerah Medan Baru ini klasifikasi zonanya apa ya?;ZONE_INFO
+Permisi, bisa bantu cek status zonasi untuk bidang tanah di titik koordinat berikut?;ZONE_INFO
+Selamat pagi. Mohon informasi mengenai klasifikasi zonasi tata ruang pada titik koordinat berikut.;ZONE_INFO
+Saya bermaksud mengecek peruntukan lahan berdasarkan Rencana Detail Tata Ruang (RDTR) untuk bidang tanah di Jalan Sudirman.;ZONE_INFO
+Kami membutuhkan informasi mengenai jenis zona pemanfaatan ruang di wilayah Kecamatan Medan Sunggal pada koordinat terlampir.;ZONE_INFO
+Mohon bantuan pengecekan status zona untuk sertifikat tanah pada titik lokasi ini.;ZONE_INFO
+Cek zona lokasi ini;ZONE_INFO
+Tanah di sini peruntukan aslinya buat apa sih?;ZONE_INFO
+Min, mau cek peruntukan lahan dong.;ZONE_INFO
+Tanah saya di daerah Marelan cocoknya buat bangun apa menurut tata ruang?;ZONE_INFO
+Info zona wilayah ini dong.;ZONE_INFO
+Bisa bantu cekkan RDTR untuk daerah ini gak?;ZONE_INFO
+Lahan kosong di sebelah pasar itu status zonanya apa ya?;ZONE_INFO
+Mohon konfirmasi apakah titik lokasi ini berada di dalam zona Ruang Terbuka Hijau (RTH) atau kawasan sempadan sungai.;ZONE_INFO
+Terus kalau koordinat yang kedua ini peruntukannya apa?;ZONE_INFO
+Oh jadi titik tadi zona perumahan ya. Nah kalau yang di seberang jalannya masuk zona apa?;ZONE_INFO
+Status zona tanah;ZONE_INFO
+Peruntukan tanah di sini apa?;ZONE_INFO
+Ini zona apa ya?;ZONE_INFO
+Mau bertanya tentang perijinan zonasi untuk tanah saya;ZONE_INFO
+Berarti area di sekitar sini semuanya masuk zona industri ya?;ZONE_INFO
+Coba cek yang titik ini juga dong, zonanya apa?;ZONE_INFO
+Kalau titik yang digeser sedikit ke arah utara ini, zonanya masih sama atau beda min?;ZONE_INFO
+Kalau digeser sedikit ke arah titik ini, masih masuk zona yang sama nggak?;ZONE_INFO
+Minta informasi perijinan kegiatan apakah yang diijinkan di tanah ini..;ZONE_INFO
+Jadi tanah diseberang situ masuk zona apa pak?;ZONE_INFO
+Cek peruntukan lahan di lokasi saya sekarang.;ZONE_INFO
+Min, zona kuning itu maksudnya apa ya?;ZONE_INFO
+Masuk kawasan apa ini min?;ZONE_INFO
+Cek peta tata ruang titik ini;ZONE_INFO
+Selamat siang, saya mau tahu status zona tata ruang di lokasi yang saya kirimkan ini.;ZONE_INFO
+Lokasi ini masuk ke dalam zona apa ya?;ZONE_INFO
+Mau tanya, koordinat -3.595196, 98.672226 termasuk zona peruntukan apa?;ZONE_INFO
+Selamat pagi. Saya mau mencari info ijin peruntukan tata ruang di tanah saya;ZONE_INFO
+Peruntukan ruang;ZONE_INFO
+Cek zona;ZONE_INFO
+Info zonasi lahan;ZONE_INFO
+Status tata ruang wilayah;ZONE_INFO
+Detail zona RTH;ZONE_INFO
+Cek zona tanah di titik ini dong min.;ZONE_INFO
+Lokasi ini masuknya zona apa ya?;ZONE_INFO
+Tolong cekin koordinat ini masuk kawasan apa di peta tata ruang.;ZONE_INFO
+Tanah di alamat ini warna zonanya apa sih, kuning atau hijau?;ZONE_INFO
+Min, daerah sini masuk zona pemukiman atau industri?;ZONE_INFO
+Permisi, bidang tanah pada koordinat berikut ini masuk dalam sub-zona apa ya?;ZONE_INFO
+Mohon info jenis zona dan kode RDTR untuk lokasi di titik ini.;ZONE_INFO
+Bisa bantu cekkan titik lokasi ini masuk dalam kawasan lindung atau kawasan budidaya?;ZONE_INFO
+Saya punya titik lokasi di daerah Kecamatan Medan Tuntungan, masuknya zona apa ya?;ZONE_INFO
+Jadi titik yang tadi saya kirim itu fix masuk zona perdagangan dan jasa ya?;ZONE_INFO
+"Jadi titik yang tadi saya kirim itu fix masuk zona perdagangan dan jasa ya?""";ZONE_INFO
+Mohon bantuan pengecekan status zona pemanfaatan ruang untuk lokasi persil tanah berikut ini.;ZONE_INFO
+Nah kalau yang di sebelahnya ini zonanya sama nggak?;ZONE_INFO
+Kalau tanah saya yang di helvetia zonanya sama nggak dengan yang di marelan;ZONE_INFO
+Coba cek yang titik ini juga min, masuknya zona apa?;ZONE_INFO
+Kalau agak masuk ke dalam gang situ masih zona kuning ya?;ZONE_INFO
+Sampai ujung jalan itu masih zona yang sama.;ZONE_INFO
+Oh gitu, terus kalau yang di pinggir jalan besarnya zona apa?;ZONE_INFO
+Berarti yang titik kedua ini zonanya beda ya sama yang tadi?;ZONE_INFO
+Tolong informasikan nama zona dan sub-zona untuk koordinat lokasi proyek kami berikut ini.;ZONE_INFO
+Nah kalau yang di titik koordinat ini [3.6012, 98.6890], masuk zona apa min?;ZONE_INFO
+Area ini masuk didalam zona apa dalam tata ruang?;ZONE_INFO
+Di perumahan ini dengan kepadatan rendah, kegiatan usaha apa aja yang masih dibolehin?;ZONE_INFO
+Min, tolong cekin dong tanah di Jalan Ringroad Medan itu masuk zona apa ya?;ZONE_INFO
+Daerah sekitar Pasar Merah ini masuknya zona kuning apa zona merah sih min?;ZONE_INFO
+Mau tanya, lokasi rumah saya di alamat ini status zonasinya apa ya?;ZONE_INFO
+Cek zona tata ruang di daerah Medan Amplas dong min.;ZONE_INFO
+Tanah di pinggir Jalan Setia Budi ini peruntukannya masuk zona apa?;ZONE_INFO
+Min, kawasan di sekitar titik ini di peta RDTR masuknya zona apa ya?;ZONE_INFO
+Tolong lihatin dong, lahan di daerah Marelan ini masuk zona perumahan atau industri?;ZONE_INFO
+Halo admin, tolong bantu cek informasi zonasi untuk titik koordinat [3.5896, 98.6738] ini.;ZONE_INFO
+Selamat pagi, mohon informasi mengenai peruntukan zona tata ruang untuk bidang tanah yang berlokasi di Jalan Sudirman, Medan.;ZONE_INFO
+Kalau tanah yang di seberang jalannya itu zonasinya sama atau beda?;ZONE_INFO
+Saya bermaksud menanyakan klasifikasi zonasi pada titik koordinat [3.5412, 98.6543] berdasarkan peta RDTR yang berlaku.;ZONE_INFO
+Ingin memastikan informasi zona tata ruang di wilayah Kelurahan Helvetia Tengah pada titik yang terlampir.;ZONE_INFO
+Coba cek satu lokasi lagi di alamat ini, status zonasinya apa?;ZONE_INFO
+Zona tata ruang untuk alamat Jalan Ahmad Yani itu apa?;ZONE_INFO
+Lokasi tersebut masuk zona apa menurut rencana tata ruang?;ZONE_INFO
+Saya ingin tahu peruntukan zona pada bidang tanah itu.;ZONE_INFO
+Di peta tata ruang, area ini termasuk kawasan apa?;ZONE_INFO
+Tolong informasikan zonasi untuk lokasi yang saya berikan.;ZONE_INFO
+Bagaimana status zona tata ruang di sekitar kantor kecamatan?;ZONE_INFO
+Apakah alamat tersebut masuk zona perdagangan atau permukiman?;ZONE_INFO
+Zona pada Jalan Melati nomor 27 itu kategorinya apa?;ZONE_INFO
+Bidang tanah ini berada di zona apa?;ZONE_INFO
+Saya hanya ingin tahu kategori zona di lokasi tersebut.;ZONE_INFO
+Bisa bantu mengetahui zonasi di Kelurahan Sukamaju?;ZONE_INFO
+Apakah wilayah itu masuk zona perkantoran?;ZONE_INFO
+Apakah kawasan itu ditetapkan sebagai zona industri?;ZONE_INFO
+Zona ruang untuk daerah dekat Pasar Petisah itu apa?;ZONE_INFO
+Bagaimana cara mengetahui zona tata ruang suatu alamat?;ZONE_INFO
+Saya perlu informasi zonasi untuk Jalan Sudirman.;ZONE_INFO
+Apakah bidang tersebut berada di zona campuran?;ZONE_INFO
+Area di sekitar persimpangan itu masuk kategori zona apa?;ZONE_INFO
+Tolong cek kategori zonasi lokasi ini, tanpa menilai kegiatan tertentu.;ZONE_INFO
+Lokasi yang saya maksud termasuk zona lindung atau budidaya?;ZONE_INFO
+Apakah daerah tersebut masuk kawasan permukiman?;ZONE_INFO
+Pada peta RDTR, area itu ditandai sebagai zona apa?;ZONE_INFO
+Bisakah saya mengetahui kode zona pada lokasi ini?;ZONE_INFO
+Nama zona untuk wilayah itu apa ya?;ZONE_INFO
+Saya ingin mengetahui peruntukan ruang di alamat tersebut.;ZONE_INFO
+Apakah lokasi ini termasuk kawasan perdagangan dan jasa?;ZONE_INFO
+Di peta rencana detail tata ruang, zona lokasi ini apa?;ZONE_INFO
+Bisakah dijelaskan informasi zona untuk kelurahan tersebut?;ZONE_INFO
+Area itu masuk zona sarana pelayanan umum bukan?;ZONE_INFO
+Saya ingin memastikan klasifikasi zona pada bidang tanah ini.;ZONE_INFO
+Zona di sisi utara jalan tersebut apa?;ZONE_INFO
+Bagaimana pembagian zona tata ruang di daerah itu?;ZONE_INFO
+Lokasi ini tercatat sebagai zona apa di dokumen RDTR?;ZONE_INFO
+Apakah daerah tersebut termasuk zona ruang terbuka hijau?;ZONE_INFO
+Saya ingin melihat informasi zona untuk satu alamat.;ZONE_INFO
+Apa kode peruntukan ruang pada area tersebut?;ZONE_INFO
+Saya mau tahu zona resmi untuk bidang tanah di alamat ini.;ZONE_INFO
+Zona di sekitar terminal itu apa menurut peta tata ruang?;ZONE_INFO
+Tolong berikan informasi kelas zonasi untuk titik lokasi tersebut.;ZONE_INFO
+Alamat ini masuk zona perumahan atau zona lainnya?;ZONE_INFO
+Saya mau tahu zona tanah saya di Jalan Merdeka;ZONE_INFO
+Tolong informasikan peruntukan lahan di titik ini;ZONE_INFO
+Saya ingin mengetahui klasifikasi zona daerah Medan Sunggal;ZONE_INFO
+Mohon info zonasi untuk tanah di Jalan Sudirman;ZONE_INFO
+Saya mau cek peruntukan ruang lokasi ini;ZONE_INFO
+Tolong sebutkan zona RDTR untuk koordinat yang saya kirim;ZONE_INFO
+Saya ingin tahu kawasan apa tanah di belakang pasar ini;ZONE_INFO
+Mohon penjelasan warna zona pada peta untuk lahan saya;ZONE_INFO
+Saya mau memastikan status tata ruang tanah ini;ZONE_INFO
+Tolong informasikan sub-zona lokasi tersebut;ZONE_INFO
+Saya ingin mengetahui peruntukan lahan di Medan Johor;ZONE_INFO
+Mohon info apakah daerah ini kawasan lindung atau budidaya;ZONE_INFO
+Saya mau lihat zonasi tanah di alamat ini;ZONE_INFO
+Tolong jelaskan zona untuk bidang tanah saya;ZONE_INFO
+Saya ingin cek kawasan tata ruang di titik koordinat ini;ZONE_INFO
+Bagaimana cara mengetahui batas rumawasja pada jalan kolektor?;ROAD_CLASS_CHECK
+Tolong infokan status jalan di koordinat -6.200000, 106.816666;ROAD_CLASS_CHECK
+Apa definisi jalan khusus dalam peraturan jalan dan tata ruang?;ROAD_CLASS_CHECK
+Kalau mau bangun gudang, wajib di jalan kelas berapa ya?;ROAD_CLASS_CHECK
+Cek klasifikasi jalan untuk Jalan Imam Bonjol;ROAD_CLASS_CHECK
+Apakah jalan setapak masuk dalam sistem jaringan jalan tata ruang?;ROAD_CLASS_CHECK
+Mau cek kelas jalan untuk lokasi rencana SPBU saya;ROAD_CLASS_CHECK
+Apakah jalan di kawasan perumahan subsidi termasuk jalan lingkungan sekunder?;ROAD_CLASS_CHECK
+Kalau lebar jalan cuma 4 meter, itu masuk kelas jalan apa?;ROAD_CLASS_CHECK
+Tolong cek apakah jalan ini terdaftar sebagai jalan kolektor primer;ROAD_CLASS_CHECK
+Min, jalan penghubung dua kabupaten itu statusnya jalan provinsi ya?;ROAD_CLASS_CHECK
+Bagaimana dampak kelas jalan terhadap koefisien lantai bangunan?;ROAD_CLASS_CHECK
+Jalan di sekitar pasar ini masuk fungsi jalan kolektor atau lokal?;ROAD_CLASS_CHECK
+Apakah semua jalan raya utama masuk kelas I?;ROAD_CLASS_CHECK
+Cara membedakan jalan nasional dan jalan provinsi di lapangan gimana ya?;ROAD_CLASS_CHECK
+Mau tanya, jalan bypass itu masuk kategori jalan arteri ya?;ROAD_CLASS_CHECK
+Apakah jalan di depan sekolah ini masuk jalan lokal?;ROAD_CLASS_CHECK
+Kalau di peta RTRW, garis merah tebal itu simbol untuk jalan kelas apa?;ROAD_CLASS_CHECK
+Status jalan di depan kantor camat itu jalan kabupaten bukan?;ROAD_CLASS_CHECK
+Berapa lebar daerah manfaat jalan untuk jalan arteri?;ROAD_CLASS_CHECK
+Cek status jalan akses menuju kawasan wisata ini;ROAD_CLASS_CHECK
+Status jalan penghubung ke pelabuhan itu jalan nasional bukan?;ROAD_CLASS_CHECK
+Perbedaan jalan kolektor primer dan kolektor sekunder itu apa min?;ROAD_CLASS_CHECK
+Bagaimana cara melihat peta jaringan jalan dan status jalannya?;ROAD_CLASS_CHECK
+Kalau jalan nasional, berarti batas GSB-nya lebih lebar ya dibanding jalan kota?;ROAD_CLASS_CHECK
+Cek fungsi jalan di Jalan Veteran dong min;ROAD_CLASS_CHECK
+Mau cek apakah jalan ini sudah masuk aset jalan kota atau masih jalan pribadi;ROAD_CLASS_CHECK
+Kalau dilihat dari titik koordinat tersebut, masuk klasifikasi jalan apa?;ROAD_CLASS_CHECK
+Jalan di sekitar bidang tanah itu statusnya apa?;ROAD_CLASS_CHECK
+Bagaimana kelas jalan di sekitar pasar?;ROAD_CLASS_CHECK
+Apakah jalan di lokasi itu berstatus jalan arteri sekunder?;ROAD_CLASS_CHECK
+Saya perlu informasi klasifikasi ruas jalan tersebut.;ROAD_CLASS_CHECK
+Cek status jalan di koordinat ini masuk kewenangan siapa ya?;ROAD_CLASS_CHECK
+Apakah Jalan Merdeka masuk kelas I, II, atau III?;ROAD_CLASS_CHECK
+Bagaimana menentukan fungsi dan kelas jalan untuk pengajuan KKPR?;ROAD_CLASS_CHECK
+Status ruas jalan Diponegoro itu jalan kota atau jalan nasional ya min?;ROAD_CLASS_CHECK
+Bisa bantu cek apakah jalan ini termasuk jalan lingkungan?;ROAD_CLASS_CHECK
+Kalau mau bangun usaha di pinggir jalan provinsi, kelas jalannya masuk kategori apa?;ROAD_CLASS_CHECK
+Jalan di depan ruko saya ini lebarnya 8 meter, masuk kategori jalan kolektor atau lokal?;ROAD_CLASS_CHECK
+Tolong cek status jalan Ahmad Yani, itu kewenangan kota atau provinsi?;ROAD_CLASS_CHECK
+Apakah Jalan Gatot Subroto termasuk jalan arteri primer?;ROAD_CLASS_CHECK
+Mau tanya status jalan di depan lokasi saya ini jalan nasional atau provinsi?;ROAD_CLASS_CHECK
+Jalan Sudirman itu masuk kelas jalan apa ya?;ROAD_CLASS_CHECK
+Kalau mau buka minimarket, minimal harus di kelas jalan apa ya?;ROAD_CLASS_CHECK
+Jalan ring road itu masuk klasifikasi jalan apa ya?;ROAD_CLASS_CHECK
+Apakah jalan tol termasuk dalam klasifikasi jalan arteri primer?;ROAD_CLASS_CHECK
+Bisa cek status kepemilikan dan kelas jalan di daerah industri ini?;ROAD_CLASS_CHECK
+Apa syarat lebar jalan minimal untuk kategori jalan arteri sekunder?;ROAD_CLASS_CHECK
+Bagaimana aturan garis sempadan bangunan berdasarkan kelas jalan?;ROAD_CLASS_CHECK
+Apakah jalan kabupaten sama dengan jalan lokal primer?;ROAD_CLASS_CHECK
+Jalan protokol itu dalam istilah tata ruang disebut jalan apa?;ROAD_CLASS_CHECK
+Apakah jalan perumahan termasuk jalan lokal sekunder?;ROAD_CLASS_CHECK
+Apakah ruas jalan ini boleh dilalui truk tronton berdasarkan kelas jalannya?;ROAD_CLASS_CHECK
+Jalan di depan kavling saya masuk kelas jalan berapa ya?;ROAD_CLASS_CHECK
+Tolong bantu cek kelas jalan untuk keperluan izin akses masuk keluar kendaraan;ROAD_CLASS_CHECK
+Min, jalan di komplek ini tercatat sebagai jalan lingkungan di RDTR nggak?;ROAD_CLASS_CHECK
+Cek status jalan penghubung antar kecamatan itu masuk kewenangan kabupaten atau provinsi?;ROAD_CLASS_CHECK
+Mau pastikan jalan akses ke pabrik saya ini kelas jalannya memadai atau tidak;ROAD_CLASS_CHECK
+Jalan di depan tanah saya ini statusnya jalan umum atau jalan khusus?;ROAD_CLASS_CHECK
+Tolong info kelas jalan untuk Jalan Sisingamangaraja;ROAD_CLASS_CHECK
+Cara mengetahui lebar rumija dan kelas jalan di aplikasi tata ruang gimana?;ROAD_CLASS_CHECK
+Kalau jalan desa statusnya masuk kelas jalan apa di peta tata ruang?;ROAD_CLASS_CHECK
+Jalan lintas Sumatera itu kategorinya jalan arteri primer ya?;ROAD_CLASS_CHECK
+Apa perbedaan jalan arteri, kolektor, dan lokal dalam aturan tata ruang?;ROAD_CLASS_CHECK
+Bagaimana cara cek kelas jalan di sistem tata ruang?;ROAD_CLASS_CHECK
+Min, mau cek ruas jalan di kelurahan saya ini masuk jalan kolektor sekunder bukan?;ROAD_CLASS_CHECK
+Saya ingin tahu status kelas Jalan Sudirman.;ROAD_CLASS_CHECK
+Jalan Ahmad Yani termasuk jalan arteri atau kolektor?;ROAD_CLASS_CHECK
+Jalan Melati tergolong jalan lingkungan atau jalan lokal?;ROAD_CLASS_CHECK
+Bisa cek fungsi jalan di alamat yang saya kirim?;ROAD_CLASS_CHECK
+Jalan tersebut masuk kategori jalan apa?;ROAD_CLASS_CHECK
+Saya ingin tahu klasifikasi resmi jalan di titik ini.;ROAD_CLASS_CHECK
+Apakah jalan di alamat tersebut merupakan jalan kabupaten atau kota?;ROAD_CLASS_CHECK
+Ruas Jalan Ahmad Yani ditetapkan sebagai fungsi jalan apa?;ROAD_CLASS_CHECK
+Bisakah dicek apakah jalan ini merupakan jalan lingkungan?;ROAD_CLASS_CHECK
+Jalan depan ruko itu termasuk jalan umum kelas apa?;ROAD_CLASS_CHECK
+Jalan di depan bangunan saya kelasnya apa?;ROAD_CLASS_CHECK
+Min, jalan alternatif ini statusnya jalan kabupaten atau jalan desa?;ROAD_CLASS_CHECK
+Apa saja kriteria jalan lokal primer?;ROAD_CLASS_CHECK
+Kalau di sertifikat tertulis berbatasan dengan jalan umum, cara cek kelas jalannya gimana?;ROAD_CLASS_CHECK
+Cek status ruas jalan Kartini, apakah kewenangan pemkot?;ROAD_CLASS_CHECK
+Apakah jalan di depan rumah sakit ini termasuk jalan kolektor sekunder?;ROAD_CLASS_CHECK
+Tolong cek klasifikasi jalan di Kelurahan Sukamaju.;ROAD_CLASS_CHECK
+Bagaimana cara membaca legenda kelas jalan pada peta tata ruang?;ROAD_CLASS_CHECK
+Bisa diketahui kelas ruas jalan berdasarkan data tata ruang?;ROAD_CLASS_CHECK
+Jalan ini kategori lokal, kolektor, atau arteri?;ROAD_CLASS_CHECK
+Status jalan di dekat terminal itu apa?;ROAD_CLASS_CHECK
+Apakah jalan tersebut termasuk jalan nasional?;ROAD_CLASS_CHECK
+Apakah jalan penghubung tersebut tergolong kolektor sekunder?;ROAD_CLASS_CHECK
+Tolong cek apakah jalan ini masuk rencana jalan arteri baru;ROAD_CLASS_CHECK
+Apakah jalan lingkungan bisa dipakai untuk kegiatan komersial skala besar?;ROAD_CLASS_CHECK
+Tolong bantu identifikasi kelas jalan di lokasi pengajuan saya;ROAD_CLASS_CHECK
+Bagaimana aturan jarak bebas bangunan di tepi jalan nasional?;ROAD_CLASS_CHECK
+Jalan di depan pabrik tekstil itu masuk jalan kelas berapa?;ROAD_CLASS_CHECK
+Apakah jalan kolektor primer menghubungkan antar pusat kegiatan wilayah?;ROAD_CLASS_CHECK
+Cek fungsi jalan di peta RDTR untuk kawasan perdagangan;ROAD_CLASS_CHECK
+Kalau jalan desa mau ditingkatkan jadi jalan kabupaten, syarat kelasnya apa?;ROAD_CLASS_CHECK
+Mau pastikan status jalan di depan tanah warisan kami;ROAD_CLASS_CHECK
+Apakah jalan layang dihitung sebagai jalan arteri?;ROAD_CLASS_CHECK
+Tolong periksa status fungsi Jalan Diponegoro.;ROAD_CLASS_CHECK
+Ruas di depan nomor 25 itu masuk jenis jalan apa?;ROAD_CLASS_CHECK
+Tolong cek kelas jalan di sekitar perempatan lampu merah ini;ROAD_CLASS_CHECK
+Apakah jalan di depan lahan itu termasuk jalan lokal?;ROAD_CLASS_CHECK
+Jalan yang melewati lokasi ini termasuk jalan provinsi atau kota?;ROAD_CLASS_CHECK
+Min, jalan penghubung antar kelurahan itu masuk jalan lokal atau kolektor?;ROAD_CLASS_CHECK
+Apakah ruas yang saya sebut termasuk jaringan jalan kota?;ROAD_CLASS_CHECK
+Ruas jalan itu masuk jaringan jalan primer atau sekunder?;ROAD_CLASS_CHECK
+Saya ingin mengecek fungsi Jalan Melati, bukan zonasi lahannya.;ROAD_CLASS_CHECK
+Tolong informasikan hierarki jalan di alamat tersebut.;ROAD_CLASS_CHECK
+Apakah Jalan Sudirman merupakan jalan kolektor?;ROAD_CLASS_CHECK
+Apakah jalan ini ditetapkan sebagai arteri primer?;ROAD_CLASS_CHECK
+Apakah ruas ini termasuk jalan lingkungan?;ROAD_CLASS_CHECK
+Apakah ruas ini merupakan jalan kolektor primer?;ROAD_CLASS_CHECK
+Jalan di kawasan itu masuk kelas jalan berapa?;ROAD_CLASS_CHECK
+Fungsi jalan pada titik ini apa menurut data pemerintah?;ROAD_CLASS_CHECK
+Saya ingin memastikan apakah ruas tersebut jalan kota.;ROAD_CLASS_CHECK
+Bisakah diketahui status administratif jalan ini?;ROAD_CLASS_CHECK
+Apakah ruas itu masuk kategori kolektor primer?;ROAD_CLASS_CHECK
+Saya perlu tahu hierarki ruas jalan di lokasi tersebut.;ROAD_CLASS_CHECK
+Apakah jalan ini berfungsi sebagai jalan arteri sekunder?;ROAD_CLASS_CHECK
+Jalan di depan tanah saya termasuk kelas jalan apa?;ROAD_CLASS_CHECK
+Bagaimana hubungan antara hierarki jalan dan peruntukan zonasi perdagangan?;ROAD_CLASS_CHECK
+Ini masuk jalan arteri atau kolektor?;ROAD_CLASS_CHECK
+Tolong cek kelas jalan pada koordinat ini.;ROAD_CLASS_CHECK
+Jalan yang melintasi lokasi saya termasuk jalan lokal atau jalan lingkungan?;ROAD_CLASS_CHECK
+Berarti jalan di titik ini termasuk jalan kolektor ya?;ROAD_CLASS_CHECK
+Jadi ini bukan jalan arteri primer?;ROAD_CLASS_CHECK
+Status jalan di kawasan perkantoran pemerintah ini masuk jalan apa?;ROAD_CLASS_CHECK
+Apakah jalan menuju bandara itu pasti jalan nasional?;ROAD_CLASS_CHECK
+Mau tanya kelas jalan untuk Jalan Pemuda;ROAD_CLASS_CHECK
+Apakah jalan inspeksi sungai dihitung sebagai kelas jalan umum?;ROAD_CLASS_CHECK
+Jalan di depan lahan saya ini rencananya mau dilebarkan jadi jalan arteri ya?;ROAD_CLASS_CHECK
+Apakah jalan arteri sekunder boleh langsung diakses dari rumah tinggal?;ROAD_CLASS_CHECK
+Cek apakah jalan di depan ruko ini kena rencana pelebaran jalan;ROAD_CLASS_CHECK
+Dapat dipastikan jalan tersebut masuk kelas III, ya?;ROAD_CLASS_CHECK
+Berapa kelas jalan di depan ruko saya?;ROAD_CLASS_CHECK
+Jalan di sekitar lokasi yang saya kirim tadi statusnya jalan lokal atau kolektor?;ROAD_CLASS_CHECK
+Perbedaan jalan kelas I, II, III, dan khusus itu di mananya?;ROAD_CLASS_CHECK
+Kalau jalan lingkungan, maksimal kendaraan yang lewat tonasenya berapa?;ROAD_CLASS_CHECK
+Cek status jalan arteri di kecamatan ini ada di ruas mana saja;ROAD_CLASS_CHECK
+Jalan di depan lahan saya ini kelasnya apa;ROAD_CLASS_CHECK
+Saya mau tahu kelas jalan Jalan Setiabudi;ROAD_CLASS_CHECK
+Tolong informasikan status ruas jalan ini;ROAD_CLASS_CHECK
+Saya ingin memastikan jalan ini arteri atau kolektor;ROAD_CLASS_CHECK
+Mohon info kelas jalan untuk akses gudang kami;ROAD_CLASS_CHECK
+Jalan lingkungan atau jalan lokal ini sebenarnya;ROAD_CLASS_CHECK
+Saya mau cek klasifikasi jalan di depan tanah saya;ROAD_CLASS_CHECK
+Tolong sebutkan kelas ruas jalan tersebut;ROAD_CLASS_CHECK
+Saya ingin tahu lebar dan kelas jalan ini;ROAD_CLASS_CHECK
+Mohon penjelasan status jalan di lokasi kami;ROAD_CLASS_CHECK
+Berarti tinggal nunggu tanda tangan kepala dinas aja ya?;CASE_STATUS
+Min, tolong cekin pengajuan izin saya yang kemarin dong, udah sampai mana prosesnya?;CASE_STATUS
+Nomor tiket permohonan saya, statusnya sekarang gimana ya?;CASE_STATUS
+Kok pengajuan saya statusnya masih 'menunggu verifikasi' terus dari minggu lalu ya?;CASE_STATUS
+Bagaimana status permohonan saya sekarang;CASE_STATUS
+Bagaimana status permohonan saya sekarang dengan nomer {krk};CASE_STATUS
+Bang mau cek status pengajuan saya;CASE_STATUS
+Mohon informasi mengenai status berkas permohonan Informasi Tata Ruang (ITR) dengan nomor registrasi [Nomor].;CASE_STATUS
+Apakah permohonan kesesuaian kegiatan pemanfaatan ruang saya sudah disetujui?;CASE_STATUS
+Cek progres pengajuan izin tata ruang.;CASE_STATUS
+Min, mau cek status pengajuan tata ruang saya sudah sampai mana ya?;CASE_STATUS
+Bagaimana progres permohonan saya?;CASE_STATUS
+Permohonan saya sudah sampai mana?;CASE_STATUS
+Apakah pengajuan saya masih diproses?;CASE_STATUS
+Permohonan saya sudah diperiksa belum?;CASE_STATUS
+Mau tanya nih, berkas pengajuan saya dengan nomor registrasi [REG-2026-412] statusnya sekarang gimana ya?;CASE_STATUS
+Mohon penjelasan resmi terkait alasan penolakan berkas permohonan pemanfaatan ruang pada nomor registrasi berikut.;CASE_STATUS
+Oh masih tahap verifikasi teknis ya, biasanya makan waktu berapa lama lagi min?;CASE_STATUS
+Kok pengajuan saya di sistem tulisannya masih 'dalam proses verifikasi' terus dari kemarin ya min?;CASE_STATUS
+Min, kemarin saya udah upload perbaikan dokumen yang kurang, kira-kira berkasnya udah dicek tim belum?;CASE_STATUS
+Cek status permohonan KRK saya dong min, udah hampir dua minggu soalnya.;CASE_STATUS
+Permisi min, pengajuan saya kemarin keterima apa ditolak ya? Soalnya belum ada notif masuk.;CASE_STATUS
+Selamat pagi. Kami bermaksud menanyakan perkembangan terkini terkait permohonan Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) dengan nomor berkas [KKPR-2026-1104].;CASE_STATUS
+Mohon informasi mengenai status verifikasi teknis atas dokumen permohonan yang kami ajukan pada tanggal 2 November 2026.;CASE_STATUS
+Dengan hormat, apakah surat keterangan rencana kota (KRK) atas nama pemohon CV Karya Mandiri sudah selesai diterbitkan?;CASE_STATUS
+Kami ingin mengonfirmasi tindak lanjut atas tiket pengaduan kendala sistem dengan nomor referensi [REF-5541].;CASE_STATUS
+Permohonan KRK saya kapan selesai diproses?;CASE_STATUS
+Bisa bantu cek berkas pengajuan izin lokasi saya?;CASE_STATUS
+Kenapa permohonan saya belum selesai?;CASE_STATUS
+Min, tolong cekin pengajuan izin tata ruang saya yang minggu lalu dong, udah sampai mana ya?;CASE_STATUS
+Halo min, permohonan KKPR saya atas nama Ahmad Fauzi udah keluar hasilnya belum?;CASE_STATUS
+Ini nomor registrasinya min: [REG-2026-773].;CASE_STATUS
+Kalau statusnya 'ditolak', saya harus ajukan ulang dari awal atau cuma revisi berkas aja?;CASE_STATUS
+Terus berkas yang kurangnya apa aja min biar langsung saya lengkapi hari ini?;CASE_STATUS
+Selamat pagi admin, saya ingin menanyakan progres pemrosesan permohonan KKPR dengan nomor tiket [TKT-88921].;CASE_STATUS
+Halo, mohon bantu cek status berkas pengajuan atas nama PT Sejahtera Abadi yang masuk tanggal 10 November kemarin.;CASE_STATUS
+Cek status berkas;CASE_STATUS
+Berkas saya gimana kabarnya?;CASE_STATUS
+Udah beres belum izin saya?;CASE_STATUS
+Cek tiket;CASE_STATUS
+Saya ingin mengecek status permohonan KKPR saya;CASE_STATUS
+Bagaimana perkembangan pengajuan izin tata ruang dengan nomor tiket 12345?;CASE_STATUS
+Mohon informasi mengenai status berkas permohonan saya atas nama Budi Santoso.;CASE_STATUS
+Apakah pengajuan Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) saya sudah disetujui?;CASE_STATUS
+Cek status permohonan KRK.;CASE_STATUS
+Izin tata ruang saya kok belum ada kabar ya? Bisa bantu cek?;CASE_STATUS
+Min, berkas tata ruang saya sudah sampai mana ya prosesnya?;CASE_STATUS
+Mau tanya, pengajuan izin lokasi saya udah keluar belum?;CASE_STATUS
+Cek progres pengajuan dong, nomor registrasinya TR-2026-009.;CASE_STATUS
+Saya mau cek status pengaduan pelanggaran tata ruang dengan nomor laporan ADU-456.;CASE_STATUS
+Laporan saya tentang alih fungsi lahan kemarin sudah diproses belum?;CASE_STATUS
+Udah beres belum ya permohonan KKPR yang kemarin saya submit?;CASE_STATUS
+Bagaimana tindak lanjut laporan saya soal bangunan yang melanggar sempadan jalan?;CASE_STATUS
+Cek status;CASE_STATUS
+Status permohonan;CASE_STATUS
+Progres berkas;CASE_STATUS
+Tracking pengajuan;CASE_STATUS
+Status laporan TR-8891;CASE_STATUS
+"Kenapa status pengajuan saya masih tertunda?""";CASE_STATUS
+Apakah berkas tata ruang saya ada yang perlu direvisi?;CASE_STATUS
+Status berkas saya ditolak atau masih verifikasi?;CASE_STATUS
+Cek status tiket nomor DTR-2026-0891.;CASE_STATUS
+Status pengajuan dengan kode registrasi 123456.;CASE_STATUS
+Lacak berkas nomor 98765/DTR/2026.;CASE_STATUS
+Nomor pendaftaran saya 445566, sudah sampai tahap apa ya?;CASE_STATUS
+Lacak pengajuan;CASE_STATUS
+Cek status pengajuan KKPR saya sudah sampai mana ya?;CASE_STATUS
+Sudah sejauh mana proses verifikasi permohonan KRK saya?;CASE_STATUS
+Tolong cek status permohonan Informasi Tata Ruang atas nama Wage Slamet;CASE_STATUS
+Apakah berkas pengajuan tata ruang saya sudah diverifikasi?;CASE_STATUS
+Kapan surat keterangan rencana kota saya terbit? Sekarang statusnya apa?;CASE_STATUS
+Bagaimana perkembangan berkas PKKPR dengan nomor registrasi 2026-0891?;CASE_STATUS
+Saya mau mengecek status permohonan saya.;CASE_STATUS
+Bagaimana perkembangan pengaduan yang sudah saya kirim?;CASE_STATUS
+Saya ingin tahu sampai mana proses kasus saya.;CASE_STATUS
+Apakah berkas yang saya ajukan sudah diverifikasi?;CASE_STATUS
+Saya ingin menanyakan tindak lanjut pengaduan sebelumnya.;CASE_STATUS
+Apakah sudah ada hasil untuk permohonan saya?;CASE_STATUS
+Nomor kasus saya TR-778, bagaimana statusnya?;CASE_STATUS
+Apakah laporan saya sudah diproses?;CASE_STATUS
+Status permohonan nomor TR-1024 sekarang bagaimana?;CASE_STATUS
+Permohonan saya masih diproses atau sudah selesai?;CASE_STATUS
+Apakah pengaduan saya sudah diteruskan ke petugas?;CASE_STATUS
+Saya belum menerima kabar. Apakah kasus saya masih berjalan?;CASE_STATUS
+Bisa cek perkembangan laporan saya?;CASE_STATUS
+Sudah berapa jauh proses permohonan tersebut?;CASE_STATUS
+Apakah permohonan saya sudah mendapat keputusan?;CASE_STATUS
+Saya ingin mengecek apakah laporan saya ditutup.;CASE_STATUS
+Status tiket saya sekarang apa?;CASE_STATUS
+Tolong periksa status tiket pengaduan saya.;CASE_STATUS
+Bagaimana hasil pemeriksaan untuk kasus yang saya daftarkan?;CASE_STATUS
+Apakah nomor laporan 2026-015 sudah ditangani?;CASE_STATUS
+Permohonan yang saya masukkan minggu lalu sudah sampai tahap mana?;CASE_STATUS
+Saya mau tahu apakah dokumen saya sudah diterima.;CASE_STATUS
+Apakah ada pembaruan untuk kasus saya?;CASE_STATUS
+Bisa informasikan status laporan dengan nomor TR-221?;CASE_STATUS
+Kasus yang saya laporkan masih menunggu pemeriksaan?;CASE_STATUS
+Apakah petugas sudah menindaklanjuti permohonan saya?;CASE_STATUS
+Saya ingin tahu hasil terbaru dari pengaduan saya.;CASE_STATUS
+Bagaimana status registrasi permohonan saya?;CASE_STATUS
+Bisakah saya mengetahui progres tiket yang saya buat?;CASE_STATUS
+Apakah kasus saya sudah selesai ditangani?;CASE_STATUS
+Permohonan saya belum ada kabar, statusnya bagaimana?;CASE_STATUS
+Apakah laporan nomor 45 sudah masuk sistem?;CASE_STATUS
+Saya sudah menunggu, apakah prosesnya sudah selesai?;CASE_STATUS
+Sudah ada keputusan untuk pengajuan saya?;CASE_STATUS
+Berkas pengajuan KKPR saya udah diverifikasi belum sih min?;CASE_STATUS
+Saya ingin memantau proses pengajuan saya.;CASE_STATUS
+Adakah update mengenai pengaduan yang kemarin saya sampaikan?;CASE_STATUS
+Tolong cek apakah permohonan saya masih tertunda.;CASE_STATUS
+Apakah hasil pemeriksaan kasus saya sudah tersedia?;CASE_STATUS
+Saya mau memastikan laporan saya tercatat.;CASE_STATUS
+Bagaimana tindak lanjut dari nomor pengaduan tersebut?;CASE_STATUS
+Status proses layanan saya saat ini bagaimana?;CASE_STATUS
+Apakah permohonan saya sudah diteruskan ke bagian terkait?;CASE_STATUS
+Apakah surat keterangan rencana kota (KRK) yang saya ajukan pada tanggal 15 November sudah selesai diterbitkan?;CASE_STATUS
+gimana sudah ada berubah status permohonan saya;CASE_STATUS
+Permohonan saya sudah selesai belum?;CASE_STATUS
+"Mohon informasi mengenai progres verifikasi teknis untuk berkas pengajuan atas nama PT Maju Jaya.""";CASE_STATUS
+Cek status permohonan dong, kemarin saya udah upload ulang dokumen yang kurang.;CASE_STATUS
+Selamat siang, saya ingin mengecek status pemrosesan permohonan Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) dengan nomor registrasi {CASE_ID}.;CASE_STATUS
+Min, mau tanya permohonan tata ruang atas nama Ahman udah keluar hasilnya belum?;CASE_STATUS
+Apakah hasil pemeriksaan sudah keluar?;CASE_STATUS
+Bagaimana perkembangan pengajuan Keterangan Rencana Kota (KRK) atas nama saya?;CASE_STATUS
+Kenapa pengajuan saya ditolak ya min? Bisa dibantu cek alasannya?;CASE_STATUS
+Saya bermaksud menanyakan tindak lanjut atas tiket pengaduan nomor [98765] terkait kendala unggah dokumen.;CASE_STATUS
+Apakah permohonan saya masih pending?;CASE_STATUS
+Saya mau melacak status laporan pelanggaran tata ruang yang kemarin saya kirim.;CASE_STATUS
+Mohon konfirmasi apakah berkas revisi yang kami kirimkan kemarin sudah diterima oleh tim verifikator.;CASE_STATUS
+Apakah ada dokumen yang kurang dari pengajuan saya?;CASE_STATUS
+Apakah permohonan saya ditolak?;CASE_STATUS
+Ada perkembangan terbaru untuk permohonan saya?;CASE_STATUS
+Kapan terakhir permohonan saya diperbarui?;CASE_STATUS
+Apakah sudah ada tindak lanjut dari petugas?;CASE_STATUS
+Permisi, apakah tahapan survei lapangan untuk permohonan pemanfaatan ruang saya sudah dijadwalkan?;CASE_STATUS
+Mau memastikan saja, dokumen revisi yang saya kirimkan 2 hari lalu sudah masuk tahap validasi teknis belum ya?;CASE_STATUS
+Atas nama Siti Rahmah, pengajuannya tanggal 18 kemarin.;CASE_STATUS
+Nomor tiketnya [TKT-9012], tolong dicek ya.;CASE_STATUS
+Selamat siang, kira-kira kapan ya hasil rekomendasi tata ruang untuk nomor berkas [KRK-2026-098] bisa terbit?;CASE_STATUS
+Mohon info kenapa status pengajuan saya berubah jadi 'perlu perbaikan', bagian mana yang masih kurang ya?;CASE_STATUS
+Saya mau cek status permohonan saya;CASE_STATUS
+Tolong informasikan perkembangan pengajuan KRK saya;CASE_STATUS
+Saya ingin tahu hasil pemeriksaan berkas saya;CASE_STATUS
+Mohon info status permohonan nomor yang saya kirim;CASE_STATUS
+Saya mau memastikan berkas revisi sudah diterima;CASE_STATUS
+Tolong cek pengajuan saya sudah sampai tahap apa;CASE_STATUS
+Saya ingin mengetahui alasan permohonan saya ditolak;CASE_STATUS
+Mohon kabar terbaru soal pengajuan PKKPR kami;CASE_STATUS
+Saya mau lihat status tiket pengaduan saya;CASE_STATUS
+Tolong informasikan apakah dokumen saya sudah lengkap;CASE_STATUS
+Hai, apa kabar?;SMALL_TALK
+Oke min;SMALL_TALK
+Makasih banyak bantuannya.;SMALL_TALK
+Oke, saya mengerti.;SMALL_TALK
+Halo admin, saya mau bertanya.;SMALL_TALK
+Selamat pagi, dengan Dinas tata ruang?;SMALL_TALK
+Met malam;SMALL_TALK
+Tahu sendirilah bang kita perlu tahu informasinya dulu.;SMALL_TALK
+Selamat pagi dengan dinas tata ruang kota ya;SMALL_TALK
+Hello selamat siang bapak/ibu;SMALL_TALK
+Selamat pagi admin;SMALL_TALK
+Siang min, mau tanya dong;SMALL_TALK
+Assalamualaikum;SMALL_TALK
+Senang bisa menghubungi layanan ini.;SMALL_TALK
+Baik, nanti saya cek.;SMALL_TALK
+Pagi, boleh minta bantuannya?;SMALL_TALK
+Terima kasih sebelumnya.;SMALL_TALK
+Terima kasih atas penjelasannya;SMALL_TALK
+Halo, boleh minta tolong?;SMALL_TALK
+Permisi, boleh bertanya?;SMALL_TALK
+Maaf ya.;SMALL_TALK
+Sore!;SMALL_TALK
+Siang!;SMALL_TALK
+Siap.;SMALL_TALK
+Selamat beraktivitas kembali;SMALL_TALK
+Sip, makasih banyak infonya;SMALL_TALK
+Baik, terima kasih atas bantuannya;SMALL_TALK
+Terima kasih sudah meluangkan waktu.;SMALL_TALK
+Mantap min, penjelasannya jelas banget;SMALL_TALK
+Oke bos;SMALL_TALK
+Min, jam operasional pelayanannya dari jam berapa sampai jam berapa?;SMALL_TALK
+Bot-nya canggih nih;SMALL_TALK
+Kamu pintar juga ya bisa jawab langsung;SMALL_TALK
+Wah cepet banget balasnya;SMALL_TALK
+Makasih ya kak;SMALL_TALK
+Sudah cukup jelas, terima kasih;SMALL_TALK
+Alhamdulillah jelas, makasih;SMALL_TALK
+Oke terima kasih;SMALL_TALK
+Iya makasih;SMALL_TALK
+Oke siap, thank you ya;SMALL_TALK
+Makasih min, sangat membantu!;SMALL_TALK
+Baiklah;SMALL_TALK
+Pagi kak, sehat selalu;SMALL_TALK
+Selamat pagi, semangat kerjanya;SMALL_TALK
+Lagi sibuk nggak min?;SMALL_TALK
+Ini yang balas bot apa admin beneran ya?;SMALL_TALK
+Apa kabar hari ini min?;SMALL_TALK
+Oke siap, nanti saya cek lagi;SMALL_TALK
+Permisi min, ada orang?;SMALL_TALK
+Halo min;SMALL_TALK
+Ok. Terima kasih.;SMALL_TALK
+Baik, saya paham.;SMALL_TALK
+Siap, paham;SMALL_TALK
+Alhamdulillah jelas sekarang, makasih admin;SMALL_TALK
+Halo.;SMALL_TALK
+Apakah saya terhubung ke helpdesk?;SMALL_TALK
+Maaf kalau pertanyaannya merepotkan.;SMALL_TALK
+Mantap, terima kasih.;SMALL_TALK
+Halo selamat siang;SMALL_TALK
+Permisi, numpang tanya;SMALL_TALK
+Hai, halo;SMALL_TALK
+Horas min!;SMALL_TALK
+Assalamualaikum warahmatullahi wabarakatuh;SMALL_TALK
+Waalaikumsalam, halo;SMALL_TALK
+Hei;SMALL_TALK
+Yuhuu;SMALL_TALK
+Adminnya ramah banget;SMALL_TALK
+Malam kak;SMALL_TALK
+Makasih ya sudah dijawab cepat;SMALL_TALK
+Kamu asisten virtual dinas ya?;SMALL_TALK
+Sampai nanti;SMALL_TALK
+Terima kasih banyak ya min infonya;SMALL_TALK
+Oke deh.;SMALL_TALK
+Terima kasih sudah merespons.;SMALL_TALK
+Semoga harimu menyenangkan.;SMALL_TALK
+Selamat bertugas.;SMALL_TALK
+Halo, masih aktif?;SMALL_TALK
+Oke siap, thank you;SMALL_TALK
+Baik, dimengerti;SMALL_TALK
+Iya betul;SMALL_TALK
+Noted;SMALL_TALK
+Noted min;SMALL_TALK
+Oh gitu ya, baiklah;SMALL_TALK
+Tes, satu dua.;SMALL_TALK
+Apakah ada orang di sana?;SMALL_TALK
+Maaf mengganggu.;SMALL_TALK
+Terima kasih informasinya.;SMALL_TALK
+Terima kasih atas bantuannya.;SMALL_TALK
+Siap, terima kasih.;SMALL_TALK
+Baik, terima kasih.;SMALL_TALK
+Makasih ya.;SMALL_TALK
+Terima kasih banyak.;SMALL_TALK
+Permisi.;SMALL_TALK
+Boleh kenalan nggak?;SMALL_TALK
+Lagi ngapain nih?;SMALL_TALK
+Waduh, makasih banyak lho;SMALL_TALK
+Kamu pintar banget deh;SMALL_TALK
+Tengkyu min;SMALL_TALK
+Sore min;SMALL_TALK
+Baik, noted.;SMALL_TALK
+Wah cepat sekali responnya;SMALL_TALK
+Selamat sore.;SMALL_TALK
+Selamat siang kak;SMALL_TALK
+Selamat sore, mau tanya nih;SMALL_TALK
+Selamat malam;SMALL_TALK
+Hai bot;SMALL_TALK
+Pagi;SMALL_TALK
+Permisi admin;SMALL_TALK
+Halo, ada orang di sini?;SMALL_TALK
+Tes tes;SMALL_TALK
+Ping;SMALL_TALK
+Apa kabar min?;SMALL_TALK
+Kamu bot atau manusia?;SMALL_TALK
+Siapa nama kamu?;SMALL_TALK
+Oke noted, terima kasih;SMALL_TALK
+Halo, selamat pagi;SMALL_TALK
+Met pagi;SMALL_TALK
+Met siang;SMALL_TALK
+Met sore;SMALL_TALK
+Terima kasih infonya;SMALL_TALK
+Siap laksanakan, makasih;SMALL_TALK
+Sip, mantap infonya;SMALL_TALK
+Sangat membantu sekali, terima kasih;SMALL_TALK
+Baik, paham sekarang. Makasih;SMALL_TALK
+Oke min, makasih bantuannya;SMALL_TALK
+Dah, sampai jumpa;SMALL_TALK
+Bye bot;SMALL_TALK
+Mantap jiwa;SMALL_TALK
+Keren banget sistemnya;SMALL_TALK
+Kamu kerja 24 jam ya?;SMALL_TALK
+Salam kenal ya;SMALL_TALK
+Thanks a lot;SMALL_TALK
+Makasih banyak bantuannya hari ini;SMALL_TALK
+Sama-sama;SMALL_TALK
+Oke sip;SMALL_TALK
+Kamu bisa bantu apa aja?;SMALL_TALK
+Oke, lanjut.;SMALL_TALK
+Terima kasih, sangat membantu.;SMALL_TALK
+Malam!;SMALL_TALK
+Thank you so much;SMALL_TALK
+Oke deh kalau begitu, thank you;SMALL_TALK
+Cukup jelas, makasih min;SMALL_TALK
+Selamat siang, admin.;SMALL_TALK
+Selamat pagi.;SMALL_TALK
+Halo selamat pagi saya mau bertanya;SMALL_TALK
+Permisi min saya mau konsultasi sebentar;SMALL_TALK
+Selamat siang dengan dinas tata ruang ya;SMALL_TALK
+Halo admin mohon bantuannya ya;SMALL_TALK
+Pagi pak saya mau minta informasi;SMALL_TALK
+Assalamualaikum selamat pagi semuanya;SMALL_TALK
+Halo min masih online kah;SMALL_TALK
+Permisi saya mau tanya-tanya dulu;SMALL_TALK
+Selamat sore terima kasih sebelumnya;SMALL_TALK
+Halo bang mohon arahannya ya;SMALL_TALK
+Min, NJOP tanah di daerah Medan Johor sekarang berapa per meter?;OUT_OF_SCOPE
+Min, lapor lampu jalan mati di komplek saya lewat mana?;OUT_OF_SCOPE
+Tolong pesankan ojek online ke stasiun;OUT_OF_SCOPE
+Resep nasi goreng spesial yang enak gimana?;OUT_OF_SCOPE
+Cuaca di Medan hari ini hujan nggak?;OUT_OF_SCOPE
+Cara mengurus perpanjangan SIM C online gimana?;OUT_OF_SCOPE
+Susah juga min maklum keadaan ekonomi sedang berat;OUT_OF_SCOPE
+Cara bayar pajak motor lewat aplikasi apa ya?;OUT_OF_SCOPE
+Bisa bantu perbaiki laptop saya yang mati total?;OUT_OF_SCOPE
+Bagaimana cara memasak nasi goreng?;OUT_OF_SCOPE
+Apa ramalan cuaca besok?;OUT_OF_SCOPE
+Jelaskan teori relativitas Einstein.;OUT_OF_SCOPE
+Rekomendasikan film komedi untuk akhir pekan.;OUT_OF_SCOPE
+Bagaimana cara membuat kopi susu?;OUT_OF_SCOPE
+Jelaskan perbedaan laptop dan Chromebook.;OUT_OF_SCOPE
+Siapa yang memenangkan pemilu di negara lain?;OUT_OF_SCOPE
+Harga emas Antam hari ini naik apa turun?;OUT_OF_SCOPE
+Aku lagi galau nih, kasih kata-kata motivasi dong.;OUT_OF_SCOPE
+Syarat bikin SIUP dan TDP buat perusahaan baru apa aja?;OUT_OF_SCOPE
+Tolong buatin desain denah rumah minimalis 2 lantai.;OUT_OF_SCOPE
+Gimana cara pindah domisili kartu keluarga beda provinsi?;OUT_OF_SCOPE
+Harga emas hari ini berapa ya?;OUT_OF_SCOPE
+Cara daftar bantuan sosial PKH gimana ya?;OUT_OF_SCOPE
+Kapan tanggal merah bulan depan?;OUT_OF_SCOPE
+Rekomendasi HP gaming harga 3 jutaan dong;OUT_OF_SCOPE
+Bagaimana cara mengganti password WiFi IndiHome?;OUT_OF_SCOPE
+Bisa minta rekomendasi tukang bangunan atau kontraktor yang murah?;OUT_OF_SCOPE
+Kamu ini robot apa manusia beneran sih?;OUT_OF_SCOPE
+Cari jodoh dimana ya?;OUT_OF_SCOPE
+Min, udah makan siang belum?;OUT_OF_SCOPE
+Min, kalau mau pasang listrik baru PLN daya 2200 VA lewat sini bisa?;OUT_OF_SCOPE
+Min, cek bansos PKH bulan ini udah cair belum?;OUT_OF_SCOPE
+Cara perpanjang SIM A yang udah mati gimana ya?;OUT_OF_SCOPE
+Cara mengurus akta kelahiran yang hilang di Dukcapil;OUT_OF_SCOPE
+Jadwal sholat maghrib hari ini jam berapa?;OUT_OF_SCOPE
+Cara melacak paket ekspedisi yang belum sampai;OUT_OF_SCOPE
+Obat sakit kepala yang ampuh apa ya?;OUT_OF_SCOPE
+Tolong carikan jodoh buat saya min;OUT_OF_SCOPE
+Berapa tarif listrik per kWh untuk rumah tangga?;OUT_OF_SCOPE
+Siapa pencipta lagu Indonesia Raya?;OUT_OF_SCOPE
+Rekomendasi buku self improvement terbaik;OUT_OF_SCOPE
+Kenapa harga beras naik terus ya?;OUT_OF_SCOPE
+Cara membuat NPWP pribadi secara online;OUT_OF_SCOPE
+Tolong putarkan lagu pop Indonesia terbaru;OUT_OF_SCOPE
+Berapa jarak dari bumi ke bulan?;OUT_OF_SCOPE
+Info jadwal pemadaman listrik bergilir hari ini;OUT_OF_SCOPE
+Bagaimana cara investasi saham untuk pemula?;OUT_OF_SCOPE
+Siapa aktor utama di film Avengers?;OUT_OF_SCOPE
+Tolong buatkan surat lamaran kerja;OUT_OF_SCOPE
+Bisa bantu transfer uang ke rekening BCA?;OUT_OF_SCOPE
+Cara mengatasi insomnia atau susah tidur;OUT_OF_SCOPE
+Bagaimana cara mengedit video di ponsel?;OUT_OF_SCOPE
+Tolong bantu menyusun anggaran belanja bulanan.;OUT_OF_SCOPE
+Bagaimana cara merawat kucing yang baru diadopsi?;OUT_OF_SCOPE
+Tanah saya diserobot tetangga batas patoknya, lapornya ke mana ya?;OUT_OF_SCOPE
+Film Odyssey seru ga menurutmu min..;OUT_OF_SCOPE
+Cuaca hari ini kira-kira bakal hujan deras nggak ya?;OUT_OF_SCOPE
+Tolong ceritain dongeng sebelum tidur dong.;OUT_OF_SCOPE
+Kalau tetangga suka ribut bagaimana ya;OUT_OF_SCOPE
+Agar tidak terputus silaturahmi. cepek dulu dong;OUT_OF_SCOPE
+Tolong buatkan jadwal olahraga mingguan.;OUT_OF_SCOPE
+Apa rekomendasi tempat wisata untuk liburan?;OUT_OF_SCOPE
+Bisa bantu hack akun Instagram saya yang lupa password nggak?;OUT_OF_SCOPE
+Kok sinyal di tempat saya jelek banget ya hari ini.;OUT_OF_SCOPE
+Tolong terjemahkan kalimat ini ke bahasa Inggris.;OUT_OF_SCOPE
+Tes tes 1 2 3 masuk nggak min?;OUT_OF_SCOPE
+Kenapa harga beras sekarang mahal banget ya?;OUT_OF_SCOPE
+Apa arti mimpi melihat laut?;OUT_OF_SCOPE
+Cara daftar NPWP badan usaha secara online gimana?;OUT_OF_SCOPE
+Siapa calon wapres sekarang?;OUT_OF_SCOPE
+Gimana cara ngurus sertifikat tanah yang hilang atau kebakar?;OUT_OF_SCOPE
+Bagaimana klasifikasi resmi ruas jalan tersebut?;OUT_OF_SCOPE
+Asdfghjkl.;OUT_OF_SCOPE
+Jual tanah murah butuh uang cepat hubungi nomor ini.;OUT_OF_SCOPE
+Siapa pemenang pertandingan bola tadi malam?;OUT_OF_SCOPE
+Apakah saya bisa ikut pemilu di daerah baru;OUT_OF_SCOPE
+Jam buka pelayanan kantor Dukcapil hari Sabtu buka nggak?;OUT_OF_SCOPE
+Syarat bikin KTP elektronik yang baru apa aja?;OUT_OF_SCOPE
+Min, pinjem duit seratus ribu dulu boleh nggak?;OUT_OF_SCOPE
+Siapa presiden Indonesia saat ini?;OUT_OF_SCOPE
+Tolong buatkan puisi tentang hujan.;OUT_OF_SCOPE
+Berapa harga Bitcoin sekarang?;OUT_OF_SCOPE
+Bagaimana cara memperbaiki laptop yang tidak mau menyala?;OUT_OF_SCOPE
+Bagaimana cara menanam cabai di pot?;OUT_OF_SCOPE
+Apa skor pertandingan sepak bola tadi malam?;OUT_OF_SCOPE
+Berapa kurs dolar ke rupiah hari ini?;OUT_OF_SCOPE
+Saya ingin membeli ponsel baru, rekomendasikan yang bagus.;OUT_OF_SCOPE
+Berapa batas waktu pembayaran PBB;OUT_OF_SCOPE
+Izin keramaian buat acara pernikahan di jalan ditutup ngurusnya ke mana?;OUT_OF_SCOPE
+Berapa kebutuhan debit air untuk gudang udang ukuran 1 ton;OUT_OF_SCOPE
+Gimana cara ngurus izin AMDAL buat pabrik?;OUT_OF_SCOPE
+Berikan resep kue bolu sederhana.;OUT_OF_SCOPE
+Siapa penyanyi lagu itu?;OUT_OF_SCOPE
+Bagaimana cara mengganti ban motor?;OUT_OF_SCOPE
+Min, cara balik nama sertifikat tanah warisan gimana ya?;OUT_OF_SCOPE
+Bisakah kamu membuat logo untuk toko saya?;OUT_OF_SCOPE
+Apa film terbaru yang sedang tayang?;OUT_OF_SCOPE
+Apa penyebab internet rumah lambat?;OUT_OF_SCOPE
+Syarat pecah sertifikat tanah jadi dua kavling apa aja?;OUT_OF_SCOPE
+Berapa hasil dari 125 dikali 48?;OUT_OF_SCOPE
+Info lowongan kerja CPNS tahun ini kapan dibuka ya?;OUT_OF_SCOPE
+Arsitek mana ya? yang kira-kira jasanya murah;OUT_OF_SCOPE
+Cara bikin NIB (Nomor Induk Berusaha) di OSS gimana ya?;OUT_OF_SCOPE
+Cara daftar BPJS Kesehatan mandiri lewat HP gimana?;OUT_OF_SCOPE
+Tolong cek jadwal keberangkatan kereta api ke Tebing Tinggi.;OUT_OF_SCOPE
+Kalau notaris A terpercaya tidak ya?;OUT_OF_SCOPE
+Tolong rekomendasikan notaris yang bagus.;OUT_OF_SCOPE
+Min, tolong hitungin estimasi biaya bangun rumah tipe 45 dong.;OUT_OF_SCOPE
+Berapa biaya pembuatan SHM (Sertifikat Hak Milik) sekarang?;OUT_OF_SCOPE
+Buatkan pr matematika anak saya;OUT_OF_SCOPE
+Tolong cekin pajak PBB tanah saya tahun ini udah lunas belum.;OUT_OF_SCOPE
+Berapa pajak PBB di daerah itu;OUT_OF_SCOPE
+Siapa presiden Indonesia Indonesia sekarang?;OUT_OF_SCOPE
+Jadwal pemadaman listrik hari ini daerah mana aja ya?;OUT_OF_SCOPE
+Bagaimana cara membuat akun media sosial?;OUT_OF_SCOPE
+Apa penyebab sakit kepala?;OUT_OF_SCOPE
+Bantu saya menghitung bunga pinjaman.;OUT_OF_SCOPE
+Bagaimana cara membuat program Python untuk mengurutkan data?;OUT_OF_SCOPE
+Tolong buatkan surat lamaran pekerjaan.;OUT_OF_SCOPE
+Bagaimana cara menghemat listrik di rumah?;OUT_OF_SCOPE
+Jelaskan sejarah Kerajaan Majapahit.;OUT_OF_SCOPE
+Saya ingin belajar bermain gitar.;OUT_OF_SCOPE
+Apa ibu kota negara Jepang?;OUT_OF_SCOPE
+Apa berita politik terbaru?;OUT_OF_SCOPE
+Tanah sengketa keluarga bisa diurus di sini nggak min?;OUT_OF_SCOPE
+Berapa tarif BPHTB kalau mau beli rumah bekas?;OUT_OF_SCOPE
+Bisa bantu buatin surat akta jual beli tanah nggak?;OUT_OF_SCOPE
+Berapa denda kalau telat bayar retribusi sampah?;OUT_OF_SCOPE
+Bagaimana cara mengatasi tanaman yang layu?;OUT_OF_SCOPE
+Berapa kurs dolar Amerika terhadap rupiah sekarang?;OUT_OF_SCOPE
+Bagaimana cara membuat paspor baru di kantor imigrasi?;OUT_OF_SCOPE
+Stok vaksin di puskesmas terdekat masih ada nggak?;OUT_OF_SCOPE
+Film bioskop yang lagi tayang minggu ini apa aja?;OUT_OF_SCOPE
+Berapa harga tiket masuk wisata Danau Toba?;OUT_OF_SCOPE
+Bisa bantu kerjakan tugas matematika saya?;OUT_OF_SCOPE
+Kapan jadwal keberangkatan kereta api ke Jakarta?;OUT_OF_SCOPE
+Tolong buatkan puisi tentang alam;OUT_OF_SCOPE
+Kenapa sinyal HP saya lemot banget hari ini?;OUT_OF_SCOPE
+Info lowongan kerja terbaru bulan ini dong;OUT_OF_SCOPE
+Siapa presiden pertama Indonesia?;OUT_OF_SCOPE
+Rekomendasi tempat makan enak di sekitar sini dong.;OUT_OF_SCOPE
+Saya mau buat KTP baru di kecamatan;OUT_OF_SCOPE
+Tolong buatkan desain logo untuk toko saya;OUT_OF_SCOPE
+Saya ingin daftar BPJS kesehatan untuk keluarga;OUT_OF_SCOPE
+Mohon info jadwal kereta ke Tebing Tinggi;OUT_OF_SCOPE
+Saya mau perpanjang SIM A yang sudah mati;OUT_OF_SCOPE
+Tolong hitungkan biaya bangun rumah tipe 45;OUT_OF_SCOPE
+Saya ingin cari kontraktor yang murah untuk renovasi;OUT_OF_SCOPE
+Mohon rekomendasi arsitek untuk desain rumah saya;OUT_OF_SCOPE
+Saya mau urus balik nama sertifikat tanah warisan;OUT_OF_SCOPE
+Tolong jelaskan cara membuat NPWP badan usaha;OUT_OF_SCOPE
+Bagaimana cara mengajukan permohonan secara resmi?;REQUIREMENTS_INFO
+Ketentuan koefisien lantai bangunan (KLB) dan koefisien daerah hijau (KDH) untuk syarat izin apa?;REQUIREMENTS_INFO
+Kalau lahan milik orang tua, apakah harus ada surat persetujuan pemilik lahan?;REQUIREMENTS_INFO
+Bisakah mengajukan PKKPR pakai surat keterangan riwayat tanah atau letter C?;REQUIREMENTS_INFO
+Kalau pemohon sudah meninggal dan diurus ahli waris, berkas tambahannya apa ya?;REQUIREMENTS_INFO
+Apa syarat mengajukan pertimbangan teknis pertanahan untuk KKPR?;REQUIREMENTS_INFO
+Syarat teknis seperti site plan atau gambar rencana bangunan itu wajib dilampirkan di awal?;REQUIREMENTS_INFO
+Berkas yang diminta untuk pendaftaran PKKPR apa saja?;REQUIREMENTS_INFO
+Kak, kalau mau minta informasi peruntukan lahan syaratnya apa?;REQUIREMENTS_INFO
+Apakah pengajuan KKPR harus melampirkan sertifikat tanah asli?;REQUIREMENTS_INFO
+Kalau tanahnya masih girik atau surat camat, apakah bisa mengajukan KRK? Syaratnya apa?;REQUIREMENTS_INFO
+Format file peta poligon atau koordinat yang diminta untuk PKKPR harus bentuk apa (SHP atau KML)?;REQUIREMENTS_INFO
+Apakah wajib melampirkan NIB dan KBLI saat daftar di sistem tata ruang?;REQUIREMENTS_INFO
+Kalau tanahnya sewa, dokumen perjanjian sewanya perlu dilegalisir notaris nggak sebagai syarat?;REQUIREMENTS_INFO
+Apakah harus melampirkan foto lokasi lahan terkini sebagai syarat pengajuan?;REQUIREMENTS_INFO
+Kalau atas nama perorangan, syarat mengurus PKKPR apa saja?;REQUIREMENTS_INFO
+Syarat pengajuan tata ruang untuk lahan yang berbatasan langsung dengan rel kereta api apa saja?;REQUIREMENTS_INFO
+Syarat pengajuan KKPR untuk PT atau badan usaha apa ya?;REQUIREMENTS_INFO
+Min, syarat ngurus tata ruang apa aja nih?;REQUIREMENTS_INFO
+Apa beda syarat pengurusan tata ruang untuk UMKM dan perusahaan besar?;REQUIREMENTS_INFO
+Dokumen yang diperlukan untuk yayasan mengurus izin tata ruang apa aja?;REQUIREMENTS_INFO
+Kalau saya mau bangun rumah tinggal pribadi, berkas tata ruang yang diminta apa?;REQUIREMENTS_INFO
+Kalau belum ada gambar arsitektur lengkap, apakah sketsa kasar boleh buat syarat awal?;REQUIREMENTS_INFO
+Apakah surat pernyataan kebenaran dokumen wajib bermeterai?;REQUIREMENTS_INFO
+Berapa besar ukuran maksimal file dokumen yang bisa di-upload ke sistem tata ruang?;REQUIREMENTS_INFO
+Apakah rencana penggunaan air baku dan kebutuhan listrik harus dicantumkan di syarat teknis?;REQUIREMENTS_INFO
+Tolong sebutkan daftar persyaratan izin tata ruang terbaru.;REQUIREMENTS_INFO
+Apa saja dokumen pendukung untuk permohonan informasi zonasi lahan?;REQUIREMENTS_INFO
+Persyaratan buat ngecek zonasi lahan tuh apa aja ya?;REQUIREMENTS_INFO
+Apakah wajib ada rekomendasi dari dinas lingkungan hidup sebelum mengajukan KKPR?;REQUIREMENTS_INFO
+Kalau mau bangun SPBU atau minimarket, ada syarat jarak atau zonasi khusus nggak?;REQUIREMENTS_INFO
+Kalau tanahnya hasil warisan belum dibagi, syarat kepemilikan tanahnya pakai apa?;REQUIREMENTS_INFO
+Kalau tanah masih dalam proses balik nama, syarat pengganti sertifikatnya apa?;REQUIREMENTS_INFO
+Apakah fotokopi SHM saja cukup untuk syarat pengajuan informasi tata ruang?;REQUIREMENTS_INFO
+Dokumen legalitas lahan apa saja yang diakui untuk permohonan PKKPR?;REQUIREMENTS_INFO
+Syarat bukti penguasaan tanah untuk lahan yang masih dikerjasamakan (KSO) apa saja?;REQUIREMENTS_INFO
+Apakah akta jual beli (AJB) dari PPAT bisa dipakai sebagai syarat dasar pengajuan KKPR?;REQUIREMENTS_INFO
+Berkas buat KRK apa aja ya kak? Biar nggak bolak-balik.;REQUIREMENTS_INFO
+Tolong infokan kelengkapan berkas untuk permohonan tata ruang.;REQUIREMENTS_INFO
+Berkas apa aja yang dibutuhin buat cek kesesuaian tata ruang?;REQUIREMENTS_INFO
+Apakah proposal rencana kegiatan usaha wajib dilampirkan saat daftar PKKPR?;REQUIREMENTS_INFO
+Format file shapefile (SHP) untuk poligon lahan ketentuannya seperti apa?;REQUIREMENTS_INFO
+Syarat bikin ITR apa sih min? Tolong infonya.;REQUIREMENTS_INFO
+Kalo mau urus KKPR buat buka usaha, berkasnya apa aja ya?;REQUIREMENTS_INFO
+Apakah ada contoh formulir permohonan yang bisa digunakan?;REQUIREMENTS_INFO
+Untuk pengajuan ini, dokumen identitas apa yang dibutuhkan?;REQUIREMENTS_INFO
+Ketentuan garis sempadan bangunan (GSB) yang harus dipenuhi sebagai syarat KRK bagaimana?;REQUIREMENTS_INFO
+Kalau lahan berada di kawasan pertanian pangan berkelanjutan (LP2B), syarat alih fungsinya apa?;REQUIREMENTS_INFO
+Kak mau tanya, dokumen persyaratan PKKPR berusaha apa saja?;REQUIREMENTS_INFO
+Apakah ada formulir yang perlu saya isi?;REQUIREMENTS_INFO
+Dokumen pendukung apa yang harus disertakan?;REQUIREMENTS_INFO
+Berapa tahapan proses permohonan informasi tata ruang?;REQUIREMENTS_INFO
+Adakah panduan resmi untuk melengkapi permohonan?;REQUIREMENTS_INFO
+Bagaimana tata cara mengajukan pertanyaan resmi ke dinas?;REQUIREMENTS_INFO
+Ke mana saya harus mengajukan dokumen permohonan?;REQUIREMENTS_INFO
+Adakah daftar dokumen untuk memulai proses layanan?;REQUIREMENTS_INFO
+Apa saja syarat umum yang perlu dipenuhi pemohon?;REQUIREMENTS_INFO
+Apa syarat untuk konsultasi mengenai RDTR?;REQUIREMENTS_INFO
+Apakah pemohon harus menyertakan koordinat bidang tanah?;REQUIREMENTS_INFO
+Apakah saya perlu membawa surat tanah untuk konsultasi?;REQUIREMENTS_INFO
+Apa persyaratan berkas untuk mengurus izin terkait tata ruang?;REQUIREMENTS_INFO
+Bagaimana alur administrasi permohonan tata ruang?;REQUIREMENTS_INFO
+Syarat peta lokasi minimal skala berapa yang diminta dinas tata ruang?;REQUIREMENTS_INFO
+Mau ngurus izin tata ruang nih, syarat2nya apa aja ya?;REQUIREMENTS_INFO
+Bagaimana proses verifikasi dokumen permohonan?;REQUIREMENTS_INFO
+Bagaimana cara mengetahui persyaratan terbaru dari dinas?;REQUIREMENTS_INFO
+Kalo mau bangun ruko, syarat dari dinas tata ruang apa aja yang harus dibawa?;REQUIREMENTS_INFO
+Apakah ada biaya administrasi untuk layanan ini?;REQUIREMENTS_INFO
+Apa yang harus disiapkan sebelum datang ke kantor dinas?;REQUIREMENTS_INFO
+Apa syarat awal sebelum petugas memeriksa lokasi?;REQUIREMENTS_INFO
+Apa saja berkas yang biasanya diminta untuk layanan ini?;REQUIREMENTS_INFO
+Apakah perlu melampirkan bukti kepemilikan tanah saat mengajukan permohonan?;REQUIREMENTS_INFO
+Jika berkas saya kurang, bagaimana cara memperbaikinya?;REQUIREMENTS_INFO
+Bagaimana cara melengkapi berkas yang belum lengkap?;REQUIREMENTS_INFO
+Apa persyaratan teknis untuk permohonan pemeriksaan tata ruang?;REQUIREMENTS_INFO
+Bagaimana prosedur pengajuan pemeriksaan kesesuaian ruang?;REQUIREMENTS_INFO
+Apa syarat administrasi untuk konsultasi tata ruang?;REQUIREMENTS_INFO
+Apa saja syarat untuk mengurus KKPR?;REQUIREMENTS_INFO
+Ketentuan koefisien dasar bangunan (KDB) dan syarat pengajuannya bagaimana?;REQUIREMENTS_INFO
+Untuk CV yang mau ajukan PKKPR, akta pendiriannya wajib dilampirkan nggak?;REQUIREMENTS_INFO
+Syarat KRK untuk pemohon perorangan dengan badan hukum apakah berbeda?;REQUIREMENTS_INFO
+Kalau pemohonnya koperasi, syarat dokumen tata ruangnya apa saja?;REQUIREMENTS_INFO
+Bagaimana prosedur pelayanan pemeriksaan lokasi?;REQUIREMENTS_INFO
+Syarat mengurus surat keterangan rencana kabupaten apa aja?;REQUIREMENTS_INFO
+Bisa kasih tau daftar dokumen yang wajib di-upload buat izin tata ruang?;REQUIREMENTS_INFO
+Apa saja ketentuan minimal luas lahan untuk bisa mengajukan izin ini?;REQUIREMENTS_INFO
+Kelengkapan dokumen untuk pengajuan izin pemanfaatan ruang apa saja?;REQUIREMENTS_INFO
+Mohon informasi persyaratan pembuatan surat keterangan tata ruang.;REQUIREMENTS_INFO
+Apa saja syarat administrasi dan teknis untuk permohonan KRK?;REQUIREMENTS_INFO
+Apakah surat kuasa diperlukan jika diurus orang lain?;REQUIREMENTS_INFO
+Apa saja berkas yang perlu diserahkan ke dinas?;REQUIREMENTS_INFO
+Bagaimana prosedur jika saya ingin berkonsultasi langsung?;REQUIREMENTS_INFO
+Apakah pengajuan bisa dilakukan secara daring?;REQUIREMENTS_INFO
+Tolong infoin syarat pengurusan KRK dong min, mau bangun rumah.;REQUIREMENTS_INFO
+Syarat-syarat pengajuan persetujuan kesesuaian kegiatan pemanfaatan ruang apa saja?;REQUIREMENTS_INFO
+Syarat ngajuin rekomendasi tata ruang buat gudang apa aja ya min?;REQUIREMENTS_INFO
+Apa aja yg perlu dilampirin buat pengajuan kesesuaian ruang?;REQUIREMENTS_INFO
+Apakah permohonan harus dilengkapi peta lokasi?;REQUIREMENTS_INFO
+Mau tanya syarat pengurusan Informasi Tata Ruang (ITR) dong.;REQUIREMENTS_INFO
+Halo admin, mau tanya syarat ngajuin surat keterangan tata ruang dong.;REQUIREMENTS_INFO
+Apa syarat pengajuan KKPR bagi pelaku usaha mikro kecil (UMK)?;REQUIREMENTS_INFO
+Untuk instansi pemerintah yang mau bangun gedung, syarat tata ruangnya apa?;REQUIREMENTS_INFO
+Syarat suatu lahan bisa dibangun tempat usaha komersial apa saja?;REQUIREMENTS_INFO
+Apakah ada syarat khusus kalau lokasi tanahnya berada di dekat sempadan sungai atau jalan raya?;REQUIREMENTS_INFO
+Berapa lama proses administrasi biasanya berlangsung?;REQUIREMENTS_INFO
+Apakah ada syarat khusus untuk pembangunan di kawasan cagar budaya?;REQUIREMENTS_INFO
+Jika lahan berstatus HGB, dokumen pertanahan apa saja yang harus dilampirkan?;REQUIREMENTS_INFO
+Kalau sertifikat tanah lagi diagunkan di bank, syarat penggantinya pakai surat apa?;REQUIREMENTS_INFO
+Apakah surat pernyataan penguasaan fisik bidang tanah (sporadik) diterima untuk syarat ITR?;REQUIREMENTS_INFO
+Kalau diwakilkan orang lain, apakah butuh surat kuasa sebagai syarat pengajuan KRK?;REQUIREMENTS_INFO
+Apa syarat tambahan jika lokasi bangunan berada di zona rawan bencana?;REQUIREMENTS_INFO
+Syarat khusus pembangunan menara telekomunikasi atau tower dari sisi tata ruang apa saja?;REQUIREMENTS_INFO
+Apakah diperlukan persetujuan warga sekitar atau tetangga sebagai syarat izin tata ruang?;REQUIREMENTS_INFO
+Tentang syarat pengurusan Informasi Tata Ruang;REQUIREMENTS_INFO
+Info syarat bikin KRK terbaru dong kak.;REQUIREMENTS_INFO
+Butuh berkas apa aja buat daftar KKPR online?;REQUIREMENTS_INFO
+Min, kalo mau cek lahan masuk zona hijau atau kuning syaratnya apa?;REQUIREMENTS_INFO
+Syarat perizinan tata ruang kalau akses jalan menuju lokasi lebarnya kurang dari 4 meter apa?;REQUIREMENTS_INFO
+Persyaratan lengkap mengurus KKPR non berusaha apa saja?;REQUIREMENTS_INFO
+Syarat luas lantai bangunan dan jumlah lantai harus dicantumkan di dokumen mana?;REQUIREMENTS_INFO
+Apa saja dokumen wajib untuk mengajukan rekomendasi tata ruang?;REQUIREMENTS_INFO
+Apakah KTP dan NPWP pemohon wajib dilampirkan untuk cek tata ruang?;REQUIREMENTS_INFO
+Syarat khusus bagi pengembang perumahan yang mau ajukan PKKPR apa aja?;REQUIREMENTS_INFO
+Syarat mengurus tata ruang untuk kegiatan sosial atau tempat ibadah apa aja?;REQUIREMENTS_INFO
+Dokumen yang harus diunggah saat mengajukan KKPR apa saja?;REQUIREMENTS_INFO
+Apakah wajib ada titik koordinat geografis untuk mengecek status zonasi lahan?;REQUIREMENTS_INFO
+Bagaimana ketentuan gambar denah lokasi yang diminta untuk syarat KRK?;REQUIREMENTS_INFO
+Persyaratan bikin Keterangan Rencana Kota (KRK) apa aja ya?;REQUIREMENTS_INFO
+Dokumen apa saja yang harus disiapkan untuk pengajuan PKKPR?;REQUIREMENTS_INFO
+Dokumen yg disiapin buat PKKPR apa aja gan?;REQUIREMENTS_INFO
+Spill syarat pengajuan PKKPR dong min.;REQUIREMENTS_INFO
+Mau nanya dong, kalau mau bikin izin tata ruang butuh berkas apa aja?;REQUIREMENTS_INFO
+Apakah bukti lunas PBB tahun terakhir jadi syarat wajib ngurus KRK?;REQUIREMENTS_INFO
+Bagaimana persyaratan mengajukan permohonan informasi tata ruang?;REQUIREMENTS_INFO
+Dokumen apa yang diperlukan untuk konfirmasi kesesuaian kegiatan pemanfaatan ruang?;REQUIREMENTS_INFO
+Syarat mengajukan KKPR berusaha lewat OSS apa aja ya?;REQUIREMENTS_INFO
+Apa saja dokumen yang diperlukan untuk mengurus KKPR?;REQUIREMENTS_INFO
+Dokumen apa yang harus disiapkan sebelum mengajukan permohonan?;REQUIREMENTS_INFO
+Saya ingin tahu tahapan pengurusan dokumen tata ruang.;REQUIREMENTS_INFO
+Persyaratan apa yang harus dipenuhi untuk mengajukan KKPR?;REQUIREMENTS_INFO
+Saya mau tahu syarat mengurus KKPR;REQUIREMENTS_INFO
+Tolong informasikan dokumen yang harus dilampirkan untuk PBG;REQUIREMENTS_INFO
+Saya ingin mengetahui persyaratan pemeriksaan zonasi;REQUIREMENTS_INFO
+Mohon daftar syarat pengajuan KRK;REQUIREMENTS_INFO
+Saya mau cek kelengkapan berkas untuk izin tata ruang;REQUIREMENTS_INFO
+Tolong sebutkan syarat teknis yang wajib dibawa;REQUIREMENTS_INFO
+Saya ingin tahu dokumen untuk pemohon badan hukum;REQUIREMENTS_INFO
+Mohon penjelasan syarat site plan untuk pengajuan ini;REQUIREMENTS_INFO
+Saya mau urus ijin gudang dokumennya apa saja;REQUIREMENTS_INFO
+Tolong informasikan prosedur dan syarat PKKPR;REQUIREMENTS_INFO

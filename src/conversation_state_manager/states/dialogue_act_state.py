@@ -158,6 +158,52 @@ class DialogueActState(BaseState):
             result["action"] = "ASK_KNOWLEDGE"
             result["reason"] = "side_question_guardrail"
 
+        # Fragmen lokasi tanpa kata kelas/zona ("lokasinya di
+        # Jalan Cemara") bukan pertanyaan kelas jalan, walau
+        # classifier yakin. Perlakukan sebagai calon lokasi:
+        # action UNCLEAR membawa ke jalur penyelamat kamus,
+        # yang bertanya kegiatannya apa.
+        if (
+            not context.get("active_intent")
+            and interpretation.get("intent") == "ROAD_CLASS_CHECK"
+            and not any(
+                word in lowered
+                for word in (
+                    "kelas", "fungsi", "arteri", "kolektor",
+                    "lokal", "lingkungan",
+                )
+            )
+        ):
+            result["action"] = "UNCLEAR"
+            result["reason"] = "location_fragment_guardrail"
+            execution_context.set_context_value(
+                "interpretation",
+                {
+                    **interpretation,
+                    "status": "NEEDS_CLARIFICATION",
+                },
+            )
+
+        # Lokasi disebut sebelum ada tugas ("lokasinya di
+        # Jalan Cemara Barat" sebagai pesan pertama): simpan
+        # sebagai calon lokasi supaya giliran berikutnya
+        # ("mau bangun rumah") tidak ditanya lokasi lagi.
+        if not context.get("active_intent"):
+            import re as _re
+            match = _re.search(
+                r"\b((?:jalan|jl\.?|gang|gg\.?)\s+"
+                r"[A-Za-z][A-Za-z ]*?)(?:\s+\d+)?\s*[.!?]*$",
+                text.strip(),
+                _re.IGNORECASE,
+            )
+            if match and result.get("action") in (
+                "NEW_REQUEST", "UNCLEAR", "ADD_INFORMATION",
+            ):
+                execution_context.set_context_value(
+                    "pending_location",
+                    match.group(1).strip().title(),
+                )
+
         # Topik jalan buntu (biaya, petugas manusia/komplain,
         # luar Medan, kirim lokasi) belum punya intent/state
         # sendiri dan sering salah baca classifier. Arahkan
@@ -197,6 +243,16 @@ class DialogueActState(BaseState):
                     lowered.index(marker) + len(marker) :
                 ].strip(" ,.!?")
                 break
+        if pending_question is None and any(
+            phrase in lowered
+            for phrase in (
+                "perlu izin apa", "izin apa saja",
+                "syaratnya apa", "persyaratannya apa",
+            )
+        ) and interpretation.get("intent") in task_intents:
+            # "mau buka warung di Jalan Asia, perlu izin apa
+            # saja?": bagian izinnya diakui, bukan dibuang.
+            pending_question = "pertanyaan izin/persyaratan"
         if pending_question is None and text.count("?") >= 2:
             pending_question = text.split("?", 1)[1].strip()
         if pending_question:
@@ -251,6 +307,11 @@ class DialogueActState(BaseState):
         context = execution_context.context or {}
         interpretation = context.get("interpretation") or {}
         intent = interpretation.get("intent")
+        text = (
+            (execution_context.current_message or {}).get("text")
+            or ""
+        )
+        lowered = text.lower()
 
         # Jawaban konfirmasi yang tidak berdiri sendiri
         # ("ya bang") tidak tertangkap recognizer; pola
@@ -259,6 +320,16 @@ class DialogueActState(BaseState):
         # Koreksi penghapusan saat rangkuman menunggu:
         # "hilangkan rumah saya di lokasi cuma jalan gagak 23"
         # adalah koreksi, bukan tambahan informasi.
+        if question.get("type") == "confirmation" and any(
+            phrase in lowered
+            for phrase in (
+                "ya benar", "iya benar", "sudah benar",
+                "betul sekali", "ya lanjut", "lanjut saja",
+            )
+        ):
+            # "Ya benar, lanjut saja" adalah konfirmasi,
+            # bukan koreksi, walau ada kata "saja".
+            return "CONFIRM"
         if question.get("type") == "confirmation" and any(
             word in lowered
             for word in (
@@ -277,9 +348,6 @@ class DialogueActState(BaseState):
                 return "CONFIRM"
             if "NEGATIVE_EXPRESSION" in categories:
                 return "REJECT"
-            text = (
-                execution_context.current_message or {}
-            ).get("text") or ""
             if any(
                 emoji in text
                 for emoji in ("👍", "👌", "✅", "✔", "☑")
@@ -294,7 +362,6 @@ class DialogueActState(BaseState):
             # Hanya untuk pesan pendek tanpa isi tugas baru,
             # supaya "lanjut bangun gudang di Jalan X" tidak
             # tertelan sebagai konfirmasi rangkuman lama.
-            lowered = text.lower()
             words = [
                 word.strip(".,;:!?()")
                 for word in lowered.split()

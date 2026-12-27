@@ -10,6 +10,7 @@ from conversation_state_manager.states.dialogue_act_state import (
 from conversation_state_manager.states.context_interpreter_state import (
     ContextInterpreterState,
 )
+from conversation_state_manager.states.dictionary_rescue_state import DictionaryRescueState
 from conversation_state_manager.states.intent_classification_state import (
     IntentClassificationState,
 )
@@ -31,6 +32,9 @@ from conversation_state_manager.states.general_subrouter_state import (
 )
 from conversation_state_manager.states.general_reply_demo_state import (
     GeneralReplyDemoState,
+)
+from conversation_state_manager.states.slot_dictionary_state import (
+    SlotDictionaryState,
 )
 from conversation_state_manager.states.slot_extractor_state import (
     SlotExtractorState,
@@ -75,11 +79,13 @@ def create_state_registry() -> StateRegistry:
     registry.register(QuestionSubrouterState)
     registry.register(GeneralSubrouterState)
     registry.register(GeneralReplyDemoState)
+    registry.register(SlotDictionaryState)
     registry.register(SlotExtractorState)
     registry.register(SlotQuestionState)
     registry.register(TaskConfirmState)
     registry.register(TaskExecuteState)
     registry.register(RejectHandlerState)
     registry.register(RouterReplyState)
+    registry.register(DictionaryRescueState)
 
     return registry

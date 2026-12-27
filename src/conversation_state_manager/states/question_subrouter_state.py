@@ -22,7 +22,7 @@ class QuestionSubrouterState(BaseState):
     name: ClassVar[str] = "Question Sub-router"
     description: ClassVar[str] = "Route question actions by intent."
     possible_next_states: ClassVar[list[str]] = [
-        "slot_extractor",
+        "slot_dictionary",
         "router_reply",
     ]
     parent: ClassVar[str | None] = "routing"
@@ -40,7 +40,7 @@ class QuestionSubrouterState(BaseState):
             and intent == "CASE_STATUS"
             and "application_number" not in filled
         ):
-            tujuan = "slot_extractor"
+            tujuan = "slot_dictionary"
         else:
             # knowledge_answer / status_answer belum ada.
             tujuan = "router_reply"

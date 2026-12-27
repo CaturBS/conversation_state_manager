@@ -22,7 +22,7 @@ class ReplyStream(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "status IN ('OPEN', 'COMPLETED')",
+            "status IN ('OPEN', 'PENDING', 'COMPLETED', 'FAILED')",
             name="ck_reply_streams_status",
         ),
         UniqueConstraint(

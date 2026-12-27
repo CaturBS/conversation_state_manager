@@ -62,6 +62,13 @@ class ReplyStreamRepository:
 
         return self.session.scalar(statement)
 
+    def get_pending_by_conversation(self, conversation_id):
+        statement = select(ReplyStream).where(
+            ReplyStream.conversation_id == conversation_id,
+            ReplyStream.status == "PENDING",
+        )
+        return self.session.scalar(statement)
+
     def get_by_reply_token(
         self,
         reply_token: str,
@@ -89,3 +96,8 @@ class ReplyStreamRepository:
         self.session.flush()
 
         return stream
+
+    def set_status(self, stream_id, status: str) -> None:
+        stream = self.session.get(ReplyStream, stream_id)
+        if stream is not None:
+            stream.status = status

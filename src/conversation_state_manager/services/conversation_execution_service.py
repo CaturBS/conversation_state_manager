@@ -289,6 +289,17 @@ class ConversationExecutionService:
                 # dan menampilkan bagian yang sudah ada.
                 if is_failed:
                     helpers.close_reply(execution_context)
+                    pending = context_after.get("_pending_retry") or {}
+                    context_after["_pending_retry"] = {
+                        "state_id": execution_record["state_id"],
+                        "since": pending.get(
+                            "since", completed_at.isoformat()
+                        ),
+                        "last_attempt_at": completed_at.isoformat(),
+                        "attempts": pending.get("attempts", 0) + 1,
+                    }
+                else:
+                    context_after.pop("_pending_retry", None)
 
                 # The state can create/update the waiting record while it runs,
                 # for example to persist the last message cursor. Ensure that a

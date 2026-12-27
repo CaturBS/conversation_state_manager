@@ -29,6 +29,38 @@
     {
       "expression": "assalamualaikum",
       "match_type": "WORD"
+    },
+    {
+      "expression": "halo dengan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "hallo dengan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat pagi dengan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat siang dengan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "selamat sore dengan",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ini dengan siapa",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "dengan siapa saya berbicara",
+      "match_type": "PHRASE"
+    },
+    {
+      "expression": "ini layanan apa",
+      "match_type": "PHRASE"
     }
   ]
 }

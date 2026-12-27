@@ -105,6 +105,19 @@ class DialogActRecognizer:
         patterns = self._patterns(payload, "CORRECTION_EXPRESSION")
         if patterns:
             return [self._build_dialog_act("CORRECT_INFORMATION", patterns)]
+        # Negasi lokasi: "bukan di Jalan Gatot Subroto bang,
+        # lokasinya di Jalan Setia Budi" adalah koreksi, dan
+        # lokasi yang benar adalah yang sesudah negasi.
+        text = payload["current_message"]["text"].lower()
+        location = self._patterns(payload, "LOCATION_FRAGMENT")
+        if location and (
+            "bukan di" in text or "bukan jalan" in text
+        ):
+            return [
+                self._build_dialog_act(
+                    "CORRECT_INFORMATION", location
+                )
+            ]
         return []
 
     def _recognize_new_request(self, payload):
@@ -116,6 +129,13 @@ class DialogActRecognizer:
                 self._build_dialog_act(
                     "NEW_REQUEST", request + permission + location
                 )
+            ]
+        # Lokasi disebut duluan sebelum kegiatannya:
+        # "lokasinya di Jalan Cemara Barat" sebagai pesan
+        # pertama adalah awal permintaan, bukan UNCLEAR.
+        if location and not self._has_active_task(payload):
+            return [
+                self._build_dialog_act("NEW_REQUEST", location)
             ]
         return []
 
