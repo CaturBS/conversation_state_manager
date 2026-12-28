@@ -346,6 +346,10 @@ class DialogueActState(BaseState):
             }
             if "AFFIRMATIVE_EXPRESSION" in categories:
                 return "CONFIRM"
+            # "bukan simpang selayang, tanjung rejo" adalah
+            # koreksi berisi pengganti, bukan penolakan polos.
+            if "bukan" in lowered and "," in lowered:
+                return "CORRECT_INFORMATION"
             if "NEGATIVE_EXPRESSION" in categories:
                 return "REJECT"
             if any(

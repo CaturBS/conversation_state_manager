@@ -32,9 +32,9 @@ class ViewerApp extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: themeModeNotifier,
       builder: (context, mode, _) => MaterialApp(
-        title: 'State Machine Viewer',
+        title: 'Demo Chatbot KRK',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+          colorScheme: ColorScheme.fromSeed(seedColor: Color.fromARGB(1, 154, 167, 196)),
           useMaterial3: true,
         ),
         darkTheme: ThemeData(
@@ -367,7 +367,7 @@ class _ViewerPageState extends State<ViewerPage> {
     // final double screenWidth = size.width;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('State Machine Viewer'),
+        title: const Text('Demo Chatbot KRK'),
         actions: [
           if (_selectedConversationId != null)
           TextButton.icon(
@@ -563,6 +563,12 @@ class _ViewerPageState extends State<ViewerPage> {
                               },
                               onSend: _sendChatMessage,
                               loading: _chatLoading,
+                              onRetry: () async {
+                                  final result = await _api.retryConversation(
+                                    _selectedConversationId!,
+                                  );
+                                  return result.ok ? null : result.errorText;
+                                },
                             )
                           else
                             const SizedBox.shrink(),
@@ -660,49 +666,6 @@ class _ViewerPageState extends State<ViewerPage> {
                                                 ],
                                               ),
                               ),
-                        // SizedBox(
-                        //   height: 400,
-                        //   child: Padding(
-                        //     padding: EdgeInsets.all(20),
-                        //       child: Row(
-                        //         children: [
-                        //
-                        //           Expanded(
-                        //             flex: 1,
-                        //             child: _conversationInfo==null || _isBusyChangeConversation?
-                        //             Text("Conversation Info"):
-                        //             _makeScroll(
-                        //               JsonTreeView(
-                        //                 value: _conversationInfo,
-                        //               ),
-                        //             ),
-                        //           ),
-                        //
-                        //           Expanded(
-                        //             flex: 1,
-                        //             child: _conversationInfo==null || _isBusyChangeConversation?Text("Messsage"):_makeScroll(JsonTreeView(value: _messages)),
-                        //           ),
-                        //
-                        //           Expanded(
-                        //             flex: 1,
-                        //             child: _conversationInfo==null || _isBusyChangeConversation?Text("Api Calls"):_makeScroll(JsonTreeView(value: _history)),
-                        //           ),
-                        //         ],
-                        //       ),
-                        //     ),
-                        //   ),
-
-
-                        // Expanded(
-                        //   child: ListView.builder(
-                        //     physics: NeverScrollableScrollPhysics(),
-                        //     shrinkWrap: true,
-                        //     itemCount: _states.length,
-                        //     itemBuilder: (context,index){
-                        //       return Text(_states[index].id + " -> "+_states[index].possibleNextStates.toString());
-                        //     },
-                        //   ),
-                        // ),
                             ],
                           ),
                         ),

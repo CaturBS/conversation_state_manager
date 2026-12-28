@@ -48,6 +48,31 @@ class SlotDictionaryState(BaseState):
             or ""
         )
         wanted = SLOT_WAJIB.get(intent, [])
+        lowered = text.lower()
+
+        # Koreksi lokasi: bagian sesudah "bukan/hapus" sampai
+        # koma atau "tapi" adalah lokasi lama yang ditolak.
+        # Bagian itu jangan dikirim ke kamus, karena kamus
+        # bisa memilihnya lagi (mis. "simpang selayang" lebih
+        # panjang dari penggantinya "tanjung rejo"). Yang
+        # dikirim hanya teks sebelum penolakan + penggantinya.
+        extract_text = text
+        negated = ""
+        if "location" in filled:
+            for marker in ("bukan ", "hapus "):
+                if marker not in lowered:
+                    continue
+                before, _, tail = lowered.partition(marker)
+                cut = len(tail)
+                rest = ""
+                for separator in (",", " tapi ", " melainkan "):
+                    index = tail.find(separator)
+                    if 0 <= index < cut:
+                        cut = index
+                        rest = tail[index + len(separator):]
+                negated = tail[:cut]
+                extract_text = (before + rest).strip()
+                break
 
         # Kamus tidak menjawab = kegagalan infrastruktur:
         # biarkan exception naik supaya percakapan FAILED
@@ -55,14 +80,49 @@ class SlotDictionaryState(BaseState):
         # seolah user belum menyebutnya. Kamus menjawab
         # tapi tidak ketemu tetap lanjut seperti biasa.
         found = {}
-        result = slot_dictionary.extract(text, wanted)
+        result = slot_dictionary.extract(extract_text, wanted)
         for slot, candidate in (
             result.get("results") or {}
         ).items():
             if candidate.get("score", 0) >= STRONG_SCORE:
                 found[slot] = candidate["name"]
 
+        # Negasi lokasi: "bukan/hapus simpang selayang" membuang
+        # bagian itu dari lokasi tersimpan, bukan menggabungnya.
+        removed = []
+        if "location" in filled and any(
+            word in lowered
+            for word in ("bukan", "hapus", "ralat")
+        ):
+            parts = [
+                part.strip()
+                for part in filled["location"].split(",")
+            ]
+            # Bagian yang disebut sesudah bukan/hapus dibuang;
+            # sisanya dipertahankan.
+            removed = [
+                part for part in parts
+                if part.lower() in negated
+                or ("bukan " + part.lower()) in lowered
+                or ("hapus " + part.lower()) in lowered
+            ]
+            kept = [p for p in parts if p not in removed]
+            if kept:
+                filled["location"] = ", ".join(kept)
+            else:
+                # Semua bagian dibuang: lokasi lama harus hilang
+                # walau kamus menemukan nama yang sama di kalimat
+                # penolakannya. Pengganti dari kamus (kalau ada)
+                # mengisi lagi di loop bawah.
+                filled.pop("location", None)
+            if action == "CORRECT_INFORMATION" or removed:
+                action = "CORRECT_INFORMATION"
+
         for slot, value in found.items():
+            if slot == "location" and value.lower() in [
+                part.lower() for part in removed
+            ]:
+                continue
             if slot not in filled or action == "CORRECT_INFORMATION":
                 filled[slot] = value
             elif slot == "location" and action in (

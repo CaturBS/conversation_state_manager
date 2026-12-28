@@ -15,6 +15,7 @@ class ChatPanel extends StatefulWidget {
     required this.suggestedChatId,
     required this.onBack,
     required this.onSend,
+    this.onRetry,
     this.loading = false,
   });
 
@@ -31,6 +32,9 @@ class ChatPanel extends StatefulWidget {
 
   /// Kirim pesan; kembalikan pesan error, atau null kalau berhasil.
   final Future<String?> Function(int chatId, String text) onSend;
+
+  /// Retry manual; hanya diisi induk saat status FAILED.
+  final Future<String?> Function()? onRetry;
 
   /// Transcript sedang dimuat: tampilkan shimmer, bukan
   /// tulisan "belum ada pesan".
@@ -122,6 +126,16 @@ class _ChatPanelState extends State<ChatPanel> {
                 ),
               ),
             ),
+            if (widget.onRetry != null)
+              FilledButton.tonalIcon(
+                onPressed: () async {
+                  final error = await widget.onRetry!();
+                  if (!mounted) return;
+                  setState(() => _error = error);
+                },
+                icon: const Icon(Icons.refresh),
+                label: const Text('Coba lagi'),
+              ),
           ],
         ),
         const Divider(),
