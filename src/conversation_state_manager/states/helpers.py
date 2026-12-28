@@ -155,6 +155,11 @@ def send_reply(execution_context, text: str, close: bool = True) -> bool:
     # dipindah jadi paragraf sendiri di bawah, bersama
     # keterangan bahwa jawaban resminya nanti ditangani
     # engine. Viewer menampilkannya sebagai subtitle.
+    try:
+        from conversation_state_manager.version import APP_VERSION
+        text = text.rstrip() + f"\n\n_Versi {APP_VERSION}_"
+    except Exception:
+        pass
     if text.startswith("**[demo]**"):
         text = text[len("**[demo]**"):].strip()
         if "engine" not in text:

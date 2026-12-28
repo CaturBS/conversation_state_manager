@@ -48,7 +48,10 @@ class DictionaryRescueState(BaseState):
         # sebagai FAILED pending, bukan fallback diam-diam.
         found = {}
         result = slot_dictionary.extract(
-            text, ["location", "activity_type"]
+            text,
+            ["location", "location_b", "activity_type"]
+            if "bandingkan" in text.lower()
+            else ["location", "activity_type"],
         )
         for slot, candidate in (
             result.get("results") or {}

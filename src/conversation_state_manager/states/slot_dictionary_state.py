@@ -47,7 +47,9 @@ class SlotDictionaryState(BaseState):
             (execution_context.current_message or {}).get("text")
             or ""
         )
-        wanted = SLOT_WAJIB.get(intent, [])
+        wanted = list(SLOT_WAJIB.get(intent, []))
+        if "bandingkan" in text.lower() and "location" in wanted:
+            wanted.append("location_b")
         lowered = text.lower()
 
         # Koreksi lokasi: bagian sesudah "bukan/hapus" sampai

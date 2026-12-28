@@ -271,9 +271,16 @@ Widget _messageText(BuildContext context, String raw, bool isUser) {
   if (isUser) return SelectableText(raw);
   var text = raw.trim();
   String? note;
+  String? versi;
   if (text.startsWith('**[demo]**')) {
     text = text.substring('**[demo]**'.length).trim();
     note = 'Demo — jawaban sementara.';
+  }
+  final versiAt = text.indexOf('_Versi ');
+  if (versiAt >= 0) {
+    final versiNote = text.substring(versiAt).replaceAll('_', '').trim();
+    text = text.substring(0, versiAt).trim();
+    versi = versiNote;
   }
   final demoAt = text.indexOf('_Demo —');
   if (demoAt >= 0) {
@@ -294,20 +301,33 @@ Widget _messageText(BuildContext context, String raw, bool isUser) {
   }
   text = text.replaceAll('**', '');
   final theme = Theme.of(context);
-  if (note == null) return SelectableText(text);
+  if (note == null && versi == null) return SelectableText(text);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
       SelectableText(text),
       const SizedBox(height: 8),
-      SelectableText(
-        note,
+      if (note != null)
+        SelectableText(
+          note,
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
-          fontStyle: FontStyle.italic,
+            fontStyle: FontStyle.italic,
+          ),
         ),
-      ),
+      if (versi != null) ...[
+        const SizedBox(height: 6),
+        Align(
+          alignment: Alignment.bottomRight,
+          child: Text(
+            versi,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
+            ),
+          ),
+        ),
+      ],
     ],
   );
 }
