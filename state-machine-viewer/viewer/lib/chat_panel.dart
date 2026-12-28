@@ -15,6 +15,7 @@ class ChatPanel extends StatefulWidget {
     required this.suggestedChatId,
     required this.onBack,
     required this.onSend,
+    this.onRetry,
     this.loading = false,
   });
 
@@ -31,6 +32,9 @@ class ChatPanel extends StatefulWidget {
 
   /// Kirim pesan; kembalikan pesan error, atau null kalau berhasil.
   final Future<String?> Function(int chatId, String text) onSend;
+
+  /// Retry manual; hanya diisi induk saat status FAILED.
+  final Future<String?> Function()? onRetry;
 
   /// Transcript sedang dimuat: tampilkan shimmer, bukan
   /// tulisan "belum ada pesan".
@@ -122,6 +126,16 @@ class _ChatPanelState extends State<ChatPanel> {
                 ),
               ),
             ),
+            if (widget.onRetry != null)
+              FilledButton.tonalIcon(
+                onPressed: () async {
+                  final error = await widget.onRetry!();
+                  if (!mounted) return;
+                  setState(() => _error = error);
+                },
+                icon: const Icon(Icons.refresh),
+                label: const Text('Coba lagi'),
+              ),
           ],
         ),
         const Divider(),
@@ -257,9 +271,16 @@ Widget _messageText(BuildContext context, String raw, bool isUser) {
   if (isUser) return SelectableText(raw);
   var text = raw.trim();
   String? note;
+  String? versi;
   if (text.startsWith('**[demo]**')) {
     text = text.substring('**[demo]**'.length).trim();
     note = 'Demo — jawaban sementara.';
+  }
+  final versiAt = text.indexOf('_Versi ');
+  if (versiAt >= 0) {
+    final versiNote = text.substring(versiAt).replaceAll('_', '').trim();
+    text = text.substring(0, versiAt).trim();
+    versi = versiNote;
   }
   final demoAt = text.indexOf('_Demo —');
   if (demoAt >= 0) {
@@ -280,20 +301,33 @@ Widget _messageText(BuildContext context, String raw, bool isUser) {
   }
   text = text.replaceAll('**', '');
   final theme = Theme.of(context);
-  if (note == null) return SelectableText(text);
+  if (note == null && versi == null) return SelectableText(text);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
       SelectableText(text),
       const SizedBox(height: 8),
-      SelectableText(
-        note,
+      if (note != null)
+        SelectableText(
+          note,
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
-          fontStyle: FontStyle.italic,
+            fontStyle: FontStyle.italic,
+          ),
         ),
-      ),
+      if (versi != null) ...[
+        const SizedBox(height: 6),
+        Align(
+          alignment: Alignment.bottomRight,
+          child: Text(
+            versi,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
+            ),
+          ),
+        ),
+      ],
     ],
   );
 }

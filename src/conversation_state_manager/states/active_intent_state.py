@@ -18,7 +18,7 @@ from conversation_state_manager.enums.execution_result import (
 from conversation_state_manager.states.base import BaseState, StateOutcome
 
 # Intent yang bukan tugas: tidak pernah jadi active_intent.
-NON_TASK_INTENTS = ("REQUIREMENTS_INFO", "SMALL_TALK", "OUT_OF_SCOPE")
+NON_TASK_INTENTS = ("SMALL_TALK", "OUT_OF_SCOPE")
 
 # Action melanjutkan tugas yang sama: active_intent dipertahankan.
 CONTINUING_ACTIONS = (

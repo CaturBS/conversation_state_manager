@@ -104,6 +104,10 @@ class ApiClient {
 
   Future<ApiResult> coordinatorInfo() => _get('/coordinator');
 
+  /// Retry manual percakapan FAILED pending.
+  Future<ApiResult> retryConversation(String id) =>
+      _post('/conversations/$id/retry');
+
   /// Record panggilan service untuk halaman tersendiri.
   /// Filter opsional per service dan per conversation.
   Future<ApiResult> listApiCalls({

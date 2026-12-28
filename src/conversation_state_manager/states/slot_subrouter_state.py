@@ -19,6 +19,7 @@ SLOT_WAJIB = {
     "ZONE_INFO": ["location"],
     "ROAD_CLASS_CHECK": ["road_name"],
     "CASE_STATUS": ["application_number"],
+    "REQUIREMENTS_INFO": ["activity_type"],
 }
 
 

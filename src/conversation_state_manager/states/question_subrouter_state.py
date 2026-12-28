@@ -39,6 +39,9 @@ class QuestionSubrouterState(BaseState):
             action == "ASK_STATUS"
             and intent == "CASE_STATUS"
             and "application_number" not in filled
+        ) or (
+            intent == "REQUIREMENTS_INFO"
+            and "activity_type" not in filled
         ):
             tujuan = "slot_dictionary"
         else:
