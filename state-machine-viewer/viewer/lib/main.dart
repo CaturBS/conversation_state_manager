@@ -1,13 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter/semantics.dart';
+import 'package:listen/src/listen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:state_machine_viewer/dag_view.dart';
 import 'package:state_machine_viewer/expandable_sub_graph_view.dart';
 import 'package:state_machine_viewer/json_tree.dart';
+import 'package:state_machine_viewer/models/history_entry.dart';
 import 'package:state_machine_viewer/state_diagram.dart';
-import 'package:state_machine_viewer/state_meta.dart';
+import 'package:state_machine_viewer/models/state_meta.dart';
+import 'package:state_machine_viewer/state_info_panel.dart';
 import 'package:state_machine_viewer/subsystem_graph.dart';
+import 'package:state_machine_viewer/widgets/list_shimmer_row.dart';
+import 'package:state_machine_viewer/widgets/state_context_diff_viewer.dart';
 
 import 'api.dart';
 import 'chat_panel.dart';
@@ -34,7 +39,8 @@ class ViewerApp extends StatelessWidget {
       builder: (context, mode, _) => MaterialApp(
         title: 'Demo Chatbot KRK',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Color.fromARGB(1, 154, 167, 196)),
+          colorScheme:
+              ColorScheme.fromSeed(seedColor: Color.fromARGB(1, 154, 167, 196)),
           useMaterial3: true,
         ),
         darkTheme: ThemeData(
@@ -58,10 +64,45 @@ class ViewerPage extends StatefulWidget {
   State<ViewerPage> createState() => _ViewerPageState();
 }
 
+class _ConversationData {
+  List<StateMeta>? states;
+  List<HistoryEntry>? history;
+  int selectedChatId;
+  String title;
+  List<Map<String, dynamic>> items;
+  String conversationId;
+  int updateCount;
+  _ConversationData(
+      {required this.states,
+        required this.history,
+        required this.selectedChatId,
+        required this.title,
+        required this.items,
+        required this.conversationId,
+        this.updateCount = 0,
+      });
+}
 class _ViewerPageState extends State<ViewerPage> {
   final ApiClient _api = ApiClient();
+  Map<String, _ConversationData> _conversationDataMap = {};
+
+  void _keepConversationDataMap(String selectedConversationId) {
+    const maxEntries = 5;
+    while (_conversationDataMap.length > maxEntries) {
+      String? oldestId;
+      for (final id in _conversationDataMap.keys) {
+        if (id != selectedConversationId) {
+          oldestId = id;
+          break;
+        }
+      }
+      if (oldestId == null) break;
+      _conversationDataMap.remove(oldestId);
+    }
+  }
 
   StreamSubscription<Map<String, dynamic>>? _eventSubscription;
+
 
   /// ID sesi stream viewer dari event stream_opened. Dipakai REST
   /// pengatur conversation aktif; null sebelum stream tersambung.
@@ -78,7 +119,7 @@ class _ViewerPageState extends State<ViewerPage> {
   Map<String, dynamic>? _conversationInfo;
 
   List<Map<String, dynamic>> _messages = [];
-  List<Map<String, dynamic>> _history = [];
+  List<HistoryEntry> _history = [];
   List<Map<String, dynamic>> _apiCalls = [];
 
   bool _showChat = false;
@@ -94,6 +135,77 @@ class _ViewerPageState extends State<ViewerPage> {
   List<Map<String, dynamic>> _chatItems = [];
   Map<String, dynamic> _latestContext = {};
   String? _lastReplyText;
+  ChatPanel? _chatPanel;
+
+  int _selectedChatId = -1;
+
+  final TextEditingController _textController = TextEditingController();
+  final TextEditingController _chatIdController = TextEditingController();
+  ValueNotifier<_ConversationData> _conversationDataNotifier = ValueNotifier(
+  _ConversationData(
+    items: [],
+    title: "_selectedTitle",
+    conversationId: "na",
+    history: [],
+    states: [],
+    selectedChatId: -1,
+  ));
+
+  ValueNotifier<int> _stackNotifier = ValueNotifier(0);
+
+  ScrollController _scrollController = ScrollController();
+  ValueListenableBuilder<_ConversationData> _makeChatBuilder(){
+    return ValueListenableBuilder<_ConversationData>(
+      valueListenable: _conversationDataNotifier,
+      builder: (context, data,_){
+        if (data.conversationId == "NA"){
+          return const Column(
+            children: [
+              ListShimmerRow(),
+              ListShimmerRow(),
+              Divider(),
+              ListShimmerRow(),
+              ListShimmerRow(),
+              ListShimmerRow(),
+              ListShimmerRow(),
+              ListShimmerRow(),
+              ListShimmerRow(),
+              ListShimmerRow(),
+            ],
+          );
+        }
+        ChatPanel chatPanel = ChatPanel(
+          key: ValueKey("${data.conversationId}_${data.updateCount}"),
+          title: data.title,
+          items: data.items,
+          states: _states,
+          textController: _textController,
+          chatIdController: _chatIdController,
+          suggestedChatId: _suggestedChatId,
+          conversationId: data.conversationId ?? "na",
+          scrollController: _scrollController,
+          onBack: () {
+            _stackNotifier.value = 0;
+          },
+          history: data.history!,
+          onSend: _sendChatMessage,
+          onChatSelect: (chatId){
+            _selectedChatId=chatId;
+
+          },
+          onRetry:  () async {
+            final result = await _api.retryConversation(
+              _selectedConversationId!,
+            );
+            return result.ok ? null : result.errorText;
+          },
+        );
+        _chatPanel = chatPanel;
+        return chatPanel;
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -120,8 +232,7 @@ class _ViewerPageState extends State<ViewerPage> {
       if (result.ok) {
         _conversations = [
           ..._conversations,
-          for (final c
-              in (result.asMap['conversations'] as List? ?? []))
+          for (final c in (result.asMap['conversations'] as List? ?? []))
             c as Map<String, dynamic>,
         ];
         _hasMore = result.asMap['has_more'] == true;
@@ -129,33 +240,15 @@ class _ViewerPageState extends State<ViewerPage> {
     });
   }
 
-  Widget _makeScroll(Widget contentWidget){
-    ScrollController _rawScrollBallController = ScrollController();
-    return Padding(
-      padding: EdgeInsets.all(10),
-      child: RawScrollbar(
-          controller: _rawScrollBallController,
-          thickness: 12,
-          thumbVisibility: true,
-          trackVisibility: true,
-          thumbColor: Theme.of(context).colorScheme.tertiary,
-          trackColor: Theme.of(context).colorScheme.tertiaryContainer,
-          child: SingleChildScrollView(
-            child: contentWidget,
-          )
-      ),
-    );
-  }
 
-  void _refreshAll() async{
+  void _refreshAll() async {
     final statesResult = await _api.getStates();
-    final conversationsResult = await _api.listConversations(
-        q: _searchQuery.trim());
+    final conversationsResult =
+        await _api.listConversations(q: _searchQuery.trim());
     final coordinatorResult = await _api.coordinatorInfo();
 
     if (!mounted) return;
     setState(() {
-
       if (statesResult.ok) {
         _states = [
           for (final s in (statesResult.asMap['states'] as List? ?? []))
@@ -166,12 +259,10 @@ class _ViewerPageState extends State<ViewerPage> {
       if (conversationsResult.ok) {
         _conversations = [
           for (final c
-          in (conversationsResult.asMap['conversations'] as List? ??
-              []))
+              in (conversationsResult.asMap['conversations'] as List? ?? []))
             c as Map<String, dynamic>,
         ];
-        _hasMore =
-            conversationsResult.asMap['has_more'] == true;
+        _hasMore = conversationsResult.asMap['has_more'] == true;
         _conversationListIsLoaded = true;
       }
 
@@ -181,34 +272,42 @@ class _ViewerPageState extends State<ViewerPage> {
     });
   }
 
-  void _setConversationId(String conversationId) async{
+  void _setConversationId(String? conversationId) async {
+    if (conversationId == null) return;
     if (_streamId != null) {
+
+      _ConversationData? conversationData = _conversationDataMap[conversationId];
+      _conversationDataNotifier.value = conversationData ?? _ConversationData(
+          states: [], history: [], selectedChatId: -1, title: 'title', items: [], conversationId: "NA");
       await _api.setActiveConversation(_streamId!, conversationId);
       setState(() {
         _selectedConversationId = conversationId;
       });
-      _refreshConversation();
+      await _refreshConversation(conversationId=conversationId);
+      conversationData = _conversationDataMap![conversationId!]!;
+      _conversationDataNotifier.value = conversationData;
     }
   }
 
-  void _refreshConversation() async {
-    if (_selectedConversationId == null) {
+  Future<void> _refreshConversation(String? conversationId, {bool updateChat = false}) async {
+    if (conversationId == null) {
       setState(() {
         _conversationInfo = null;
         _messages = [];
         _history = [];
       });
       return;
-    };
+    }
+    ;
     setState(() => _chatLoading = true);
-    ApiResult conversationResult = await _api.getConversation(_selectedConversationId!);
+    ApiResult conversationResult =
+        await _api.getConversation(_selectedConversationId!);
     ApiResult messageResult = await _api.getMessages(_selectedConversationId!);
     ApiResult historyResult = await _api.getHistory(_selectedConversationId!);
     ApiResult listApi = await _api.listApiCalls(
       conversationId: _selectedConversationId,
     );
     ApiResult chatResult = await _api.getChat(_selectedConversationId!);
-    print(listApi.asMap);
     setState(() {
       _chatLoading = false;
       if (conversationResult.ok) {
@@ -223,8 +322,7 @@ class _ViewerPageState extends State<ViewerPage> {
       if (historyResult.ok) {
         _history = [
           for (final h in (historyResult.asMap['history'] as List? ?? []))
-            h as Map<String, dynamic>,
-
+            HistoryEntry.fromJson(h as Map<String, dynamic>),
         ];
       }
       if (chatResult.ok) {
@@ -234,8 +332,7 @@ class _ViewerPageState extends State<ViewerPage> {
         ];
       }
       if (_conversationInfo?['context'] is Map<String, dynamic>) {
-        _latestContext =
-            _conversationInfo!['context'] as Map<String, dynamic>;
+        _latestContext = _conversationInfo!['context'] as Map<String, dynamic>;
       }
       if (listApi.ok) {
         _apiCalls = [
@@ -243,15 +340,54 @@ class _ViewerPageState extends State<ViewerPage> {
             ap as Map<String, dynamic>,
         ];
       }
+      _selectedChatId = -1;
+      _isBusyChangeConversation = false;
     });
-    _isBusyChangeConversation =false;
+    List<HistoryEntry> history = historyResult.ok?[
+      for (final h in (historyResult.asMap['history'] as List? ?? []))
+        HistoryEntry.fromJson(h as Map<String, dynamic>),
+    ]:[];
+
+    Map<String,dynamic>? convInfo =
+        _conversations.where((el)=>el['conversation_id']==conversationId).firstOrNull;
+    List<Map<String, dynamic>> chatItems = [
+      for (final item in (chatResult.asMap['items'] as List? ?? []))
+        item as Map<String, dynamic>,
+    ];
+    String title = convInfo != null ?convInfo['title']:'tanpa judul';
+    _ConversationData old = _conversationDataMap[conversationId] ?? _ConversationData(
+      conversationId: conversationId,
+      states: _states,
+      history: history,
+      items: chatItems,
+      selectedChatId: -1,
+      title: title,
+    );
+    int updateCount = old.updateCount + 1;
+    int selectedChatId = old.selectedChatId;
+    _ConversationData newConversationData = _ConversationData(
+      conversationId: conversationId,
+      states: _states,
+      history: history,
+      items: chatItems,
+      selectedChatId: selectedChatId,
+      title: title,
+      updateCount: updateCount,
+    );
+
+
+    _conversationDataMap[conversationId] = newConversationData;
+    _keepConversationDataMap(conversationId);
+    if (updateChat){
+      _ConversationData conversationData = _conversationDataMap![conversationId!]!;
+      _conversationDataNotifier.value = conversationData;
+    }
   }
 
   void _addConversation() async {
     final result = await _api.createConversation();
     if (!mounted || !result.ok) return;
-    final conversationId =
-        result.asMap['conversation_id'] as String?;
+    final conversationId = result.asMap['conversation_id'] as String?;
     if (conversationId == null) return;
     setState(() {
       _selectedConversationId = conversationId;
@@ -274,8 +410,21 @@ class _ViewerPageState extends State<ViewerPage> {
       text,
     );
     if (!result.ok) return result.errorText;
-    _refreshConversation();
-    return null;
+    await _refreshConversation(_selectedConversationId, updateChat: false);
+
+    _ConversationData conversationData = _conversationDataMap![_selectedConversationId!]!;
+    int count = conversationData.updateCount+1;
+    _ConversationData newConversationData = _ConversationData(
+      states: conversationData.states,
+      history: conversationData.history,
+      selectedChatId: conversationData.selectedChatId,
+      title: conversationData.title,
+      items: conversationData.items,
+      conversationId: conversationData.conversationId,
+      updateCount: count,
+    );
+    _conversationDataMap[_selectedConversationId!] = newConversationData;
+    _conversationDataNotifier.value = newConversationData;
   }
 
   int get _suggestedChatId {
@@ -284,13 +433,13 @@ class _ViewerPageState extends State<ViewerPage> {
       final chatId = item['chat_id'];
       if (chatId is int && chatId > last) last = chatId;
     }
+    _chatIdController.text = (last +1).toString();
     return last + 1;
   }
 
   String get _selectedTitle {
     for (final conversation in _conversations) {
-      if (conversation['conversation_id'] ==
-          _selectedConversationId) {
+      if (conversation['conversation_id'] == _selectedConversationId) {
         return '${conversation['title'] ?? 'Conversation'}';
       }
     }
@@ -299,65 +448,60 @@ class _ViewerPageState extends State<ViewerPage> {
 
   void _openViewerStream() {
     _eventSubscription?.cancel();
-    _eventSubscription = _api.viewerStream()
-      .listen(
-        (event){
-          if (!mounted) return;
-          switch (event['_event']){
-            case 'stream_opened':
-              _streamId = event['stream_id'] as String?;
-            case 'conversation_list_snapshot':
-            case 'conversation_list_changed':
-              _refreshAll();
-            case 'state_execution':
-              if (event['conversation_id'] == _selectedConversationId){
-                _refreshConversation();
-              }
-            case 'active_snapshot':
-              if (event['conversation_id'] == _selectedConversationId) {
-                setState(() {
-                  if (event['context'] is Map<String, dynamic>) {
-                    _latestContext =
-                        event['context'] as Map<String, dynamic>;
-                  }
-                  final lastReply = event['last_reply'];
-                  if (lastReply is Map) {
-                    _lastReplyText = lastReply['text'] as String?;
-                  }
-                });
-              }
-            case 'reply_sent':
-              if (event['conversation_id'] == _selectedConversationId) {
-                setState(() {
-                  if (event['context'] is Map<String, dynamic>) {
-                    _latestContext =
-                        event['context'] as Map<String, dynamic>;
-                  }
-                  _lastReplyText = event['text'] as String?;
-                });
-                _refreshConversation();
-              }
-            case 'active_conversation_changed':
+    _eventSubscription = _api.viewerStream().listen((event) {
+      if (!mounted) return;
+      switch (event['_event']) {
+        case 'stream_opened':
+          _streamId = event['stream_id'] as String?;
+        case 'conversation_list_snapshot':
+        case 'conversation_list_changed':
+          _refreshAll();
+        case 'state_execution':
+          if (event['conversation_id'] == _selectedConversationId) {
+            _refreshConversation(_selectedConversationId);
           }
-        },
-        onError:(_){
-          Future.delayed(const Duration(seconds: 2), () {
-            if (mounted) _openViewerStream();
-          });
-        },
-        onDone: (){
-          Future.delayed(const Duration(seconds: 2), () {
-            if (mounted) _openViewerStream();
-          });
-        }
-      );
+        case 'active_snapshot':
+          if (event['conversation_id'] == _selectedConversationId) {
+            setState(() {
+              if (event['context'] is Map<String, dynamic>) {
+                _latestContext = event['context'] as Map<String, dynamic>;
+              }
+              final lastReply = event['last_reply'];
+              if (lastReply is Map) {
+                _lastReplyText = lastReply['text'] as String?;
+              }
+            });
+          }
+        case 'reply_sent':
+          if (event['conversation_id'] == _selectedConversationId) {
+            setState(() {
+              if (event['context'] is Map<String, dynamic>) {
+                _latestContext = event['context'] as Map<String, dynamic>;
+              }
+              _lastReplyText = event['text'] as String?;
+            });
+            _refreshConversation(_selectedConversationId, updateChat: true);
+          }
+        case 'active_conversation_changed':
+      }
+    }, onError: (_) {
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) _openViewerStream();
+      });
+    }, onDone: () {
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) _openViewerStream();
+      });
+    });
   }
+
   @override
   void dispose() {
     super.dispose();
+    _chatIdController.dispose();
+    _scrollController.dispose();
+    _textController.dispose();
   }
-
-
 
   // -- UI -------------------------------------------------------------
 
@@ -369,25 +513,33 @@ class _ViewerPageState extends State<ViewerPage> {
       appBar: AppBar(
         title: const Text('Demo Chatbot KRK'),
         actions: [
-          if (_selectedConversationId != null)
           TextButton.icon(
-            onPressed: () =>
-                setState(() => _showDiagram = !_showDiagram),
-            icon: Icon(_showDiagram
-                ? Icons.account_tree
-                : Icons.account_tree_outlined),
-            label: Text(
-                _showDiagram ? 'Sembunyikan diagram' : 'Diagram'),
+            onPressed: () {
+              showDialog(context: context, builder: (context){
+                ScrollController? _scroll1Ctrrl = ScrollController();
+                return AlertDialog(
+                  title: Text("History"),
+                  content: SizedBox(
+                    width: 1100,
+                    height: 800,
+                    child: SingleChildScrollView(
+                      controller: _scroll1Ctrrl,
+                      scrollDirection: Axis.vertical,
+                      child: JsonTreeView(value: _history.map((el)=>el.toJson()).toList()),
+                    ),
+                  ),
+                );
+              });
+            },
+            icon: Icon(Icons.print),
+            label: Text('Show History'),
           ),
-          if (_selectedConversationId != null)
           TextButton.icon(
-            onPressed: () =>
-                setState(() => _showContext = !_showContext),
+            onPressed: () => setState(() => _showContext = !_showContext),
             icon: Icon(_showContext
                 ? Icons.data_object
                 : Icons.data_object_outlined),
-            label: Text(
-                _showContext ? 'Sembunyikan context' : 'Context'),
+            label: Text(_showContext ? 'Sembunyikan context' : 'Context'),
           ),
           IconButton(
             tooltip: 'Mode gelap/terang',
@@ -401,7 +553,7 @@ class _ViewerPageState extends State<ViewerPage> {
           ),
           IconButton(
             tooltip: 'Refresh sekarang',
-            onPressed: (){},
+            onPressed: () {},
             icon: const Icon(Icons.refresh),
           ),
         ],
@@ -416,7 +568,7 @@ class _ViewerPageState extends State<ViewerPage> {
                 leading: const Icon(Icons.error_outline),
                 actions: [
                   TextButton(
-                    onPressed: (){},
+                    onPressed: () {},
                     child: const Text('Coba lagi'),
                   ),
                 ],
@@ -425,290 +577,199 @@ class _ViewerPageState extends State<ViewerPage> {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final total = constraints.maxWidth;
-                  final chatWidth = _showDiagram && _showContext
-                      ? total /3
-                      : _showDiagram
-                          ? total *2/ 5
-                          : _showContext
-                              ? total *4/5
+                  final chatWidth = _showContext
+                              ? total * 4 / 5
                               : total;
                   return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    width: chatWidth,
-                    child: Padding(
-                      padding: EdgeInsets.all(8),
-                      child: IndexedStack(
-                        index: _showChat &&
-                                _selectedConversationId != null
-                            ? 1
-                            : 0,
-                        children: [
-                          Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  "Conversations",
-                                  style: TextStyle(
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              FilledButton.icon(
-                                onPressed: _addConversation,
-                                icon: const Icon(Icons.add),
-                                label: const Text(
-                                  'Tambah',
-                                ),
-                              ),
-                            ],
-                          ),
-                          Divider(),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 8),
-                            child: TextField(
-                              decoration: const InputDecoration(
-                                prefixIcon: Icon(Icons.search),
-                                hintText:
-                                    'Cari judul, state, status…',
-                                border: OutlineInputBorder(),
-                                isDense: true,
-                              ),
-                              onChanged: (v) {
-                                _searchQuery = v;
-                                _refreshAll();
-                              },
-                            ),
-                          ),
-                          if (_conversationListIsLoaded == false) CircularProgressIndicator(),
-                          if (_conversations.length==0) Text("No conversations data"),
-                          if (_conversations.length>0)
-                            Expanded(
-                              child: ListView.builder(
-                                    controller: _listScroll,
-                                    itemCount: _conversations.length +
-                                        (_loadingMore ? 3 : 0),
-                                    itemBuilder: (ctx,idx){
-                                      if (idx >=
-                                          _conversations.length) {
-                                        return const _ListShimmerRow();
-                                      }
-                                      var conversationDetail = _conversations[idx];
-                                      bool isSelected = false;
-                                      if (_selectedConversationId != null) {
-                                        isSelected = _selectedConversationId == conversationDetail['conversation_id'];
-                                      }
-                                      return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        width: chatWidth,
+                        child: Padding(
+                          padding: EdgeInsets.all(8),
+                          child: ValueListenableBuilder<int>(
+                            valueListenable: _stackNotifier,
+                            builder: (context, data, _){
+                              return IndexedStack(
+                                index: data,
+                                children: [
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
                                         children: [
-                                          ListTile(
-                                            title: Text(
-                                              conversationDetail['title'] ??
-                                                  '(tanpa judul)',
-                                              maxLines: 2,
-                                              softWrap: true,
-                                            ),
-                                            subtitle: Padding(
-                                              padding:
-                                                  const EdgeInsets.only(
-                                                      top: 4),
-                                              child: Text(
-                                                '${conversationDetail['current_state_id'] ?? '-'}'
-                                                ' · ${_relativeTime(conversationDetail['updated_at'])}',
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .onSurfaceVariant,
-                                                ),
+                                          Expanded(
+                                            child: Text(
+                                              "Conversations",
+                                              style: TextStyle(
+                                                fontSize: 22,
+                                                fontWeight: FontWeight.bold,
                                               ),
                                             ),
-                                            trailing: Chip(label: Text('${conversationDetail['status'] ?? '-'}')),
-                                            selected: isSelected,
-                                            selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
-                                            onTap: () async {
-                                              setState(() {
-                                                _isBusyChangeConversation = true;
-                                                _selectedConversationId = conversationDetail['conversation_id'];
-                                                _showChat = true;
-                                              });
-                                              _setConversationId(conversationDetail['conversation_id']);
+                                          ),
+                                          FilledButton.icon(
+                                            onPressed: _addConversation,
+                                            icon: const Icon(Icons.add),
+                                            label: const Text(
+                                              'Tambah',
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Divider(),
+                                      Padding(
+                                        padding:
+                                        const EdgeInsets.symmetric(vertical: 8),
+                                        child: TextField(
+                                          decoration: const InputDecoration(
+                                            prefixIcon: Icon(Icons.search),
+                                            hintText: 'Cari judul, state, status…',
+                                            border: OutlineInputBorder(),
+                                            isDense: true,
+                                          ),
+                                          onChanged: (v) {
+                                            _searchQuery = v;
+                                            _refreshAll();
+                                          },
+                                        ),
+                                      ),
+                                      if (_conversationListIsLoaded == false)
+                                        CircularProgressIndicator(),
+                                      if (_conversations.length == 0)
+                                        Text("No conversations data"),
+                                      if (_conversations.length > 0)
+                                        Expanded(
+                                          child: ListView.builder(
+                                            controller: _listScroll,
+                                            itemCount: _conversations.length +
+                                                (_loadingMore ? 3 : 0),
+                                            itemBuilder: (ctx, idx) {
+                                              if (idx >= _conversations.length) {
+                                                return const ListShimmerRow();
+                                              }
+                                              var conversationDetail =
+                                              _conversations[idx];
+                                              bool isSelected = false;
+                                              if (_selectedConversationId != null) {
+                                                isSelected =
+                                                    _selectedConversationId ==
+                                                        conversationDetail[
+                                                        'conversation_id'];
+                                              }
+                                              return Column(
+                                                children: [
+                                                  ListTile(
+                                                    title: Text(
+                                                      conversationDetail['title'] ??
+                                                          '(tanpa judul)',
+                                                      maxLines: 2,
+                                                      softWrap: true,
+                                                    ),
+                                                    subtitle: Padding(
+                                                      padding:
+                                                      const EdgeInsets.only(
+                                                          top: 4),
+                                                      child: Text(
+                                                        '${conversationDetail['current_state_id'] ?? '-'}'
+                                                            ' · ${_relativeTime(conversationDetail['updated_at'])}',
+                                                        style: TextStyle(
+                                                          fontSize: 12,
+                                                          color: Theme.of(context)
+                                                              .colorScheme
+                                                              .onSurfaceVariant,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    trailing: Chip(
+                                                        label: Text(
+                                                            '${conversationDetail['status'] ?? '-'}')),
+                                                    selected: isSelected,
+                                                    selectedTileColor:
+                                                    Theme.of(context)
+                                                        .colorScheme
+                                                        .primaryContainer,
+                                                    onTap: () async {
+                                                      setState(() {
+                                                        _isBusyChangeConversation =
+                                                        true;
+                                                        _selectedConversationId =
+                                                        conversationDetail[
+                                                        'conversation_id'];
+                                                        _showChat = true;
+                                                        _stackNotifier.value = 1;
+                                                      });
+                                                      _setConversationId(
+                                                          conversationDetail[
+                                                          'conversation_id']);
+                                                    },
+                                                  ),
+                                                  Divider(),
+                                                ],
+                                              );
                                             },
                                           ),
-                                          Divider(),
-                                        ],
+                                        ),
+                                    ],
+                                  ),
+                                  ValueListenableBuilder<_ConversationData>(
+                                    valueListenable: _conversationDataNotifier,
+                                    builder: (context, data,_){
+                                      if (data.conversationId == "NA"){
+                                        return const Column(
+                                          children: [
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                            Divider(),
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                            ListShimmerRow(),
+                                          ],
+                                        );
+                                      }
+                                      ChatPanel chatPanel = ChatPanel(
+                                        key: ValueKey("${data.conversationId}_${data.updateCount}"),
+                                        title: data.title,
+                                        items: data.items,
+                                        states: _states,
+                                        textController: _textController,
+                                        chatIdController: _chatIdController,
+                                        suggestedChatId: _suggestedChatId,
+                                        conversationId: data.conversationId ?? "na",
+                                        scrollController: _scrollController,
+                                        onBack: () {
+                                          _stackNotifier.value = 0;
+                                        },
+                                        history: data.history!,
+                                        onSend: _sendChatMessage,
+                                        onChatSelect: (chatId){
+                                          _selectedChatId=chatId;
+
+                                        },
+                                        onRetry:  () async {
+                                          final result = await _api.retryConversation(
+                                            _selectedConversationId!,
+                                          );
+                                          return result.ok ? null : result.errorText;
+                                        },
                                       );
+                                      _chatPanel = chatPanel;
+                                      return chatPanel;
                                     },
                                   ),
-                            ),
-
-                        ],
-                          ),
-                          if (_selectedConversationId != null)
-                            ChatPanel(
-                              title: _selectedTitle,
-                              items: _chatItems,
-                              suggestedChatId: _suggestedChatId,
-                              onBack: () {
-                                setState(() {
-                                  _showChat = false;
-                                });
-                              },
-                              onSend: _sendChatMessage,
-                              loading: _chatLoading,
-                              onRetry: () async {
-                                  final result = await _api.retryConversation(
-                                    _selectedConversationId!,
-                                  );
-                                  return result.ok ? null : result.errorText;
-                                },
-                            )
-                          else
-                            const SizedBox.shrink(),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (_showDiagram &&
-                            _selectedConversationId != null)
-                        Expanded(
-                          flex:2,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _selectedConversationId == null
-                                    ? Center(
-                                        child: Column(
-                                          mainAxisSize:
-                                              MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              Icons.forum_outlined,
-                                              size: 48,
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
-                                            ),
-                                            const SizedBox(height: 12),
-                                            const Text(
-                                              'Pilih conversation di kiri, '
-                                              'atau tambah baru untuk mulai.',
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              'Diagram state dan context '
-                                              'terakhir muncul di sini.',
-                                              style: TextStyle(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      )
-                                    : !_showDiagram
-                                        ? Center(
-                                            child: Column(
-                                              mainAxisSize:
-                                                  MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  Icons
-                                                      .account_tree_outlined,
-                                                  size: 48,
-                                                  color: Theme.of(
-                                                          context)
-                                                      .colorScheme
-                                                      .onSurfaceVariant,
-                                                ),
-                                                const SizedBox(
-                                                    height: 12),
-                                                const Text(
-                                                    'Diagram disembunyikan.'),
-                                                const SizedBox(
-                                                    height: 8),
-                                                FilledButton.tonalIcon(
-                                                  onPressed: () =>
-                                                      setState(() =>
-                                                          _showDiagram =
-                                                              true),
-                                                  icon: const Icon(Icons
-                                                      .visibility),
-                                                  label: const Text(
-                                                      'Tampilkan diagram'),
-                                                ),
-                                              ],
-                                            ),
-                                          )
-                                        : _states != null &&
-                                                _states.length > 0
-                                            ? _makeStateDiagram(
-                                                _states, _history)
-                                            : const Column(
-                                                children: [
-                                                  _ListShimmerRow(),
-                                                  _ListShimmerRow(),
-                                                  _ListShimmerRow(),
-                                                ],
-                                              ),
-                              ),
-                            ],
+                                ],
+                              );
+                            },
                           ),
                         ),
-                        if (_selectedConversationId != null &&
-                            _showContext)
-                          GestureDetector(
-                            behavior: HitTestBehavior.translucent,
-                            onHorizontalDragUpdate: (details) {
-                              setState(() {
-                                _contextWidth =
-                                    (_contextWidth - details.delta.dx)
-                                        .clamp(280, 560);
-                              });
-                            },
-                            child: Container(
-                              width: 8,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .outlineVariant,
-                            ),
-                          ),
-                        if (_selectedConversationId != null &&
-                            _showContext)
-                          SizedBox(
-                            width: _contextWidth,
-                            child: Padding(
-                              padding: EdgeInsets.all(8),
-                              child: ContextPanel(
-                                contextData: _latestContext,
-                                lastReplyText: _lastReplyText,
-                                currentStateId:
-                                _conversationInfo?[
-                                'current_state_id']
-                                as String?,
-                                onCollapse: () => setState(
-                                        () => _showContext = false),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  )
-                ],
+                      ),
+                    ],
                   );
                 },
               ),
@@ -727,88 +788,5 @@ class _ViewerPageState extends State<ViewerPage> {
     if (diff.inMinutes < 60) return '${diff.inMinutes} mnt lalu';
     if (diff.inHours < 24) return '${diff.inHours} jam lalu';
     return '${diff.inDays} hari lalu';
-  }
-
-  Widget _makeStateDiagram(List<StateMeta> states, List<Map<String, dynamic>> history) {
-    final data = StateDiagramData.fromHistory(history);
-    return LayoutBuilder(
-      builder: (context, constraints) => ClipRect(
-        clipBehavior: Clip.hardEdge,
-        child: SizedBox(
-          width: constraints.maxWidth,
-          height: constraints.maxHeight,
-          child: StateDiagram(
-      states: states,
-      currentStateId: data.currentStateId,
-      visitedStateIds: data.visitedStateIds,
-      executions: data.executions,
-          ),
-        ),
-      ),
-    );
-  }
-
-}
-
-/// Baris shimmer di bawah daftar saat halaman berikutnya dimuat.
-class _ListShimmerRow extends StatefulWidget {
-  const _ListShimmerRow();
-
-  @override
-  State<_ListShimmerRow> createState() => _ListShimmerRowState();
-}
-
-class _ListShimmerRowState extends State<_ListShimmerRow>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller =
-      AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final base = Theme.of(context)
-        .colorScheme
-        .surfaceContainerHighest;
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) => Opacity(
-        opacity: 0.35 + 0.4 * _controller.value,
-        child: child,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: 16, vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 14,
-              width: 220,
-              decoration: BoxDecoration(
-                color: base,
-                borderRadius: BorderRadius.circular(6),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Container(
-              height: 11,
-              width: 140,
-              decoration: BoxDecoration(
-                color: base,
-                borderRadius: BorderRadius.circular(6),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

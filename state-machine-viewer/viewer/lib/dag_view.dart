@@ -2,7 +2,7 @@ import 'package:graphview/GraphView.dart';
 import 'package:listen/src/listen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:state_machine_viewer/state_diagram.dart';
-import 'package:state_machine_viewer/state_meta.dart';
+import 'package:state_machine_viewer/models/state_meta.dart';
 
 class DagView extends StatelessWidget {
   final List<StateMeta> states;

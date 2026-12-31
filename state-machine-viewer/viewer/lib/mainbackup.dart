@@ -2,7 +2,7 @@ import 'dart:async';
 
 
 import 'package:material_ui/material_ui.dart';
-import 'package:state_machine_viewer/state_meta.dart';
+import 'package:state_machine_viewer/models/state_meta.dart';
 
 import 'api.dart';
 import 'json_tree.dart';
@@ -415,17 +415,17 @@ class _ViewerPageState extends State<ViewerPage> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 16),
-        _card(
-          title: 'Diagram state',
-          child: SizedBox(
-            height: 300,
-            child: StateDiagram(
-              states: _states,
-              currentStateId: detail?['current_state_id'] as String?,
-              visitedStateIds: visited,
-            ),
-          ),
-        ),
+        // _card(
+        //   title: 'Diagram state',
+        //   child: SizedBox(
+        //     height: 300,
+        //     child: StateDiagram(
+        //       states: _states,
+        //       currentStateId: detail?['current_state_id'] as String?,
+        //       visitedStateIds: visited,
+        //     ),
+        //   ),
+        // ),
         _card(title: 'Kirim pesan tes', child: _sendPanel()),
         _card(
           title: 'Context',

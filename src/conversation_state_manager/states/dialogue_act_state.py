@@ -289,6 +289,11 @@ class DialogueActState(BaseState):
             "CLOSING",
         ]
         found = {act.get("act") for act in acts}
+        # "yang medan selayang tidak jadi" menghapus bagian,
+        # bukan membatalkan seluruh permintaan.
+        text = (execution_context.current_message or {}).get("text", "").lower()
+        if text.startswith("yang ") and "tidak jadi" in text:
+            return "CORRECT_INFORMATION"
         for action in priority:
             if action in found:
                 return action
@@ -317,6 +322,8 @@ class DialogueActState(BaseState):
         # ("ya bang") tidak tertangkap recognizer; pola
         # afirmatif/negatifnya tetap terbaca context interpreter.
         question = context.get("last_bot_question") or {}
+        if question.get("type") == "location_delete":
+            return "CORRECT_INFORMATION"
         # Koreksi penghapusan saat rangkuman menunggu:
         # "hilangkan rumah saya di lokasi cuma jalan gagak 23"
         # adalah koreksi, bukan tambahan informasi.
@@ -348,7 +355,7 @@ class DialogueActState(BaseState):
                 return "CONFIRM"
             # "bukan simpang selayang, tanjung rejo" adalah
             # koreksi berisi pengganti, bukan penolakan polos.
-            if "bukan" in lowered and "," in lowered:
+            if "bukan" in lowered and ("," in lowered or " tapi " in lowered):
                 return "CORRECT_INFORMATION"
             if "NEGATIVE_EXPRESSION" in categories:
                 return "REJECT"

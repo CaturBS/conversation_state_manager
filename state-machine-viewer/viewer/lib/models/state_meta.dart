@@ -42,4 +42,14 @@ class StateMeta {
   /// False for IDs referenced by possible_next_states but not (yet)
   /// registered; drawn dashed so the intended flow is still visible.
   final bool registered;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'bool': bool,
+    'possibleNextStates': possibleNextStates,
+    'parent':parent,
+    'isInterface':isInterface,
+    'registered':registered,
+  };
 }

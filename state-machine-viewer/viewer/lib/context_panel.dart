@@ -47,10 +47,10 @@ class ContextPanel extends StatelessWidget {
   }
 
   Widget _summaryRow(
-    BuildContext context,
-    String label,
-    String value,
-  ) {
+      BuildContext context,
+      String label,
+      String value,
+      ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
@@ -63,7 +63,7 @@ class ContextPanel extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 color:
-                    Theme.of(context).colorScheme.onSurfaceVariant,
+                Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -188,7 +188,7 @@ class _ContextShimmer extends StatefulWidget {
 class _ContextShimmerState extends State<_ContextShimmer>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller =
-      AnimationController(
+  AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 900),
   )..repeat(reverse: true);
@@ -205,14 +205,14 @@ class _ContextShimmerState extends State<_ContextShimmer>
         .colorScheme
         .surfaceContainerHighest;
     Widget bar(double width) => Container(
-          height: 13,
-          width: width,
-          margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
-            color: base,
-            borderRadius: BorderRadius.circular(6),
-          ),
-        );
+      height: 13,
+      width: width,
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: base,
+        borderRadius: BorderRadius.circular(6),
+      ),
+    );
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) => Opacity(

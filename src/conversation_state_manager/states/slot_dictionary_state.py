@@ -51,6 +51,21 @@ class SlotDictionaryState(BaseState):
         if "bandingkan" in text.lower() and "location" in wanted:
             wanted.append("location_b")
         lowered = text.lower()
+        # Aturan hapus paling awal: jawaban pertanyaan hapus
+        # langsung menghapus, tanpa extract kamus.
+        last_q0 = context.get("last_bot_question") or {}
+        if last_q0.get("type") == "location_delete" and "location" in filled:
+            parts=[x.strip() for x in filled["location"].split(",")]
+            drop=[x for x in parts if x.lower() in lowered]
+            kept=[x for x in parts if x not in drop]
+            if drop and kept:
+                filled["location"]=", ".join(kept)
+                missing=[slot for slot in wanted if slot not in filled]
+                execution_context.set_context_value("filled_slots", filled)
+                execution_context.set_context_value("missing_slots", missing)
+                execution_context.set_context_value("location_parts", [{"name":x} for x in kept])
+                self._missing=missing
+                return
 
         # Koreksi lokasi: bagian sesudah "bukan/hapus" sampai
         # koma atau "tapi" adalah lokasi lama yang ditolak.
@@ -94,7 +109,7 @@ class SlotDictionaryState(BaseState):
         removed = []
         if "location" in filled and any(
             word in lowered
-            for word in ("bukan", "hapus", "ralat")
+            for word in ("bukan", "hapus", "ralat", "tidak jadi")
         ):
             parts = [
                 part.strip()
@@ -107,6 +122,7 @@ class SlotDictionaryState(BaseState):
                 if part.lower() in negated
                 or ("bukan " + part.lower()) in lowered
                 or ("hapus " + part.lower()) in lowered
+                or ("yang " + part.lower() + " tidak jadi") in lowered
             ]
             kept = [p for p in parts if p not in removed]
             if kept:
@@ -135,8 +151,23 @@ class SlotDictionaryState(BaseState):
                 if value.lower() not in existing.lower():
                     filled[slot] = f"{existing}, {value}"
 
+
+        # "pilih X saja": simpan X, hapus bagian sejenis lain.
+        # Jawaban nama saja setelah pertanyaan hapus: nama itu dihapus.
+        last_q = context.get("last_bot_question") or {}
+        if "location" in filled:
+            parts=[x.strip() for x in filled["location"].split(",")]
+            if lowered.startswith("pilih ") and " saja" in lowered:
+                keep=[x for x in parts if x.lower() in lowered]
+                if keep: filled["location"]=", ".join(keep)
+            elif last_q.get("type")=="location_delete":
+                drop=[x for x in parts if x.lower() in lowered]
+                kept=[x for x in parts if x not in drop]
+                if drop and kept: filled["location"]=", ".join(kept)
         missing = [slot for slot in wanted if slot not in filled]
         execution_context.set_context_value("filled_slots", filled)
+        if "location" in filled:
+            execution_context.set_context_value("location_parts", [{"name":x.strip()} for x in filled["location"].split(",")])
         execution_context.set_context_value("missing_slots", missing)
         execution_context.set_context_value(
             "dictionary_candidates", found

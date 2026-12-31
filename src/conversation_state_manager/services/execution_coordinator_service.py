@@ -88,7 +88,7 @@ class ExecutionCoordinatorService:
         poll_interval_seconds: float = 5.0,
         batch_limit: int = 100,
         max_steps_per_conversation: int = 100,
-        startup_delay_seconds: float = 60.0,
+        startup_delay_seconds: float = 0.0,
         stale_after_seconds: float = 60.0,
         state_registry=None,
     ):
@@ -108,6 +108,9 @@ class ExecutionCoordinatorService:
         self.worker_id = uuid.uuid4()
 
         self._event = asyncio.Event()
+        # Event loop tempat coordinator berjalan. Diisi di start().
+        # Dipakai notify() yang dipanggil dari thread lain.
+        self._loop = None
         self._task = None
 
     async def start(self):
@@ -117,6 +120,7 @@ class ExecutionCoordinatorService:
         # starting in the same restart can see this worker while
         # they wait out the delay.
         await asyncio.to_thread(self._register_worker_sync)
+        self._loop = asyncio.get_running_loop()
         self._task = asyncio.create_task(self._run())
 
     async def stop(self):
@@ -138,7 +142,24 @@ class ExecutionCoordinatorService:
         await asyncio.to_thread(self._delete_worker_sync)
 
     def notify(self):
-        self._event.set()
+        """Bangunkan coordinator; aman dipanggil dari thread mana pun.
+
+        Endpoint FastAPI bertipe ``def`` berjalan di thread pool,
+        sedangkan ``asyncio.Event`` hanya aman diubah dari thread
+        event loop. ``set()`` langsung dari thread lain tidak
+        membangunkan loop, sehingga pesan baru baru terdeteksi saat
+        timeout polling berikutnya. ``call_soon_threadsafe``
+        menjadwalkan ``set()`` di loop dan membangunkannya.
+        """
+        loop = self._loop
+        if loop is None or loop.is_closed():
+            # Belum start atau sudah berhenti: scan berkala tetap
+            # menemukan pesannya.
+            return
+        try:
+            loop.call_soon_threadsafe(self._event.set)
+        except RuntimeError:
+            logger.debug("Coordinator loop closed; notify skipped.")
 
     async def _run(self):
         # Startup delay: let every worker in this restart register

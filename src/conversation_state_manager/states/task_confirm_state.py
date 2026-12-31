@@ -54,15 +54,29 @@ class TaskConfirmState(BaseState):
             for slot in SLOT_WAJIB.get(intent, [])
             if slot in filled
         ]
+        # Dua bagian location sejenis: minta hapus salah satu.
+        loc = filled.get("location", "")
+        parts = [x.strip() for x in loc.split(",") if x.strip()]
+        # Heuristik kategori dari awalan nama.
+        def cat(x):
+            x=x.lower()
+            if x.startswith(("jalan ","gang ")): return "jalan"
+            if x.startswith("medan "): return "kecamatan"
+            return "wilayah"
+        cats=[cat(x) for x in parts]
+        dup=[c for c in set(cats) if cats.count(c)>1]
+        if dup:
+            names=", ".join(parts)
+            pertanyaan=f"Ada dua {dup[0]}: {names}. Hapus salah satu, sebutkan yang tidak jadi."
+            execution_context.set_context_value("last_bot_question",{"type":"location_delete","text":pertanyaan})
+            helpers.send_reply(execution_context, pertanyaan)
+            return
         layanan = LABEL_INTENT.get(intent, "permintaan")
         pertanyaan = (
             f"Baik, saya rangkum untuk {layanan}:\n"
             + "\n".join(baris)
             + "\n\nSudah benar? Jawab ya untuk melanjutkan, "
             "atau sebutkan yang perlu diubah."
-            + helpers.take_pending_question_note(
-                execution_context
-            )
         )
         execution_context.set_context_value(
             "last_bot_question",
